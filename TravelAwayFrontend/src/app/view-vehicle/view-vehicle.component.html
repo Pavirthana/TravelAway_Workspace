@@ -1,0 +1,47 @@
+<app-header></app-header>
+
+<div class="container" style="margin-top: 50px; min-height: 70vh;">
+  <div class="jumbotron" style="padding: 35px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+      <div>
+        <h2 style="font-weight: 700; color: #2c3e50; margin: 0;"><i class="fa fa-car"></i> Fleet & Vehicles</h2>
+        <p style="color: #7f8c8d; margin-top: 5px;">Manage available rental transport and transit vehicles</p>
+      </div>
+      <a routerLink="/addVehicle" class="btn btn-success btn-lg" style="font-weight: 600;">
+        <i class="fa fa-plus-circle"></i> Add Vehicle
+      </a>
+    </div>
+
+    <div *ngIf="errorMsg" class="alert alert-danger">{{ errorMsg }}</div>
+
+    <div class="table-responsive" style="background: white; border-radius: 8px;">
+      <table class="table table-hover table-striped">
+        <thead style="background-color: #f1f2f6;">
+          <tr>
+            <th>Vehicle ID</th>
+            <th>Vehicle Model</th>
+            <th>Vehicle Type</th>
+            <th>Rate / Hour</th>
+            <th>Rate / Km</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let v of vehicles">
+            <td><strong>#VEH-{{ v.vehicleId }}</strong></td>
+            <td><strong>{{ v.vehicleName }}</strong></td>
+            <td><span class="label label-info">{{ v.vehicleType }}</span></td>
+            <td>₹ {{ v.ratePerHour }} / hr</td>
+            <td>₹ {{ v.ratePerKm }} / km</td>
+          </tr>
+          <tr *ngIf="!vehicles || vehicles.length === 0">
+            <td colspan="5" class="text-center" style="padding: 30px; color: #95a5a6;">
+              No vehicles registered yet. Click "Add Vehicle" above to add your first fleet item!
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<app-footer></app-footer>

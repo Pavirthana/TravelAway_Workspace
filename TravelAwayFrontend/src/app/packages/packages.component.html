@@ -1,0 +1,45 @@
+<app-header></app-header>
+
+<div class="container" style="margin-top: 40px; min-height: 70vh;">
+  <div class="text-center" style="margin-bottom: 40px;">
+    <h1 style="font-weight: 700; color: #2c3e50;">All Holiday Packages</h1>
+    <p style="color: #7f8c8d; font-size: 15px;">Choose from our exclusive collection of travel itineraries</p>
+  </div>
+
+  <div *ngIf="errorMsg" class="alert alert-danger text-center">
+    {{ errorMsg }}
+  </div>
+
+  <div class="row">
+    <div *ngFor="let pack of filteredPackages" class="col-md-4 col-sm-6" style="margin-bottom: 30px;">
+      <div class="panel panel-default" style="height: 100%; display: flex; flex-direction: column;">
+        <img [src]="pack.imageSrc ? (pack.imageSrc.startsWith('http') ? pack.imageSrc : 'assets/img/packages/' + pack.imageSrc) : 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=600'"
+             onerror="this.src='https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=600'"
+             style="width: 100%; height: 200px; object-fit: cover; border-top-left-radius: 8px; border-top-right-radius: 8px;">
+
+        <div class="panel-body" style="flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: baseline;">
+              <h4 style="font-weight: 600; color: #2c3e50; margin-top: 0;">{{ pack.packageName }}</h4>
+              <span class="label label-info">{{ pack.packageType }}</span>
+            </div>
+            <p style="color: #7f8c8d; font-size: 13px; line-height: 1.6; margin-top: 10px;">
+              {{ pack.descriptions }}
+            </p>
+          </div>
+
+          <div style="margin-top: 20px; border-top: 1px solid #eee; padding-top: 15px; display: flex; justify-content: space-between; align-items: center;">
+            <span style="font-size: 18px; font-weight: 700; color: #e74c3c;">
+              ₹ {{ pack.price | number }}
+            </span>
+            <a class="btn btn-primary" [routerLink]="['/packdetails', pack.packageId]" style="font-weight: 600;">
+              View Details <i class="fa fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-footer></app-footer>

@@ -1,0 +1,55 @@
+import { NgModule } from '@angular/core';
+import { Routes, RouterModule } from '@angular/router';
+import { HomeComponent } from './home/home.component';
+import { HeaderComponent } from './header/header.component';
+import { FooterComponent } from './footer/footer.component';
+import { PackagesComponent } from './packages/packages.component';
+import { LoginComponent } from './login/login.component';
+import { ContactComponent } from './contact/contact.component';
+import { PackageDeailsComponent } from './package-deails/package-deails.component';
+import { HotelComponent } from './hotel/hotel.component';
+import { VehicleComponent } from './vehicle/vehicle.component';
+import { CustomerRegisterComponent } from './customer-register/customer-register.component';
+import { EditProfileComponent } from './edit-profile/edit-profile.component';
+import { ViewHotelComponent } from './view-hotel/view-hotel.component';
+import { ViewVehicleComponent } from './view-vehicle/view-vehicle.component';
+
+const routes: Routes = [
+  { path: 'home', component: HomeComponent },
+  { path: 'packages', component: PackagesComponent },
+  { path: 'editprofile', component: EditProfileComponent },
+  { path: 'login', component: LoginComponent },
+  { path: 'register', component: CustomerRegisterComponent },
+  { path: 'contact', component: ContactComponent },
+  { path: 'packdetails/:id', component: PackageDeailsComponent },
+  { path: 'hotel', component: ViewHotelComponent },
+  { path: 'addHotel', component: HotelComponent },
+  { path: 'vehicle', component: ViewVehicleComponent },
+  { path: 'addVehicle', component: VehicleComponent },
+  // Backward compatibility redirects for old URLs
+  { path: 'vechile', redirectTo: 'vehicle', pathMatch: 'full' },
+  { path: 'addVechile', redirectTo: 'addVehicle', pathMatch: 'full' },
+  { path: '**', component: HomeComponent }
+];
+
+@NgModule({
+  imports: [RouterModule.forRoot(routes)],
+  exports: [RouterModule]
+})
+export class AppRoutingModule { }
+
+export const allRoute = [
+  HeaderComponent,
+  HomeComponent,
+  PackagesComponent,
+  FooterComponent,
+  LoginComponent,
+  ContactComponent,
+  PackageDeailsComponent,
+  HotelComponent,
+  VehicleComponent,
+  CustomerRegisterComponent,
+  EditProfileComponent,
+  ViewHotelComponent,
+  ViewVehicleComponent,
+];
