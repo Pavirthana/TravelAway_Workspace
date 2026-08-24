@@ -21,16 +21,15 @@ export class PackagesComponent implements OnInit {
   }
 
   getPackages() {
-    console.log("Fetching packages..."); // Add this
     this._custService.GetPackages(this.packType).subscribe({
       next: (responseProductData) => {
-        console.log("API Response:", responseProductData); // Add this
+        console.log("Packages received in component:", responseProductData);
         this.packages = responseProductData;
         this.filteredPackages = responseProductData;
       },
-      error: (err) => {
-        console.error("API Error:", err); // Add this
-        this.errorMsg = "Unable to load packages.";
+      error: (responseProductError) => {
+        console.error("Component Error:", responseProductError);
+        this.errorMsg = "Unable to load tour packages. Please check API connection.";
       }
     });
   }

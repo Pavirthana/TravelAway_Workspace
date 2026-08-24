@@ -9,7 +9,6 @@ import { catchError } from 'rxjs/operators';
   providedIn: 'root'
 })
 export class CustomerService {
-  // Use your exact Visual Studio port (63174)
   private baseUrl = 'https://localhost:63174/api/Customer';
 
   constructor(private _http: HttpClient) { }
@@ -19,12 +18,16 @@ export class CustomerService {
       .pipe(catchError(this.errorHandler));
   }
 
-  GetPackages(packtype: string): Observable<IPackages[]> {
-    return this._http.get<IPackages[]>(`${this.baseUrl}/GetAllPackageDetailsByPackageType?packagetype=${packtype}`)
-      .pipe(catchError(this.errorHandler));
+  // Clean URL calling the exact working endpoint
+  GetPackages(packtype: string = ""): Observable<IPackages[]> {
+    const url = (packtype && packtype.trim() !== '') 
+      ? `${this.baseUrl}/GetAllPackageDetailsByPackageType?packagetype=${packtype}` 
+      : `${this.baseUrl}/GetAllPackageDetailsByPackageType`;
+
+    return this._http.get<IPackages[]>(url).pipe(catchError(this.errorHandler));
   }
 
-  GetPackageById(id: string): Observable<IPackages> {
+  GetPackageById(id: string | number): Observable<IPackages> {
     return this._http.get<IPackages>(`${this.baseUrl}/GetPackageDetailsByPackageId?packId=${id}`)
       .pipe(catchError(this.errorHandler));
   }
@@ -62,7 +65,7 @@ export class CustomerService {
   }
 
   errorHandler(error: HttpErrorResponse) {
-    console.error(error);
+    console.error("HTTP Service Error:", error);
     return throwError(() => error.message || "Server Error");
   }
 }

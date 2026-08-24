@@ -1,21 +1,30 @@
 <app-header></app-header>
 
 <div class="container" style="margin-top: 40px; min-height: 70vh;">
-  <div *ngIf="package" class="jumbotron">
-    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
-      <h1 class="display-4" style="margin-top: 0; font-weight: 700; color: #2c3e50;">{{ package.packageName }}</h1>
-      <span class="label label-primary" style="font-size: 16px; padding: 8px 15px;">{{ package.packageType }}</span>
+
+  <!-- ERROR MESSAGE BOX -->
+  <div *ngIf="errorMsg" class="alert alert-danger text-center" style="padding: 30px; border-radius: 8px;">
+    <h4><i class="fa fa-exclamation-triangle"></i> Notice</h4>
+    <p style="margin: 15px 0;">{{ errorMsg }}</p>
+    <a routerLink="/packages" class="btn btn-default"><i class="fa fa-arrow-left"></i> Back to Tour Packages</a>
+  </div>
+
+  <!-- PACKAGE DETAILS VIEW -->
+  <div *ngIf="package" class="jumbotron" style="padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08);">
+
+    <!-- Top Destination Banner -->
+    <div style="background: linear-gradient(135deg, #1a252f, #2c3e50); border-radius: 8px; padding: 40px; color: white; margin-bottom: 30px; text-align: center; border-bottom: 4px solid #f39c12;">
+      <i class="fa fa-plane fa-4x" style="color: #f39c12; margin-bottom: 15px;"></i>
+      <h1 style="margin: 0; font-weight: 700; color: white;">{{ package.packageName }}</h1>
+      <p style="color: #bdc3c7; font-size: 16px; margin-top: 10px;">
+        <i class="fa fa-map-marker" style="color: #e74c3c;"></i> {{ package.placesToVisit }}
+      </p>
     </div>
 
-    <p class="lead" style="margin-top: 15px; color: #555;">{{ package.descriptions }}</p>
+    <p class="lead" style="color: #555; line-height: 1.8;">{{ package.descriptions }}</p>
     <hr class="my-4">
 
-    <div style="margin-bottom: 25px; border-radius: 8px; overflow: hidden;">
-      <img [src]="package.imageSrc ? (package.imageSrc.startsWith('http') ? package.imageSrc : 'assets/img/packages/' + package.imageSrc) : 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1200'"
-           onerror="this.src='https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1200'"
-           style="height: 380px; width: 100%; object-fit: cover;" alt="Tour Destination">
-    </div>
-
+    <!-- Itinerary Summary Table -->
     <table class="table table-bordered table-striped" style="margin-top: 25px; background: white;">
       <thead style="background-color: #f1f2f6;">
         <tr>
@@ -34,26 +43,32 @@
           <td>{{ package.placesToVisit }}</td>
           <td>{{ package.numberOfDays }} Days</td>
           <td>{{ package.numberOfNights }} Nights</td>
-          <td><span class="label" [ngClass]="package.accommodation === 'Available' ? 'label-success' : 'label-danger'">{{ package.accommodation }}</span></td>
+          <td>
+            <span class="label" [ngClass]="package.accommodation === 'Available' ? 'label-success' : 'label-danger'" style="padding: 5px 10px;">
+              {{ package.accommodation }}
+            </span>
+          </td>
         </tr>
       </tbody>
     </table>
 
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 30px; background: #ecf0f1; padding: 20px; border-radius: 8px;">
+    <!-- Pricing & Action Bar -->
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 30px; background: #ecf0f1; padding: 25px; border-radius: 8px; flex-wrap: wrap; gap: 15px;">
       <div>
         <span style="font-size: 14px; color: #7f8c8d;">Total Cost per person</span><br>
-        <strong style="font-size: 28px; color: #e74c3c;">₹ {{ package.price | number }}.00/-</strong>
+        <strong style="font-size: 30px; color: #e74c3c;">₹ {{ package.price | number }}.00/-</strong>
       </div>
       <div>
-        <a routerLink="/packages" class="btn btn-default btn-lg" style="margin-right: 10px;">Back to Packages</a>
+        <a routerLink="/packages" class="btn btn-default btn-lg" style="margin-right: 10px;"><i class="fa fa-arrow-left"></i> Back to Packages</a>
         <button class="btn btn-success btn-lg" (click)="bookPackage()"><i class="fa fa-check-circle"></i> Book Now</button>
       </div>
     </div>
   </div>
 
+  <!-- LOADING SPINNER -->
   <div *ngIf="!package && !errorMsg" class="text-center" style="padding: 50px;">
-    <i class="fa fa-spinner fa-spin fa-3x"></i>
-    <p style="margin-top: 15px;">Loading package details...</p>
+    <i class="fa fa-spinner fa-spin fa-3x" style="color: #3498db;"></i>
+    <p style="margin-top: 15px; color: #7f8c8d; font-size: 16px;">Loading package details...</p>
   </div>
 </div>
 
