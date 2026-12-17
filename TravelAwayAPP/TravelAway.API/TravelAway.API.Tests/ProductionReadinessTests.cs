@@ -125,10 +125,10 @@ namespace TravelAway.API.Tests
         }
 
         [Theory]
-        [InlineData(typeof(CustomerController), nameof(CustomerController.Login))]
-        [InlineData(typeof(CustomerController), nameof(CustomerController.Register))]
-        [InlineData(typeof(CustomerController), nameof(CustomerController.AddCustomer))]
-        [InlineData(typeof(AdminController), nameof(AdminController.Login))]
+        [InlineData(typeof(AuthController), nameof(AuthController.CustomerLogin))]
+        [InlineData(typeof(AuthController), nameof(AuthController.Register))]
+        [InlineData(typeof(AuthController), nameof(AuthController.AddCustomer))]
+        [InlineData(typeof(AuthController), nameof(AuthController.AdminLogin))]
         public void AuthEndpoints_HaveAuthRateLimitingAttributeApplied(Type controllerType, string actionName)
         {
             var method = controllerType.GetMethod(actionName);

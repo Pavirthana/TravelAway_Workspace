@@ -326,51 +326,7 @@ namespace TravelAway.API.Services
             return filtered.Select(MapBooking).ToList();
         }
 
-        public BookingDto MapBooking(Booking booking)
-        {
-            var itemName = booking.ItemType switch
-            {
-                "Package" => booking.Package?.PackageName,
-                "Hotel" => booking.Hotel?.HotelName,
-                "Vehicle" => booking.Vehicle?.VehicleName,
-                _ => booking.Package?.PackageName ?? booking.Hotel?.HotelName ?? booking.Vehicle?.VehicleName
-            };
-
-            return new BookingDto
-            {
-                BookingId = booking.BookingId,
-                BookingReference = booking.BookingReference,
-                CustomerId = booking.CustomerId,
-                CustomerName = booking.Customer?.FullName,
-                ItemType = booking.ItemType,
-                ItemId = booking.ItemId > 0
-                    ? booking.ItemId
-                    : (booking.PackageId ?? booking.HotelId ?? booking.VehicleId ?? 0),
-                ItemName = itemName,
-                PackageId = booking.PackageId,
-                PackageName = booking.Package?.PackageName,
-                HotelId = booking.HotelId,
-                HotelName = booking.Hotel?.HotelName,
-                VehicleId = booking.VehicleId,
-                VehicleName = booking.Vehicle?.VehicleName,
-                StartDate = booking.StartDate,
-                EndDate = booking.EndDate,
-                Adults = booking.Adults,
-                Children = booking.Children,
-                GuestCount = booking.GuestCount,
-                RoomsCount = booking.RoomsCount,
-                UnitPrice = booking.UnitPrice,
-                ServiceFee = booking.ServiceFee,
-                TaxAmount = booking.TaxAmount,
-                DiscountAmount = booking.DiscountAmount,
-                TotalPrice = booking.TotalPrice,
-                Currency = booking.Currency,
-                Status = booking.Status,
-                SpecialRequests = booking.SpecialRequests,
-                CreatedAt = booking.CreatedAt,
-                UpdatedAt = booking.UpdatedAt
-            };
-        }
+        public BookingDto MapBooking(Booking booking) => DtoMapper.ToDto(booking);
 
         private static (string ItemType, int ItemId, string? Error) ResolveItemTarget(CreateBookingDto dto)
         {

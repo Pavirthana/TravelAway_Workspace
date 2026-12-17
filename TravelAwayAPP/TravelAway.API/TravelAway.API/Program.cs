@@ -56,6 +56,10 @@ builder.Services.AddScoped<IContactRepository, ContactRepository>();
 builder.Services.AddSingleton<IPasswordService, BcryptPasswordService>();
 builder.Services.AddSingleton<IJwtTokenService, JwtTokenService>();
 builder.Services.AddScoped<IBookingService, BookingService>();
+builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<ICatalogService, CatalogService>();
+builder.Services.AddScoped<IAdminService, AdminService>();
+builder.Services.AddScoped<ICustomerService, CustomerService>();
 
 builder.Services
     .AddHealthChecks()
@@ -268,26 +272,36 @@ app.MapHealthChecks("/health/live", new HealthCheckOptions
 
 app.MapControllers();
 
-// Development-only sample catalog seeding (idempotent, zero secrets/passwords)
-if (app.Environment.IsDevelopment())
+// Apply pending EF Core migrations (relational providers) & Development-only sample catalog seeding
+var shouldAutoMigrate = app.Environment.IsDevelopment() || builder.Configuration.GetValue<bool>("Database:AutoMigrate");
+if (shouldAutoMigrate || app.Environment.IsDevelopment())
 {
     using var scope = app.Services.CreateScope();
     var dbContext = scope.ServiceProvider.GetRequiredService<TravelAwayDbContext>();
-    var seedLogger = scope.ServiceProvider.GetRequiredService<ILoggerFactory>().CreateLogger("DevDataSeeder");
+    var startupLogger = scope.ServiceProvider.GetRequiredService<ILoggerFactory>().CreateLogger("DatabaseStartup");
     try
     {
-        if (await dbContext.Database.CanConnectAsync())
+        if (shouldAutoMigrate && dbContext.Database.IsRelational())
         {
-            await DevDataSeeder.SeedCatalogAsync(dbContext, seedLogger);
+            startupLogger.LogInformation("Applying pending EF Core database migrations...");
+            await dbContext.Database.MigrateAsync();
         }
-        else
+
+        if (app.Environment.IsDevelopment())
         {
-            seedLogger.LogWarning("Skipping development catalog seed because the database is not currently reachable.");
+            if (await dbContext.Database.CanConnectAsync())
+            {
+                await DevDataSeeder.SeedCatalogAsync(dbContext, startupLogger);
+            }
+            else
+            {
+                startupLogger.LogWarning("Skipping development catalog seed because the database is not currently reachable.");
+            }
         }
     }
     catch (Exception ex)
     {
-        seedLogger.LogWarning(ex, "Development catalog seed skipped due to database startup error.");
+        startupLogger.LogWarning(ex, "Database startup migration/seeding skipped due to database error.");
     }
 }
 
@@ -312,4 +326,8 @@ static Task WriteHealthResponseAsync(HttpContext context, HealthReport report)
     };
 
     return context.Response.WriteAsJsonAsync(payload);
+}
+
+public partial class Program
+{
 }

@@ -47,40 +47,33 @@ namespace TravelAway.API.Tests
             _contactRepository = new ContactRepository(_context);
 
             var passwordService = new BcryptPasswordService();
-            var jwtService = new JwtTokenService(Options.Create(new JwtOptions
-            {
-                Issuer = "TravelAway.API",
-                Audience = "TravelAway.Web",
-                SigningKey = "TravelAway-Catalog-Test-SigningKey-32Bytes+!"
-            }));
             var bookingService = new BookingService(
                 _customerRepository,
                 _packageRepository,
                 _hotelRepository,
                 _vehicleRepository,
                 _bookingRepository);
-
-            _catalogController = new CatalogController(_packageRepository, _hotelRepository, _vehicleRepository);
-            _customerController = new CustomerController(
-                _customerRepository,
+            var catalogService = new CatalogService(
                 _packageRepository,
                 _hotelRepository,
-                _vehicleRepository,
+                _vehicleRepository);
+            var customerService = new CustomerService(
+                _customerRepository,
                 _bookingRepository,
                 _contactRepository,
                 passwordService,
-                jwtService,
                 bookingService);
-            _adminController = new AdminController(
+            var adminService = new AdminService(
                 _hotelRepository,
                 _vehicleRepository,
                 _packageRepository,
                 _customerRepository,
                 _bookingRepository,
-                _contactRepository,
-                passwordService,
-                jwtService,
-                new ConfigurationBuilder().Build());
+                _contactRepository);
+
+            _catalogController = new CatalogController(catalogService);
+            _customerController = new CustomerController(customerService, catalogService, bookingService);
+            _adminController = new AdminController(adminService, catalogService);
         }
 
         public void Dispose()
