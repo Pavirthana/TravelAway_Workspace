@@ -68,12 +68,24 @@
 
           <div class="col-md-2 col-sm-6 form-group">
             <label>{{ activeTab === 'hotels' ? 'Check-in' : (activeTab === 'vehicles' ? 'Pickup Date' : 'Start Date') }}</label>
-            <input type="date" name="startDate" [(ngModel)]="startDate" class="form-control">
+            <input
+              type="date"
+              name="startDate"
+              [(ngModel)]="startDate"
+              [min]="minDate"
+              (change)="onStartDateChange()"
+              class="form-control">
           </div>
 
           <div class="col-md-2 col-sm-6 form-group">
             <label>{{ activeTab === 'hotels' ? 'Check-out' : (activeTab === 'vehicles' ? 'Return Date' : 'End Date') }}</label>
-            <input type="date" name="endDate" [(ngModel)]="endDate" class="form-control">
+            <input
+              type="date"
+              name="endDate"
+              [(ngModel)]="endDate"
+              [min]="minEndDate"
+              (change)="onEndDateChange()"
+              class="form-control">
           </div>
 
           <div class="col-md-1 col-sm-4 form-group">
@@ -103,6 +115,36 @@
           (click)="searchQuickDestination(place)">
           <i class="fa fa-map-marker"></i> {{ place }}
         </button>
+      </div>
+
+      <!-- Recent Searches (persisted in localStorage) -->
+      <div class="recent-searches-bar" *ngIf="recentSearches.length > 0">
+        <div class="recent-header">
+          <span><i class="fa fa-clock-o"></i> Recent Searches</span>
+          <button type="button" class="btn btn-link btn-xs clear-recent-btn" (click)="clearRecentSearches()">
+            Clear all
+          </button>
+        </div>
+        <div class="recent-chips">
+          <button
+            type="button"
+            class="recent-chip"
+            *ngFor="let item of recentSearches"
+            (click)="applyRecentSearch(item)">
+            <i class="fa" [ngClass]="getRecentTabIcon(item.tab)"></i>
+            <span class="recent-dest">{{ item.destination || ('All ' + (item.tab | titlecase)) }}</span>
+            <span class="recent-meta" *ngIf="item.startDate">
+              &middot; {{ item.startDate | date:'MMM d' }}&ndash;{{ item.endDate | date:'MMM d' }}
+            </span>
+            <span class="recent-meta">&middot; {{ item.guests }}G</span>
+            <span
+              class="recent-remove"
+              role="button"
+              tabindex="0"
+              title="Remove recent search"
+              (click)="removeRecentSearch($event, item.id)">&times;</span>
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -158,14 +200,7 @@
     <!-- Loading Skeletons -->
     <div *ngIf="isLoadingFeatured" class="row">
       <div class="col-md-4 col-sm-6" *ngFor="let n of [1, 2, 3]">
-        <div class="skeleton-card">
-          <div class="skeleton-banner"></div>
-          <div class="skeleton-body">
-            <div class="skeleton-line w-80"></div>
-            <div class="skeleton-line w-60"></div>
-            <div class="skeleton-line w-40"></div>
-          </div>
-        </div>
+        <app-skeleton-card variant="grid"></app-skeleton-card>
       </div>
     </div>
 
@@ -204,8 +239,8 @@
             <p class="pkg-desc">{{ pack.descriptions }}</p>
             <div class="pkg-footer">
               <div>
-                <small class="text-muted">₹ {{ pack.price | number }} / person</small>
-                <div class="pkg-total">₹ {{ getEstimatedTotal(pack) | number }} <small>est. ({{ guests }})</small></div>
+                <small class="text-muted">{{ pack.price | travelPrice }} / person</small>
+                <div class="pkg-total">{{ getEstimatedTotal(pack) | travelPrice }} <small>est. ({{ guests }})</small></div>
               </div>
               <a
                 class="btn btn-primary btn-sm"

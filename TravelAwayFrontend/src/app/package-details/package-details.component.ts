@@ -3,8 +3,16 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from '../travelaway-services/auth-service/auth.service';
 import { BookingService } from '../travelaway-services/booking-service/booking.service';
 import { CustomerService } from '../travelaway-services/customer-service/customer.service';
+import { ItineraryPrintService } from '../travelaway-services/itinerary-print-service/itinerary-print.service';
+import { ToastService } from '../travelaway-services/toast-service/toast.service';
 import { IPackages } from '../travelaway-interfaces/customer-interface/packages';
 import { IBooking } from '../travelaway-interfaces/customer-interface/booking';
+import {
+  addDaysIsoDate,
+  getMinEndIsoDate,
+  getTodayIsoDate,
+  normalizeCoupledDates
+} from '../core/utils/date-range.util';
 
 @Component({
   selector: 'app-package-details',
@@ -15,6 +23,8 @@ import { IBooking } from '../travelaway-interfaces/customer-interface/booking';
 export class PackageDetailsComponent implements OnInit {
   id: string = '';
   package: IPackages | null = null;
+
+  readonly minDate: string = getTodayIsoDate();
 
   // Loading / error / booking feedback
   isLoading: boolean = false;
@@ -35,17 +45,36 @@ export class PackageDetailsComponent implements OnInit {
     private authService: AuthService,
     private bookingService: BookingService,
     private customerService: CustomerService,
+    private itineraryPrintService: ItineraryPrintService,
+    private toastService: ToastService,
     private router: Router
   ) { }
 
   ngOnInit(): void {
     const queryParams = this.route.snapshot.queryParamMap;
-    this.startDate = queryParams.get('startDate') || this.getDefaultStartDate();
-    this.endDate = queryParams.get('endDate') || '';
+    const rawStart = queryParams.get('startDate') || addDaysIsoDate(this.minDate, 7);
+    const rawEnd = queryParams.get('endDate') || '';
+    const normalized = normalizeCoupledDates(rawStart, rawEnd, 3);
+    this.startDate = normalized.startDate;
+    this.endDate = normalized.endDate;
 
+    const adultsParam = Number(queryParams.get('adults'));
+    const childrenParam = Number(queryParams.get('children'));
     const guestsParam = Number(queryParams.get('guests'));
-    if (!isNaN(guestsParam) && guestsParam >= 1) {
+
+    if (!isNaN(adultsParam) && adultsParam >= 1) {
+      this.adults = adultsParam;
+    } else if (!isNaN(guestsParam) && guestsParam >= 1) {
       this.adults = guestsParam;
+    }
+
+    if (!isNaN(childrenParam) && childrenParam >= 0 && queryParams.has('children')) {
+      this.children = childrenParam;
+    }
+
+    const requestsParam = queryParams.get('specialRequests');
+    if (requestsParam !== null) {
+      this.specialRequests = requestsParam;
     }
 
     this.route.paramMap.subscribe(params => {
@@ -56,6 +85,10 @@ export class PackageDetailsComponent implements OnInit {
         this.errorMsg = 'No package ID provided in the URL.';
       }
     });
+  }
+
+  get minEndDate(): string {
+    return getMinEndIsoDate(this.startDate);
   }
 
   fetchPackageDetails(): void {
@@ -73,13 +106,24 @@ export class PackageDetailsComponent implements OnInit {
       error: (err: Error) => {
         this.package = null;
         this.errorMsg = err.message || 'Unable to load package details. Please try again.';
+        this.toastService.error(this.errorMsg, 'Package Unavailable');
         this.isLoading = false;
       }
     });
   }
 
   onStartDateChange(): void {
-    this.syncEndDateFromStart();
+    const days = Math.max(1, this.package?.numberOfDays || 3);
+    const normalized = normalizeCoupledDates(this.startDate, this.endDate, days);
+    this.startDate = normalized.startDate;
+    this.endDate = normalized.endDate;
+    this.bookingError = '';
+  }
+
+  onEndDateChange(): void {
+    if (this.startDate && this.endDate && this.endDate <= this.startDate) {
+      this.endDate = addDaysIsoDate(this.startDate, 1);
+    }
     this.bookingError = '';
   }
 
@@ -127,6 +171,9 @@ export class PackageDetailsComponent implements OnInit {
     if (!this.startDate || !this.endDate) {
       return 'Please select both start and end travel dates.';
     }
+    if (this.startDate < this.minDate) {
+      return 'Start date cannot be in the past.';
+    }
     if (this.endDate <= this.startDate) {
       return 'End date must be after the start date.';
     }
@@ -147,16 +194,18 @@ export class PackageDetailsComponent implements OnInit {
 
     if (this.dateRangeError) {
       this.bookingError = this.dateRangeError;
+      this.toastService.warning(this.bookingError, 'Check Dates');
       return;
     }
 
     if (this.guestRangeError) {
       this.bookingError = this.guestRangeError;
+      this.toastService.warning(this.bookingError, 'Traveler Count');
       return;
     }
 
     if (!this.isLoggedInCustomer) {
-      this.bookingError = 'Please sign in with a customer account to confirm your booking.';
+      this.goToLogin();
       return;
     }
 
@@ -175,16 +224,47 @@ export class PackageDetailsComponent implements OnInit {
       next: (booking) => {
         this.confirmedBooking = booking;
         this.isBooking = false;
+        this.toastService.success(
+          `Package booked! Reference: ${booking.bookingReference}`,
+          'Booking Confirmed'
+        );
       },
       error: (err: Error) => {
         this.bookingError = err.message || 'Unable to complete booking right now. Please try again.';
+        this.toastService.error(this.bookingError, 'Booking Failed');
         this.isBooking = false;
       }
     });
   }
 
+  printConfirmedItinerary(): void {
+    if (this.confirmedBooking) {
+      this.itineraryPrintService.printItinerary(this.confirmedBooking);
+    }
+  }
+
   goToLogin(): void {
-    this.router.navigate(['/login'], { queryParams: { returnUrl: this.router.url } });
+    const returnUrl = this.buildReturnUrl();
+    this.toastService.info(
+      'Sign in to lock in this itinerary — your selected dates and guests are saved.',
+      'Sign In Required',
+      3500
+    );
+    this.router.navigate(['/login'], { queryParams: { returnUrl } });
+  }
+
+  private buildReturnUrl(): string {
+    const targetId = this.package?.packageId || this.id;
+    const queryParams: Record<string, any> = {
+      startDate: this.startDate || undefined,
+      endDate: this.endDate || undefined,
+      adults: Math.max(1, this.adults || 1),
+      children: Math.max(0, this.children || 0),
+      guests: this.totalGuests,
+      specialRequests: this.specialRequests.trim() || undefined
+    };
+
+    return this.router.createUrlTree(['/package-details', targetId], { queryParams }).toString();
   }
 
   private syncEndDateFromStart(): void {
@@ -192,25 +272,8 @@ export class PackageDetailsComponent implements OnInit {
       return;
     }
     const days = Math.max(1, this.package?.numberOfDays || 3);
-    if (!this.endDate || this.endDate <= this.startDate) {
-      const start = new Date(this.startDate + 'T00:00:00');
-      if (!isNaN(start.getTime())) {
-        start.setDate(start.getDate() + days);
-        this.endDate = this.formatDate(start);
-      }
-    }
-  }
-
-  private getDefaultStartDate(): string {
-    const date = new Date();
-    date.setDate(date.getDate() + 7);
-    return this.formatDate(date);
-  }
-
-  private formatDate(date: Date): string {
-    const year = date.getFullYear();
-    const month = String(date.getMonth() + 1).padStart(2, '0');
-    const day = String(date.getDate()).padStart(2, '0');
-    return `${year}-${month}-${day}`;
+    const normalized = normalizeCoupledDates(this.startDate, this.endDate, days);
+    this.startDate = normalized.startDate;
+    this.endDate = normalized.endDate;
   }
 }

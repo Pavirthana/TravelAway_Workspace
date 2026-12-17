@@ -5,8 +5,16 @@ import { AdminServiceService } from '../travelaway-services/admin-service/admin-
 import { BookingService } from '../travelaway-services/booking-service/booking.service';
 import { CompareService, ICompareItem } from '../travelaway-services/compare-service/compare.service';
 import { CustomerService } from '../travelaway-services/customer-service/customer.service';
+import { ItineraryPrintService } from '../travelaway-services/itinerary-print-service/itinerary-print.service';
+import { ToastService } from '../travelaway-services/toast-service/toast.service';
 import { IVehicle, IVehicleFilter } from '../travelaway-interfaces/customer-interface/vehicle';
 import { IBooking } from '../travelaway-interfaces/customer-interface/booking';
+import {
+  addDaysIsoDate,
+  getMinEndIsoDate,
+  getTodayIsoDate,
+  normalizeCoupledDates
+} from '../core/utils/date-range.util';
 
 type RentalBillingMode = 'daily' | 'usage';
 
@@ -30,6 +38,8 @@ export class ViewVehicleComponent implements OnInit {
   returnDate: string = '';
   sortBy: string = 'price_asc';
 
+  readonly minDate: string = getTodayIsoDate();
+
   // Dynamic rental estimator controls
   billingMode: RentalBillingMode = 'daily';
   estimatedHours: number = 8;
@@ -44,10 +54,10 @@ export class ViewVehicleComponent implements OnInit {
   isLoading: boolean = false;
   errorMsg: string = '';
   validationMsg: string = '';
-  compareNotice: string = '';
 
   // Sticky booking summary state
   selectedVehicle: IVehicle | null = null;
+  private requestedVehicleId: number | null = null;
   specialRequests: string = '';
   isBooking: boolean = false;
   bookingError: string = '';
@@ -62,25 +72,53 @@ export class ViewVehicleComponent implements OnInit {
     private bookingService: BookingService,
     private compareService: CompareService,
     private customerService: CustomerService,
+    private itineraryPrintService: ItineraryPrintService,
+    private toastService: ToastService,
     private route: ActivatedRoute,
     private router: Router
   ) { }
 
   ngOnInit(): void {
-    const today = new Date();
-    const defaultPickup = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 2);
-    const defaultReturn = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 5);
+    const defaultPickup = addDaysIsoDate(this.minDate, 2);
+    const defaultReturn = addDaysIsoDate(this.minDate, 5);
 
     this.route.queryParamMap.subscribe(params => {
       this.searchTerm = params.get('searchTerm') || params.get('search') || '';
       this.vehicleType = params.get('vehicleType') || '';
       this.city = params.get('city') || '';
-      this.pickupDate = params.get('startDate') || params.get('pickupDate') || this.formatDate(defaultPickup);
-      this.returnDate = params.get('endDate') || params.get('returnDate') || this.formatDate(defaultReturn);
 
-      const guestsParam = Number(params.get('guests'));
+      const rawPickup = params.get('startDate') || params.get('pickupDate') || defaultPickup;
+      const rawReturn = params.get('endDate') || params.get('returnDate') || defaultReturn;
+      const normalized = normalizeCoupledDates(rawPickup, rawReturn, 3);
+      this.pickupDate = normalized.startDate;
+      this.returnDate = normalized.endDate;
+
+      const guestsParam = Number(params.get('guests') || params.get('minSeats'));
       if (!isNaN(guestsParam) && guestsParam >= 1) {
         this.minSeats = guestsParam;
+      }
+
+      const vehicleIdParam = Number(params.get('vehicleId'));
+      this.requestedVehicleId = !isNaN(vehicleIdParam) && vehicleIdParam > 0 ? vehicleIdParam : null;
+
+      const modeParam = params.get('billingMode');
+      if (modeParam === 'daily' || modeParam === 'usage') {
+        this.billingMode = modeParam;
+      }
+
+      const hoursParam = Number(params.get('estimatedHours'));
+      if (!isNaN(hoursParam) && hoursParam >= 1) {
+        this.estimatedHours = hoursParam;
+      }
+
+      const kmParam = Number(params.get('estimatedKm'));
+      if (!isNaN(kmParam) && kmParam >= 0 && params.has('estimatedKm')) {
+        this.estimatedKm = kmParam;
+      }
+
+      const requestsParam = params.get('specialRequests');
+      if (requestsParam !== null) {
+        this.specialRequests = requestsParam;
       }
 
       this.page = 1;
@@ -94,6 +132,10 @@ export class ViewVehicleComponent implements OnInit {
 
   get isLoggedInCustomer(): boolean {
     return this.authService.isCustomer() && !!this.authService.getCustomerId();
+  }
+
+  get minReturnDate(): string {
+    return getMinEndIsoDate(this.pickupDate);
   }
 
   get rentalDays(): number {
@@ -110,6 +152,22 @@ export class ViewVehicleComponent implements OnInit {
     return !!(this.pickupDate && this.returnDate && this.returnDate <= this.pickupDate);
   }
 
+  onPickupDateChange(): void {
+    const normalized = normalizeCoupledDates(this.pickupDate, this.returnDate, 2);
+    this.pickupDate = normalized.startDate;
+    this.returnDate = normalized.endDate;
+    this.validationMsg = '';
+    this.bookingError = '';
+  }
+
+  onReturnDateChange(): void {
+    if (this.pickupDate && this.returnDate && this.returnDate <= this.pickupDate) {
+      this.returnDate = addDaysIsoDate(this.pickupDate, 1);
+    }
+    this.validationMsg = '';
+    this.bookingError = '';
+  }
+
   searchVehicles(resetPage: boolean = false): void {
     this.validationMsg = '';
     this.errorMsg = '';
@@ -120,11 +178,13 @@ export class ViewVehicleComponent implements OnInit {
 
     if (this.minPrice !== null && this.maxPrice !== null && this.minPrice > this.maxPrice) {
       this.validationMsg = 'Minimum daily price cannot be greater than maximum daily price.';
+      this.toastService.warning(this.validationMsg, 'Filter Validation');
       return;
     }
 
     if (this.hasInvalidDates) {
       this.validationMsg = 'Return date must be after pickup date.';
+      this.toastService.warning(this.validationMsg, 'Check Dates');
       return;
     }
 
@@ -155,6 +215,15 @@ export class ViewVehicleComponent implements OnInit {
         this.vehicles = paged.items || [];
         this.totalCount = paged.totalCount ?? this.vehicles.length;
         this.totalPages = Math.max(1, paged.totalPages || 1);
+
+        if (this.requestedVehicleId) {
+          const restored = this.vehicles.find(v => v.vehicleId === this.requestedVehicleId);
+          if (restored) {
+            this.selectedVehicle = restored;
+            this.requestedVehicleId = null;
+          }
+        }
+
         if (!this.selectedVehicle || !this.vehicles.some(v => v.vehicleId === this.selectedVehicle?.vehicleId)) {
           this.selectedVehicle = this.vehicles.length > 0 ? this.vehicles[0] : null;
         }
@@ -166,6 +235,7 @@ export class ViewVehicleComponent implements OnInit {
         this.totalPages = 1;
         this.selectedVehicle = null;
         this.errorMsg = err.message || 'Unable to fetch vehicle fleet from the backend API.';
+        this.toastService.error(this.errorMsg, 'Fleet Unavailable');
         this.isLoading = false;
       }
     });
@@ -237,7 +307,7 @@ export class ViewVehicleComponent implements OnInit {
   }
 
   toggleCompare(vehicle: IVehicle): void {
-    this.compareNotice = '';
+    const wasSelected = this.isCompared(vehicle);
     const item: ICompareItem = {
       id: vehicle.vehicleId,
       category: 'Vehicle',
@@ -259,7 +329,11 @@ export class ViewVehicleComponent implements OnInit {
 
     const notice = this.compareService.toggle(item);
     if (notice) {
-      this.compareNotice = notice;
+      this.toastService.warning(notice, 'Compare Limit');
+    } else if (wasSelected) {
+      this.toastService.info(`Removed "${vehicle.vehicleName}" from comparison.`, 'Compare Updated', 2400);
+    } else {
+      this.toastService.success(`Added "${vehicle.vehicleName}" to side-by-side compare.`, 'Compare Added', 2600);
     }
   }
 
@@ -280,11 +354,14 @@ export class ViewVehicleComponent implements OnInit {
 
     if (this.hasInvalidDates) {
       this.bookingError = 'Return date must be after pickup date.';
+      this.toastService.warning(this.bookingError, 'Check Dates');
       return;
     }
 
     if (!this.isLoggedInCustomer) {
-      this.router.navigate(['/login'], { queryParams: { returnUrl: this.router.url } });
+      const returnUrl = this.buildReturnUrl();
+      this.toastService.info('Sign in to reserve your vehicle — your dates and vehicle choice are saved.', 'Sign In Required', 3500);
+      this.router.navigate(['/login'], { queryParams: { returnUrl } });
       return;
     }
 
@@ -306,12 +383,23 @@ export class ViewVehicleComponent implements OnInit {
         this.confirmedBooking = booking;
         this.specialRequests = '';
         this.isBooking = false;
+        this.toastService.success(
+          `Vehicle reserved! Reference: ${booking.bookingReference}`,
+          'Vehicle Reserved'
+        );
       },
       error: (err: Error) => {
         this.bookingError = err.message || 'Unable to reserve this vehicle right now.';
+        this.toastService.error(this.bookingError, 'Reservation Failed');
         this.isBooking = false;
       }
     });
+  }
+
+  printConfirmedItinerary(): void {
+    if (this.confirmedBooking) {
+      this.itineraryPrintService.printItinerary(this.confirmedBooking);
+    }
   }
 
   deleteVehicle(vehicle: IVehicle): void {
@@ -323,19 +411,32 @@ export class ViewVehicleComponent implements OnInit {
     this.adminService.deleteVehicle(vehicle.vehicleId).subscribe({
       next: () => {
         this.deletingVehicleId = null;
+        this.toastService.success(`Deleted "${vehicle.vehicleName}".`, 'Vehicle Removed');
         this.searchVehicles();
       },
       error: (err: Error) => {
         this.deletingVehicleId = null;
         this.errorMsg = err.message || 'Failed to delete vehicle.';
+        this.toastService.error(this.errorMsg, 'Delete Failed');
       }
     });
   }
 
-  private formatDate(date: Date): string {
-    const year = date.getFullYear();
-    const month = String(date.getMonth() + 1).padStart(2, '0');
-    const day = String(date.getDate()).padStart(2, '0');
-    return `${year}-${month}-${day}`;
+  private buildReturnUrl(): string {
+    const queryParams: Record<string, any> = {
+      pickupDate: this.pickupDate || undefined,
+      returnDate: this.returnDate || undefined,
+      guests: this.minSeats || undefined,
+      vehicleId: this.selectedVehicle?.vehicleId || undefined,
+      billingMode: this.billingMode !== 'daily' ? this.billingMode : undefined,
+      estimatedHours: this.billingMode === 'usage' ? this.estimatedHours : undefined,
+      estimatedKm: this.billingMode === 'usage' ? this.estimatedKm : undefined,
+      searchTerm: this.searchTerm.trim() || undefined,
+      city: this.city.trim() || undefined,
+      vehicleType: this.vehicleType || undefined,
+      specialRequests: this.specialRequests.trim() || undefined
+    };
+
+    return this.router.createUrlTree(['/vehicle'], { queryParams }).toString();
   }
 }

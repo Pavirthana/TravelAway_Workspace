@@ -1,8 +1,10 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, HostListener, OnInit } from '@angular/core';
 import { BookingService } from '../travelaway-services/booking-service/booking.service';
+import { ItineraryPrintService } from '../travelaway-services/itinerary-print-service/itinerary-print.service';
+import { ToastService } from '../travelaway-services/toast-service/toast.service';
 import { IBooking } from '../travelaway-interfaces/customer-interface/booking';
 
-type BookingTab = 'upcoming' | 'past' | 'all';
+type BookingTab = 'upcoming' | 'past' | 'cancelled';
 
 @Component({
   selector: 'app-my-bookings',
@@ -17,23 +19,38 @@ export class MyBookingsComponent implements OnInit {
 
   isLoading: boolean = false;
   errorMsg: string = '';
-  successMsg: string = '';
   cancellingId: number | null = null;
+  bookingToCancel: IBooking | null = null;
 
   readonly skeletonItems = [1, 2];
 
-  constructor(private bookingService: BookingService) { }
+  constructor(
+    private bookingService: BookingService,
+    private itineraryPrintService: ItineraryPrintService,
+    private toastService: ToastService
+  ) { }
 
   ngOnInit(): void {
     this.loadBookings();
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscapeKey(): void {
+    if (this.bookingToCancel && this.cancellingId === null) {
+      this.closeCancelModal();
+    }
   }
 
   get upcomingBookings(): IBooking[] {
     return this.bookings.filter(b => this.isUpcoming(b));
   }
 
+  get cancelledBookings(): IBooking[] {
+    return this.bookings.filter(b => this.isCancelled(b));
+  }
+
   get pastBookings(): IBooking[] {
-    return this.bookings.filter(b => !this.isUpcoming(b));
+    return this.bookings.filter(b => !this.isCancelled(b) && !this.isUpcoming(b));
   }
 
   get displayedBookings(): IBooking[] {
@@ -43,7 +60,7 @@ export class MyBookingsComponent implements OnInit {
     if (this.activeTab === 'past') {
       return this.pastBookings;
     }
-    return this.bookings;
+    return this.cancelledBookings;
   }
 
   setTab(tab: BookingTab): void {
@@ -62,6 +79,7 @@ export class MyBookingsComponent implements OnInit {
       error: (err: Error) => {
         this.bookings = [];
         this.errorMsg = err.message || 'Unable to load your bookings right now.';
+        this.toastService.error(this.errorMsg, 'Bookings Unavailable');
         this.isLoading = false;
       }
     });
@@ -78,26 +96,54 @@ export class MyBookingsComponent implements OnInit {
     return (status === 'confirmed' || status === 'pending') && this.isUpcoming(booking);
   }
 
-  cancelBooking(booking: IBooking): void {
-    if (!confirm(`Cancel booking ${booking.bookingReference}?`)) {
+  openCancelModal(booking: IBooking): void {
+    this.bookingToCancel = booking;
+  }
+
+  closeCancelModal(): void {
+    if (this.cancellingId !== null) {
+      return;
+    }
+    this.bookingToCancel = null;
+  }
+
+  confirmCancelBooking(): void {
+    if (!this.bookingToCancel) {
       return;
     }
 
+    const target = this.bookingToCancel;
     this.errorMsg = '';
-    this.successMsg = '';
-    this.cancellingId = booking.bookingId;
+    this.cancellingId = target.bookingId;
 
-    this.bookingService.cancelBooking(booking.bookingId).subscribe({
+    this.bookingService.cancelBooking(target.bookingId).subscribe({
       next: (updated) => {
         this.cancellingId = null;
-        booking.status = updated.status;
-        this.successMsg = `Booking ${booking.bookingReference} has been cancelled and moved to Past / Cancelled.`;
+        target.status = updated.status || 'Cancelled';
+        this.bookingToCancel = null;
+        this.toastService.success(
+          `Booking ${target.bookingReference} was cancelled and moved to Cancelled.`,
+          'Booking Cancelled'
+        );
       },
       error: (err: Error) => {
         this.cancellingId = null;
         this.errorMsg = err.message || 'Unable to cancel this booking.';
+        this.toastService.error(this.errorMsg, 'Cancellation Failed');
       }
     });
+  }
+
+  printItinerary(booking: IBooking): void {
+    this.itineraryPrintService.printItinerary(booking);
+  }
+
+  getBookingTitle(booking: IBooking): string {
+    return booking.itemName || booking.packageName || booking.hotelName || booking.vehicleName || `Item #${booking.itemId}`;
+  }
+
+  private isCancelled(booking: IBooking): boolean {
+    return (booking.status || '').toLowerCase() === 'cancelled';
   }
 
   private isUpcoming(booking: IBooking): boolean {

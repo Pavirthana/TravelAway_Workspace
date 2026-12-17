@@ -52,12 +52,24 @@
       <div class="row">
         <div class="col-md-2 col-sm-6 form-group">
           <label>Check-in</label>
-          <input type="date" name="checkInDate" [(ngModel)]="checkInDate" class="form-control">
+          <input
+            type="date"
+            name="checkInDate"
+            [(ngModel)]="checkInDate"
+            [min]="minDate"
+            (change)="onCheckInChange()"
+            class="form-control">
         </div>
 
         <div class="col-md-2 col-sm-6 form-group">
           <label>Check-out</label>
-          <input type="date" name="checkOutDate" [(ngModel)]="checkOutDate" class="form-control">
+          <input
+            type="date"
+            name="checkOutDate"
+            [(ngModel)]="checkOutDate"
+            [min]="minCheckOutDate"
+            (change)="onCheckOutChange()"
+            class="form-control">
         </div>
 
         <div class="col-md-1 col-sm-3 form-group">
@@ -100,10 +112,6 @@
     </div>
   </div>
 
-  <div *ngIf="compareNotice" class="alert alert-info">
-    <i class="fa fa-info-circle"></i> {{ compareNotice }}
-  </div>
-
   <!-- ERROR STATE -->
   <div *ngIf="!isLoading && errorMsg" class="alert alert-danger error-banner">
     <div><strong><i class="fa fa-exclamation-circle"></i> Error:</strong> {{ errorMsg }}</div>
@@ -118,14 +126,7 @@
     <div class="col-md-8">
       <!-- Loading Skeletons -->
       <div *ngIf="isLoading">
-        <div *ngFor="let s of skeletonItems" class="skeleton-card">
-          <div class="skeleton-banner"></div>
-          <div class="skeleton-body">
-            <div class="skeleton-line w-80"></div>
-            <div class="skeleton-line w-60"></div>
-            <div class="skeleton-line w-40"></div>
-          </div>
-        </div>
+        <app-skeleton-card *ngFor="let s of skeletonItems" variant="list"></app-skeleton-card>
       </div>
 
       <!-- Empty State -->
@@ -176,9 +177,9 @@
 
             <div class="hotel-card-bottom">
               <div>
-                <small class="text-muted">₹ {{ h.price | number }} / night</small>
+                <small class="text-muted">{{ h.price | travelPrice }} / night</small>
                 <div class="card-total">
-                  ₹ {{ getStayTotal(h) | number }}
+                  {{ getStayTotal(h) | travelPrice }}
                   <small>{{ stayNights }}N &middot; {{ rooms }}R (incl. fees &amp; tax)</small>
                 </div>
               </div>
@@ -240,8 +241,13 @@
           <div *ngIf="confirmedBooking" class="alert alert-success">
             <strong><i class="fa fa-check-circle"></i> Stay Confirmed!</strong><br>
             Ref: <strong>{{ confirmedBooking.bookingReference }}</strong><br>
-            Total Charged: <strong>₹ {{ confirmedBooking.totalPrice | number }}</strong><br>
-            <a routerLink="/my-bookings" class="btn btn-success btn-xs" style="margin-top: 6px;">View My Bookings &rarr;</a>
+            Total Charged: <strong>{{ confirmedBooking.totalPrice | travelPrice }}</strong><br>
+            <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px;">
+              <a routerLink="/my-bookings" class="btn btn-success btn-xs">View My Bookings &rarr;</a>
+              <button type="button" class="btn btn-default btn-xs" (click)="printConfirmedItinerary()">
+                <i class="fa fa-print"></i> Print Itinerary
+              </button>
+            </div>
           </div>
 
           <div *ngIf="bookingError" class="alert alert-danger">
@@ -251,11 +257,23 @@
           <div class="row">
             <div class="col-xs-6 form-group">
               <label>Check-in</label>
-              <input type="date" name="sumCheckIn" [(ngModel)]="checkInDate" class="form-control input-sm">
+              <input
+                type="date"
+                name="sumCheckIn"
+                [(ngModel)]="checkInDate"
+                [min]="minDate"
+                (change)="onCheckInChange()"
+                class="form-control input-sm">
             </div>
             <div class="col-xs-6 form-group">
               <label>Check-out</label>
-              <input type="date" name="sumCheckOut" [(ngModel)]="checkOutDate" class="form-control input-sm">
+              <input
+                type="date"
+                name="sumCheckOut"
+                [(ngModel)]="checkOutDate"
+                [min]="minCheckOutDate"
+                (change)="onCheckOutChange()"
+                class="form-control input-sm">
             </div>
           </div>
 
@@ -277,20 +295,20 @@
 
           <div class="stay-calculator">
             <div class="calc-row">
-              <span>₹ {{ selectedHotel.price | number }} &times; {{ stayNights }}N &times; {{ rooms }}R</span>
-              <span>₹ {{ getStaySubtotal(selectedHotel) | number }}</span>
+              <span>{{ selectedHotel.price | travelPrice }} &times; {{ stayNights }}N &times; {{ rooms }}R</span>
+              <span>{{ getStaySubtotal(selectedHotel) | travelPrice }}</span>
             </div>
             <div class="calc-row">
               <span>Service Fee (5%)</span>
-              <span>₹ {{ getStayServiceFee(selectedHotel) | number }}</span>
+              <span>{{ getStayServiceFee(selectedHotel) | travelPrice }}</span>
             </div>
             <div class="calc-row">
               <span>Taxes (12%)</span>
-              <span>₹ {{ getStayTax(selectedHotel) | number }}</span>
+              <span>{{ getStayTax(selectedHotel) | travelPrice }}</span>
             </div>
             <div class="calc-row calc-total">
               <span>Est. Stay Total</span>
-              <span>₹ {{ getStayTotal(selectedHotel) | number }}</span>
+              <span>{{ getStayTotal(selectedHotel) | travelPrice }}</span>
             </div>
           </div>
 

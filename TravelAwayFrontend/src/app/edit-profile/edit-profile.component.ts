@@ -5,6 +5,7 @@ import { DatePipe } from '@angular/common';
 import { AuthService } from '../travelaway-services/auth-service/auth.service';
 import { CustomerService } from '../travelaway-services/customer-service/customer.service';
 import { BookingService } from '../travelaway-services/booking-service/booking.service';
+import { ToastService } from '../travelaway-services/toast-service/toast.service';
 import { ICustomer } from '../travelaway-interfaces/customer-interface/customer';
 import { IBooking } from '../travelaway-interfaces/customer-interface/booking';
 
@@ -45,6 +46,7 @@ export class EditProfileComponent implements OnInit {
     private authService: AuthService,
     private customerService: CustomerService,
     private bookingService: BookingService,
+    private toastService: ToastService,
     private router: Router,
     public datepipe: DatePipe
   ) { }
@@ -120,28 +122,31 @@ export class EditProfileComponent implements OnInit {
         this.populateFromCustomer(updated);
         this.authService.updateStoredProfile(updated);
         this.successMsg = 'Your profile has been updated successfully.';
+        this.toastService.success(this.successMsg, 'Profile Saved');
       },
       error: (err: Error) => {
         this.isSaving = false;
         this.errorMsg = err.message || 'Failed to update profile. Please try again.';
+        this.toastService.error(this.errorMsg, 'Profile Update Failed');
       }
     });
   }
 
   cancelBooking(booking: IBooking): void {
-    if (!confirm(`Cancel booking ${booking.bookingReference}?`)) {
-      return;
-    }
-
     this.cancellingBookingId = booking.bookingId;
     this.bookingService.cancelBooking(booking.bookingId).subscribe({
       next: (updated) => {
         this.cancellingBookingId = null;
         booking.status = updated.status;
+        this.toastService.success(
+          `Booking ${booking.bookingReference} has been cancelled.`,
+          'Booking Cancelled'
+        );
       },
       error: (err: Error) => {
         this.cancellingBookingId = null;
         this.errorMsg = err.message || 'Unable to cancel booking.';
+        this.toastService.error(this.errorMsg, 'Cancellation Failed');
       }
     });
   }

@@ -241,7 +241,7 @@
           </div>
           <div class="booking-meta">
             <span><i class="fa fa-calendar"></i> {{ b.startDate | date:'mediumDate' }} &rarr; {{ b.endDate | date:'mediumDate' }}</span>
-            <strong>₹ {{ b.totalPrice | number }}</strong>
+            <strong>{{ b.totalPrice | travelPrice }}</strong>
           </div>
           <button
             *ngIf="b.status === 'Confirmed' || b.status === 'Pending'"

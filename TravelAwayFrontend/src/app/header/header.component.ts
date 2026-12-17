@@ -3,6 +3,12 @@ import { NavigationEnd, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { filter } from 'rxjs/operators';
 import { AuthService } from '../travelaway-services/auth-service/auth.service';
+import {
+  CurrencyCode,
+  CurrencyService,
+  ICurrencyOption
+} from '../travelaway-services/currency-service/currency.service';
+import { ToastService } from '../travelaway-services/toast-service/toast.service';
 import { IAuthSession } from '../travelaway-interfaces/customer-interface/customer';
 
 @Component({
@@ -18,16 +24,30 @@ export class HeaderComponent implements OnInit, OnDestroy {
   userDisplayName: string = '';
   isMenuOpen: boolean = false;
 
+  selectedCurrency: CurrencyCode = 'INR';
+  readonly currencies: readonly ICurrencyOption[];
+
   private subscriptions = new Subscription();
 
   constructor(
     private authService: AuthService,
+    private currencyService: CurrencyService,
+    private toastService: ToastService,
     private router: Router
-  ) { }
+  ) {
+    this.currencies = this.currencyService.currencies;
+    this.selectedCurrency = this.currencyService.current.code;
+  }
 
   ngOnInit(): void {
     this.subscriptions.add(
       this.authService.session$.subscribe(session => this.applySession(session))
+    );
+
+    this.subscriptions.add(
+      this.currencyService.currency$.subscribe(option => {
+        this.selectedCurrency = option.code;
+      })
     );
 
     this.subscriptions.add(
@@ -48,9 +68,16 @@ export class HeaderComponent implements OnInit, OnDestroy {
     this.isMenuOpen = !this.isMenuOpen;
   }
 
+  onCurrencyChange(code: CurrencyCode): void {
+    this.currencyService.setCurrency(code);
+    const active = this.currencyService.current;
+    this.toastService.info(`Display prices switched to ${active.label}.`, 'Currency Updated', 2600);
+  }
+
   logout(): void {
     this.isMenuOpen = false;
     this.authService.logout('/home');
+    this.toastService.info('You have been signed out safely.', 'Signed Out', 3000);
   }
 
   private applySession(session: IAuthSession | null): void {

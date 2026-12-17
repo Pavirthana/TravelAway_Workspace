@@ -55,14 +55,14 @@
           <tr>
             <th>Base Rate</th>
             <td *ngFor="let item of items" [class.best-cell]="lowestPrice !== null && item.price === lowestPrice">
-              <strong>₹ {{ item.price | number }}</strong> <small>{{ item.priceLabel }}</small>
+              <strong>{{ item.price | travelPrice }}</strong> <small>{{ item.priceLabel }}</small>
               <span *ngIf="lowestPrice !== null && item.price === lowestPrice" class="label label-success best-tag">Best Price</span>
             </td>
           </tr>
           <tr>
             <th>Est. Total (incl. fees &amp; tax)</th>
             <td *ngFor="let item of items">
-              <strong class="total-highlight">₹ {{ item.estimatedTotal | number }}</strong>
+              <strong class="total-highlight">{{ item.estimatedTotal | travelPrice }}</strong>
             </td>
           </tr>
           <tr>

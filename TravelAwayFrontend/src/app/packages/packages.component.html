@@ -53,12 +53,24 @@
       <div class="row">
         <div class="col-md-3 col-sm-6 form-group">
           <label>Travel Start Date</label>
-          <input type="date" name="travelStartDate" [(ngModel)]="travelStartDate" class="form-control">
+          <input
+            type="date"
+            name="travelStartDate"
+            [(ngModel)]="travelStartDate"
+            [min]="minDate"
+            (change)="onStartDateChange()"
+            class="form-control">
         </div>
 
         <div class="col-md-3 col-sm-6 form-group">
           <label>Travel End Date</label>
-          <input type="date" name="travelEndDate" [(ngModel)]="travelEndDate" class="form-control">
+          <input
+            type="date"
+            name="travelEndDate"
+            [(ngModel)]="travelEndDate"
+            [min]="minEndDate"
+            (change)="onEndDateChange()"
+            class="form-control">
         </div>
 
         <div class="col-md-3 col-sm-6 form-group">
@@ -91,22 +103,10 @@
     </div>
   </div>
 
-  <div *ngIf="compareNotice" class="alert alert-info">
-    <i class="fa fa-info-circle"></i> {{ compareNotice }}
-  </div>
-
   <!-- LOADING SKELETONS -->
   <div *ngIf="isLoading" class="row">
     <div *ngFor="let s of skeletonItems" class="col-md-4 col-sm-6">
-      <div class="skeleton-card">
-        <div class="skeleton-banner"></div>
-        <div class="skeleton-body">
-          <div class="skeleton-line w-80"></div>
-          <div class="skeleton-line w-60"></div>
-          <div class="skeleton-line w-80"></div>
-          <div class="skeleton-line w-40"></div>
-        </div>
-      </div>
+      <app-skeleton-card variant="grid"></app-skeleton-card>
     </div>
   </div>
 
@@ -162,9 +162,9 @@
 
           <div class="pricing-footer">
             <div class="price-summary">
-              <small class="text-muted">₹ {{ pack.price | number }} / person</small>
+              <small class="text-muted">{{ pack.price | travelPrice }} / person</small>
               <div class="dynamic-total">
-                ₹ {{ getEstimatedTotalWithFees(pack) | number }}
+                {{ getEstimatedTotalWithFees(pack) | travelPrice }}
                 <small>est. for {{ guests }} (incl. fees &amp; tax)</small>
               </div>
             </div>

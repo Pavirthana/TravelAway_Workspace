@@ -5,8 +5,16 @@ import { AdminServiceService } from '../travelaway-services/admin-service/admin-
 import { BookingService } from '../travelaway-services/booking-service/booking.service';
 import { CompareService, ICompareItem } from '../travelaway-services/compare-service/compare.service';
 import { CustomerService } from '../travelaway-services/customer-service/customer.service';
+import { ItineraryPrintService } from '../travelaway-services/itinerary-print-service/itinerary-print.service';
+import { ToastService } from '../travelaway-services/toast-service/toast.service';
 import { IHotel, IHotelFilter } from '../travelaway-interfaces/customer-interface/hotel';
 import { IBooking } from '../travelaway-interfaces/customer-interface/booking';
+import {
+  addDaysIsoDate,
+  getMinEndIsoDate,
+  getTodayIsoDate,
+  normalizeCoupledDates
+} from '../core/utils/date-range.util';
 
 @Component({
   selector: 'app-view-hotel',
@@ -28,6 +36,8 @@ export class ViewHotelComponent implements OnInit {
   rooms: number = 1;
   sortBy: string = 'price_asc';
 
+  readonly minDate: string = getTodayIsoDate();
+
   // Pagination & UI state
   page: number = 1;
   pageSize: number = 10;
@@ -37,10 +47,10 @@ export class ViewHotelComponent implements OnInit {
   isLoading: boolean = false;
   errorMsg: string = '';
   validationMsg: string = '';
-  compareNotice: string = '';
 
   // Sticky booking summary state
   selectedHotel: IHotel | null = null;
+  private requestedHotelId: number | null = null;
   specialRequests: string = '';
   isBooking: boolean = false;
   bookingError: string = '';
@@ -55,20 +65,24 @@ export class ViewHotelComponent implements OnInit {
     private bookingService: BookingService,
     private compareService: CompareService,
     private customerService: CustomerService,
+    private itineraryPrintService: ItineraryPrintService,
+    private toastService: ToastService,
     private route: ActivatedRoute,
     private router: Router
   ) { }
 
   ngOnInit(): void {
-    const today = new Date();
-    const defaultIn = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 3);
-    const defaultOut = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 6);
+    const defaultIn = addDaysIsoDate(this.minDate, 3);
+    const defaultOut = addDaysIsoDate(this.minDate, 6);
 
     this.route.queryParamMap.subscribe(params => {
       this.searchTerm = params.get('searchTerm') || params.get('search') || '';
       this.city = params.get('city') || '';
-      this.checkInDate = params.get('startDate') || params.get('checkInDate') || this.formatDate(defaultIn);
-      this.checkOutDate = params.get('endDate') || params.get('checkOutDate') || this.formatDate(defaultOut);
+      const rawIn = params.get('startDate') || params.get('checkInDate') || defaultIn;
+      const rawOut = params.get('endDate') || params.get('checkOutDate') || defaultOut;
+      const normalized = normalizeCoupledDates(rawIn, rawOut, 3);
+      this.checkInDate = normalized.startDate;
+      this.checkOutDate = normalized.endDate;
 
       const guestsParam = Number(params.get('guests'));
       if (!isNaN(guestsParam) && guestsParam >= 1) {
@@ -78,6 +92,14 @@ export class ViewHotelComponent implements OnInit {
       const roomsParam = Number(params.get('rooms'));
       if (!isNaN(roomsParam) && roomsParam >= 1) {
         this.rooms = roomsParam;
+      }
+
+      const hotelIdParam = Number(params.get('hotelId'));
+      this.requestedHotelId = !isNaN(hotelIdParam) && hotelIdParam > 0 ? hotelIdParam : null;
+
+      const requestsParam = params.get('specialRequests');
+      if (requestsParam !== null) {
+        this.specialRequests = requestsParam;
       }
 
       this.page = 1;
@@ -91,6 +113,10 @@ export class ViewHotelComponent implements OnInit {
 
   get isLoggedInCustomer(): boolean {
     return this.authService.isCustomer() && !!this.authService.getCustomerId();
+  }
+
+  get minCheckOutDate(): string {
+    return getMinEndIsoDate(this.checkInDate);
   }
 
   get stayNights(): number {
@@ -107,6 +133,22 @@ export class ViewHotelComponent implements OnInit {
     return !!(this.checkInDate && this.checkOutDate && this.checkOutDate <= this.checkInDate);
   }
 
+  onCheckInChange(): void {
+    const normalized = normalizeCoupledDates(this.checkInDate, this.checkOutDate, 2);
+    this.checkInDate = normalized.startDate;
+    this.checkOutDate = normalized.endDate;
+    this.validationMsg = '';
+    this.bookingError = '';
+  }
+
+  onCheckOutChange(): void {
+    if (this.checkInDate && this.checkOutDate && this.checkOutDate <= this.checkInDate) {
+      this.checkOutDate = addDaysIsoDate(this.checkInDate, 1);
+    }
+    this.validationMsg = '';
+    this.bookingError = '';
+  }
+
   searchHotels(resetPage: boolean = false): void {
     this.validationMsg = '';
     this.errorMsg = '';
@@ -117,11 +159,13 @@ export class ViewHotelComponent implements OnInit {
 
     if (this.minPrice !== null && this.maxPrice !== null && this.minPrice > this.maxPrice) {
       this.validationMsg = 'Minimum price cannot be greater than maximum price.';
+      this.toastService.warning(this.validationMsg, 'Filter Validation');
       return;
     }
 
     if (this.hasInvalidDates) {
       this.validationMsg = 'Check-out date must be after check-in date.';
+      this.toastService.warning(this.validationMsg, 'Check Dates');
       return;
     }
 
@@ -152,6 +196,15 @@ export class ViewHotelComponent implements OnInit {
         this.hotels = paged.items || [];
         this.totalCount = paged.totalCount ?? this.hotels.length;
         this.totalPages = Math.max(1, paged.totalPages || 1);
+
+        if (this.requestedHotelId) {
+          const restored = this.hotels.find(h => h.hotelId === this.requestedHotelId);
+          if (restored) {
+            this.selectedHotel = restored;
+            this.requestedHotelId = null;
+          }
+        }
+
         if (!this.selectedHotel || !this.hotels.some(h => h.hotelId === this.selectedHotel?.hotelId)) {
           this.selectedHotel = this.hotels.length > 0 ? this.hotels[0] : null;
         }
@@ -163,6 +216,7 @@ export class ViewHotelComponent implements OnInit {
         this.totalPages = 1;
         this.selectedHotel = null;
         this.errorMsg = err.message || 'Unable to fetch hotel listings from the backend API.';
+        this.toastService.error(this.errorMsg, 'Hotels Unavailable');
         this.isLoading = false;
       }
     });
@@ -232,7 +286,7 @@ export class ViewHotelComponent implements OnInit {
   }
 
   toggleCompare(hotel: IHotel): void {
-    this.compareNotice = '';
+    const wasSelected = this.isCompared(hotel);
     const item: ICompareItem = {
       id: hotel.hotelId,
       category: 'Hotel',
@@ -254,7 +308,11 @@ export class ViewHotelComponent implements OnInit {
 
     const notice = this.compareService.toggle(item);
     if (notice) {
-      this.compareNotice = notice;
+      this.toastService.warning(notice, 'Compare Limit');
+    } else if (wasSelected) {
+      this.toastService.info(`Removed "${hotel.hotelName}" from comparison.`, 'Compare Updated', 2400);
+    } else {
+      this.toastService.success(`Added "${hotel.hotelName}" to side-by-side compare.`, 'Compare Added', 2600);
     }
   }
 
@@ -275,11 +333,14 @@ export class ViewHotelComponent implements OnInit {
 
     if (this.hasInvalidDates) {
       this.bookingError = 'Check-out date must be after check-in date.';
+      this.toastService.warning(this.bookingError, 'Check Dates');
       return;
     }
 
     if (!this.isLoggedInCustomer) {
-      this.router.navigate(['/login'], { queryParams: { returnUrl: this.router.url } });
+      const returnUrl = this.buildReturnUrl();
+      this.toastService.info('Sign in to complete your hotel stay — your dates and rooms are saved.', 'Sign In Required', 3500);
+      this.router.navigate(['/login'], { queryParams: { returnUrl } });
       return;
     }
 
@@ -300,12 +361,23 @@ export class ViewHotelComponent implements OnInit {
         this.confirmedBooking = booking;
         this.specialRequests = '';
         this.isBooking = false;
+        this.toastService.success(
+          `Stay confirmed! Reference: ${booking.bookingReference}`,
+          'Hotel Booked'
+        );
       },
       error: (err: Error) => {
         this.bookingError = err.message || 'Unable to book this hotel right now.';
+        this.toastService.error(this.bookingError, 'Booking Failed');
         this.isBooking = false;
       }
     });
+  }
+
+  printConfirmedItinerary(): void {
+    if (this.confirmedBooking) {
+      this.itineraryPrintService.printItinerary(this.confirmedBooking);
+    }
   }
 
   deleteHotel(hotel: IHotel): void {
@@ -317,19 +389,29 @@ export class ViewHotelComponent implements OnInit {
     this.adminService.deleteHotel(hotel.hotelId).subscribe({
       next: () => {
         this.deletingHotelId = null;
+        this.toastService.success(`Deleted "${hotel.hotelName}".`, 'Hotel Removed');
         this.searchHotels();
       },
       error: (err: Error) => {
         this.deletingHotelId = null;
         this.errorMsg = err.message || 'Failed to delete hotel.';
+        this.toastService.error(this.errorMsg, 'Delete Failed');
       }
     });
   }
 
-  private formatDate(date: Date): string {
-    const year = date.getFullYear();
-    const month = String(date.getMonth() + 1).padStart(2, '0');
-    const day = String(date.getDate()).padStart(2, '0');
-    return `${year}-${month}-${day}`;
+  private buildReturnUrl(): string {
+    const queryParams: Record<string, any> = {
+      checkInDate: this.checkInDate || undefined,
+      checkOutDate: this.checkOutDate || undefined,
+      guests: this.guests || undefined,
+      rooms: this.rooms || undefined,
+      hotelId: this.selectedHotel?.hotelId || undefined,
+      searchTerm: this.searchTerm.trim() || undefined,
+      city: this.city.trim() || undefined,
+      specialRequests: this.specialRequests.trim() || undefined
+    };
+
+    return this.router.createUrlTree(['/hotel'], { queryParams }).toString();
   }
 }

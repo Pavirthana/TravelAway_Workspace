@@ -2,7 +2,14 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CustomerService } from '../travelaway-services/customer-service/customer.service';
 import { CompareService, ICompareItem } from '../travelaway-services/compare-service/compare.service';
+import { ToastService } from '../travelaway-services/toast-service/toast.service';
 import { IPackageFilter, IPackages } from '../travelaway-interfaces/customer-interface/packages';
+import {
+  addDaysIsoDate,
+  getMinEndIsoDate,
+  getTodayIsoDate,
+  normalizeCoupledDates
+} from '../core/utils/date-range.util';
 
 @Component({
   selector: 'app-packages',
@@ -23,6 +30,8 @@ export class PackagesComponent implements OnInit {
   travelEndDate: string = '';
   sortBy: string = 'price_asc';
 
+  readonly minDate: string = getTodayIsoDate();
+
   // Pagination & UI state
   page: number = 1;
   pageSize: number = 9;
@@ -32,13 +41,13 @@ export class PackagesComponent implements OnInit {
   isLoading: boolean = false;
   errorMsg: string = '';
   validationMsg: string = '';
-  compareNotice: string = '';
 
   readonly skeletonItems = [1, 2, 3, 4, 5, 6];
 
   constructor(
     private customerService: CustomerService,
     private compareService: CompareService,
+    private toastService: ToastService,
     private route: ActivatedRoute,
     private router: Router
   ) { }
@@ -51,6 +60,12 @@ export class PackagesComponent implements OnInit {
       this.travelStartDate = params.get('startDate') || '';
       this.travelEndDate = params.get('endDate') || '';
 
+      if (this.travelStartDate) {
+        const normalized = normalizeCoupledDates(this.travelStartDate, this.travelEndDate, 4);
+        this.travelStartDate = normalized.startDate;
+        this.travelEndDate = normalized.endDate;
+      }
+
       const guestsParam = Number(params.get('guests'));
       if (!isNaN(guestsParam) && guestsParam >= 1) {
         this.guests = guestsParam;
@@ -59,6 +74,27 @@ export class PackagesComponent implements OnInit {
       this.page = 1;
       this.searchPackages();
     });
+  }
+
+  get minEndDate(): string {
+    return getMinEndIsoDate(this.travelStartDate);
+  }
+
+  onStartDateChange(): void {
+    if (!this.travelStartDate) {
+      return;
+    }
+    const normalized = normalizeCoupledDates(this.travelStartDate, this.travelEndDate, 4);
+    this.travelStartDate = normalized.startDate;
+    this.travelEndDate = normalized.endDate;
+    this.validationMsg = '';
+  }
+
+  onEndDateChange(): void {
+    if (this.travelStartDate && this.travelEndDate && this.travelEndDate <= this.travelStartDate) {
+      this.travelEndDate = addDaysIsoDate(this.travelStartDate, 1);
+    }
+    this.validationMsg = '';
   }
 
   searchPackages(resetPage: boolean = false): void {
@@ -71,11 +107,13 @@ export class PackagesComponent implements OnInit {
 
     if (this.minPrice !== null && this.maxPrice !== null && this.minPrice > this.maxPrice) {
       this.validationMsg = 'Minimum price cannot be greater than maximum price.';
+      this.toastService.warning(this.validationMsg, 'Filter Validation');
       return;
     }
 
     if (this.travelStartDate && this.travelEndDate && this.travelEndDate <= this.travelStartDate) {
       this.validationMsg = 'Travel end date must be after the travel start date.';
+      this.toastService.warning(this.validationMsg, 'Filter Validation');
       return;
     }
 
@@ -108,6 +146,7 @@ export class PackagesComponent implements OnInit {
         this.totalCount = 0;
         this.totalPages = 1;
         this.errorMsg = err.message || 'Unable to load tour packages. Please check API connection.';
+        this.toastService.error(this.errorMsg, 'Packages Unavailable');
         this.isLoading = false;
       }
     });
@@ -153,7 +192,7 @@ export class PackagesComponent implements OnInit {
   }
 
   toggleCompare(pack: IPackages): void {
-    this.compareNotice = '';
+    const wasSelected = this.isCompared(pack);
     const item: ICompareItem = {
       id: pack.packageId,
       category: 'Package',
@@ -176,7 +215,11 @@ export class PackagesComponent implements OnInit {
 
     const notice = this.compareService.toggle(item);
     if (notice) {
-      this.compareNotice = notice;
+      this.toastService.warning(notice, 'Compare Limit');
+    } else if (wasSelected) {
+      this.toastService.info(`Removed "${pack.packageName}" from comparison.`, 'Compare Updated', 2400);
+    } else {
+      this.toastService.success(`Added "${pack.packageName}" to side-by-side compare.`, 'Compare Added', 2600);
     }
   }
 

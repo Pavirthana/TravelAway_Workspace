@@ -38,6 +38,23 @@
 
       <!-- Session / Role-Aware Actions -->
       <ul class="nav navbar-nav navbar-right">
+        <!-- Currency Switcher -->
+        <li class="currency-nav-item">
+          <label class="sr-only" for="header-currency-select">Display currency</label>
+          <div class="currency-switcher-wrap" title="Switch display currency">
+            <i class="fa fa-globe currency-icon"></i>
+            <select
+              id="header-currency-select"
+              name="headerCurrency"
+              class="currency-select"
+              [ngModel]="selectedCurrency"
+              (ngModelChange)="onCurrencyChange($event)"
+              aria-label="Select display currency">
+              <option *ngFor="let c of currencies" [value]="c.code">{{ c.label }}</option>
+            </select>
+          </div>
+        </li>
+
         <!-- Admin Quick Management -->
         <li *ngIf="admin" routerLinkActive="active">
           <a routerLink="/addHotel"><i class="fa fa-plus-circle"></i> Add Hotel</a>
