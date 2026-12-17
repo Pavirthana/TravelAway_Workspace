@@ -138,16 +138,15 @@ namespace TravelAway.API.Tests
 
         private CustomerController CreateCustomerController(ClaimsPrincipal user)
         {
-            return new CustomerController(
+            var customerService = new CustomerService(
                 _customers,
-                _packages,
-                _hotels,
-                _vehicles,
                 _bookings,
                 _contacts,
                 new StubPasswordService(),
-                new StubJwtTokenService(),
-                _bookingService)
+                _bookingService);
+            var catalogService = new CatalogService(_packages, _hotels, _vehicles);
+
+            return new CustomerController(customerService, catalogService, _bookingService)
             {
                 ControllerContext = new ControllerContext
                 {

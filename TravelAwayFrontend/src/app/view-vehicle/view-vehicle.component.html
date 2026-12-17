@@ -58,12 +58,24 @@
       <div class="row">
         <div class="col-md-2 col-sm-6 form-group">
           <label>Pickup Date</label>
-          <input type="date" name="pickupDate" [(ngModel)]="pickupDate" class="form-control">
+          <input
+            type="date"
+            name="pickupDate"
+            [(ngModel)]="pickupDate"
+            [min]="minDate"
+            (change)="onPickupDateChange()"
+            class="form-control">
         </div>
 
         <div class="col-md-2 col-sm-6 form-group">
           <label>Return Date</label>
-          <input type="date" name="returnDate" [(ngModel)]="returnDate" class="form-control">
+          <input
+            type="date"
+            name="returnDate"
+            [(ngModel)]="returnDate"
+            [min]="minReturnDate"
+            (change)="onReturnDateChange()"
+            class="form-control">
         </div>
 
         <div class="col-md-2 col-sm-6 form-group">
@@ -81,7 +93,7 @@
             <option value="price_asc">Daily Rate: Low to High</option>
             <option value="price_desc">Daily Rate: High to Low</option>
             <option value="rating_desc">Rating: Highest First</option>
-            <option value="seats">Seating Capacity</option>
+            <option value="seats_desc">Seating Capacity: Most First</option>
             <option value="name">Model Name</option>
           </select>
         </div>
@@ -105,10 +117,6 @@
     </div>
   </div>
 
-  <div *ngIf="compareNotice" class="alert alert-info">
-    <i class="fa fa-info-circle"></i> {{ compareNotice }}
-  </div>
-
   <!-- ERROR STATE -->
   <div *ngIf="!isLoading && errorMsg" class="alert alert-danger error-banner">
     <div><strong><i class="fa fa-exclamation-circle"></i> Error:</strong> {{ errorMsg }}</div>
@@ -122,14 +130,7 @@
     <div class="col-md-8">
       <!-- Loading Skeletons -->
       <div *ngIf="isLoading">
-        <div *ngFor="let s of skeletonItems" class="skeleton-card">
-          <div class="skeleton-banner"></div>
-          <div class="skeleton-body">
-            <div class="skeleton-line w-80"></div>
-            <div class="skeleton-line w-60"></div>
-            <div class="skeleton-line w-40"></div>
-          </div>
-        </div>
+        <app-skeleton-card *ngFor="let s of skeletonItems" variant="list"></app-skeleton-card>
       </div>
 
       <!-- Empty State -->
@@ -170,15 +171,15 @@
               <span><i class="fa fa-users"></i> {{ v.seatingCapacity || 4 }} Seats</span>
               <span *ngIf="v.fuelType"><i class="fa fa-tint"></i> {{ v.fuelType }}</span>
               <span *ngIf="v.transmission"><i class="fa fa-cog"></i> {{ v.transmission }}</span>
-              <span><i class="fa fa-clock-o"></i> ₹ {{ v.ratePerHour | number }}/hr</span>
-              <span><i class="fa fa-road"></i> ₹ {{ v.ratePerKm | number }}/km</span>
+              <span><i class="fa fa-clock-o"></i> {{ v.ratePerHour | travelPrice }}/hr</span>
+              <span><i class="fa fa-road"></i> {{ v.ratePerKm | travelPrice }}/km</span>
             </div>
 
             <div class="vehicle-card-bottom">
               <div>
-                <small class="text-muted">₹ {{ getDailyRate(v) | number }} / day</small>
+                <small class="text-muted">{{ getDailyRate(v) | travelPrice }} / day</small>
                 <div class="card-total">
-                  ₹ {{ getRentalTotal(v) | number }}
+                  {{ getRentalTotal(v) | travelPrice }}
                   <small>{{ billingMode === 'daily' ? (rentalDays + 'd') : (estimatedHours + 'h + ' + estimatedKm + 'km') }} (incl. fees &amp; tax)</small>
                 </div>
               </div>
@@ -201,6 +202,15 @@
                   <i class="fa fa-balance-scale"></i> {{ isCompared(v) ? 'Added' : 'Compare' }}
                 </button>
                 <button
+                  type="button"
+                  class="wishlist-heart-btn"
+                  [class.saved]="isSaved(v)"
+                  (click)="toggleWishlist(v)"
+                  [title]="isSaved(v) ? 'Remove from Saved Trips' : 'Save to Wishlist'"
+                  [attr.aria-label]="isSaved(v) ? 'Remove from Saved Trips' : 'Save to Wishlist'">
+                  <i class="fa" [ngClass]="isSaved(v) ? 'fa-heart' : 'fa-heart-o'"></i>
+                </button>
+                <button
                   *ngIf="isAdmin"
                   type="button"
                   class="btn btn-danger btn-sm"
@@ -219,6 +229,15 @@
           <span>Page {{ page }} of {{ totalPages }}</span>
           <button type="button" class="btn btn-default btn-sm" (click)="goToPage(page + 1)" [disabled]="page >= totalPages">Next &raquo;</button>
         </div>
+
+        <!-- Reviews & Ratings for Selected Vehicle -->
+        <app-reviews-section
+          *ngIf="selectedVehicle"
+          itemType="Vehicle"
+          [itemId]="selectedVehicle.vehicleId"
+          [itemName]="selectedVehicle.vehicleName"
+          (ratingUpdated)="onVehicleRatingUpdated($event)">
+        </app-reviews-section>
       </div>
     </div>
 
@@ -232,16 +251,31 @@
         </div>
 
         <div *ngIf="selectedVehicle">
-          <div class="selected-banner">
-            <strong>{{ selectedVehicle.vehicleName }}</strong>
-            <small>{{ selectedVehicle.vehicleType }} &middot; {{ selectedVehicle.seatingCapacity || 4 }} Seats &middot; {{ selectedVehicle.rating || 4.5 }}★</small>
+          <div class="selected-banner" style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+            <div>
+              <strong>{{ selectedVehicle.vehicleName }}</strong>
+              <small style="display: block;">{{ selectedVehicle.vehicleType }} &middot; {{ selectedVehicle.seatingCapacity || 4 }} Seats &middot; {{ selectedVehicle.rating || 4.5 }}★</small>
+            </div>
+            <button
+              type="button"
+              class="wishlist-heart-btn"
+              [class.saved]="isSaved(selectedVehicle)"
+              (click)="toggleWishlist(selectedVehicle)"
+              [title]="isSaved(selectedVehicle) ? 'Saved' : 'Save Vehicle'">
+              <i class="fa" [ngClass]="isSaved(selectedVehicle) ? 'fa-heart' : 'fa-heart-o'"></i>
+            </button>
           </div>
 
           <div *ngIf="confirmedBooking" class="alert alert-success">
             <strong><i class="fa fa-check-circle"></i> Vehicle Reserved!</strong><br>
             Ref: <strong>{{ confirmedBooking.bookingReference }}</strong><br>
-            Total Charged: <strong>₹ {{ confirmedBooking.totalPrice | number }}</strong><br>
-            <a routerLink="/my-bookings" class="btn btn-success btn-xs" style="margin-top: 6px;">View My Bookings &rarr;</a>
+            Total Charged: <strong>{{ confirmedBooking.totalPrice | travelPrice }}</strong><br>
+            <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px;">
+              <a routerLink="/my-bookings" class="btn btn-success btn-xs">View My Bookings &rarr;</a>
+              <button type="button" class="btn btn-default btn-xs" (click)="printConfirmedItinerary()">
+                <i class="fa fa-print"></i> Print Itinerary
+              </button>
+            </div>
           </div>
 
           <div *ngIf="bookingError" class="alert alert-danger">
@@ -251,20 +285,42 @@
           <div class="row">
             <div class="col-xs-6 form-group">
               <label>Pickup</label>
-              <input type="date" name="sumPickup" [(ngModel)]="pickupDate" class="form-control input-sm">
+              <input
+                type="date"
+                name="sumPickup"
+                [(ngModel)]="pickupDate"
+                [min]="minDate"
+                (change)="onPickupDateChange()"
+                class="form-control input-sm">
             </div>
             <div class="col-xs-6 form-group">
               <label>Return</label>
-              <input type="date" name="sumReturn" [(ngModel)]="returnDate" class="form-control input-sm">
+              <input
+                type="date"
+                name="sumReturn"
+                [(ngModel)]="returnDate"
+                [min]="minReturnDate"
+                (change)="onReturnDateChange()"
+                class="form-control input-sm">
             </div>
           </div>
 
-          <div class="form-group">
-            <label>Estimate Mode</label>
-            <select name="sumMode" [(ngModel)]="billingMode" class="form-control input-sm">
-              <option value="daily">Daily Rate ({{ rentalDays }} day{{ rentalDays === 1 ? '' : 's' }})</option>
-              <option value="usage">Hourly + Distance Estimator</option>
-            </select>
+          <div class="row">
+            <div class="col-xs-6 form-group">
+              <label>Passengers</label>
+              <input type="number" name="sumPassengers" [(ngModel)]="passengers" min="1" max="60" class="form-control input-sm">
+            </div>
+            <div class="col-xs-6 form-group">
+              <label>Estimate Mode</label>
+              <select name="sumMode" [(ngModel)]="billingMode" class="form-control input-sm">
+                <option value="daily">Daily ({{ rentalDays }}d)</option>
+                <option value="usage">Hourly + Km</option>
+              </select>
+            </div>
+          </div>
+
+          <div *ngIf="seatingCapacityError" class="alert alert-warning" style="padding: 8px 10px; font-size: 12px; margin-bottom: 10px;">
+            <i class="fa fa-exclamation-triangle"></i> {{ seatingCapacityError }}
           </div>
 
           <div class="row" *ngIf="billingMode === 'usage'">
@@ -285,24 +341,24 @@
 
           <div class="rental-calc">
             <div class="calc-row" *ngIf="billingMode === 'daily'">
-              <span>{{ rentalDays }} day{{ rentalDays === 1 ? '' : 's' }} &times; ₹ {{ getDailyRate(selectedVehicle) | number }}</span>
-              <span>₹ {{ getRentalSubtotal(selectedVehicle) | number }}</span>
+              <span>{{ rentalDays }} day{{ rentalDays === 1 ? '' : 's' }} &times; {{ getDailyRate(selectedVehicle) | travelPrice }}</span>
+              <span>{{ getRentalSubtotal(selectedVehicle) | travelPrice }}</span>
             </div>
             <div class="calc-row" *ngIf="billingMode === 'usage'">
               <span>{{ estimatedHours }}h + {{ estimatedKm }} km</span>
-              <span>₹ {{ getRentalSubtotal(selectedVehicle) | number }}</span>
+              <span>{{ getRentalSubtotal(selectedVehicle) | travelPrice }}</span>
             </div>
             <div class="calc-row">
               <span>Service Fee (5%)</span>
-              <span>₹ {{ getRentalServiceFee(selectedVehicle) | number }}</span>
+              <span>{{ getRentalServiceFee(selectedVehicle) | travelPrice }}</span>
             </div>
             <div class="calc-row">
               <span>Taxes (12%)</span>
-              <span>₹ {{ getRentalTax(selectedVehicle) | number }}</span>
+              <span>{{ getRentalTax(selectedVehicle) | travelPrice }}</span>
             </div>
             <div class="calc-row calc-total">
               <span>Est. Rental Total</span>
-              <span>₹ {{ getRentalTotal(selectedVehicle) | number }}</span>
+              <span>{{ getRentalTotal(selectedVehicle) | travelPrice }}</span>
             </div>
           </div>
 
@@ -311,7 +367,7 @@
             class="btn btn-success btn-lg btn-block"
             style="font-weight: 700;"
             (click)="bookSelectedVehicle()"
-            [disabled]="isBooking || hasInvalidDates">
+            [disabled]="isBooking || hasInvalidDates || !!seatingCapacityError">
             <i class="fa" [ngClass]="isBooking ? 'fa-spinner fa-spin' : 'fa-check-circle'"></i>
             {{ isBooking ? 'Reserving Vehicle...' : (isLoggedInCustomer ? 'Confirm Vehicle Reservation' : 'Sign In to Reserve') }}
           </button>

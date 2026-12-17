@@ -111,14 +111,14 @@ namespace TravelAway.API.Repositories
 
             query = (filter.SortBy?.Trim().ToLowerInvariant()) switch
             {
-                "price_asc" => query.OrderBy(h => h.Price),
-                "price_desc" => query.OrderByDescending(h => h.Price),
-                "price" => filter.SortDescending ? query.OrderByDescending(h => h.Price) : query.OrderBy(h => h.Price),
-                "rating_desc" => query.OrderByDescending(h => h.Rating),
-                "rating_asc" => query.OrderBy(h => h.Rating),
-                "rating" => filter.SortDescending ? query.OrderByDescending(h => h.Rating) : query.OrderBy(h => h.Rating),
-                "city" => filter.SortDescending ? query.OrderByDescending(h => h.City) : query.OrderBy(h => h.City),
-                _ => filter.SortDescending ? query.OrderByDescending(h => h.HotelName) : query.OrderBy(h => h.HotelName)
+                "price_asc" => query.OrderBy(h => h.Price).ThenBy(h => h.HotelId),
+                "price_desc" => query.OrderByDescending(h => h.Price).ThenBy(h => h.HotelId),
+                "price" => (filter.SortDescending ? query.OrderByDescending(h => h.Price) : query.OrderBy(h => h.Price)).ThenBy(h => h.HotelId),
+                "rating_desc" => query.OrderByDescending(h => h.Rating).ThenBy(h => h.HotelId),
+                "rating_asc" => query.OrderBy(h => h.Rating).ThenBy(h => h.HotelId),
+                "rating" => (filter.SortDescending ? query.OrderByDescending(h => h.Rating) : query.OrderBy(h => h.Rating)).ThenBy(h => h.HotelId),
+                "city" => (filter.SortDescending ? query.OrderByDescending(h => h.City) : query.OrderBy(h => h.City)).ThenBy(h => h.HotelId),
+                _ => (filter.SortDescending ? query.OrderByDescending(h => h.HotelName) : query.OrderBy(h => h.HotelName)).ThenBy(h => h.HotelId)
             };
 
             var page = Math.Max(1, filter.Page);

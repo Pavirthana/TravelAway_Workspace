@@ -1,0 +1,107 @@
+<app-header></app-header>
+
+<div class="container saved-page">
+  <div class="page-header-bar">
+    <div>
+      <h1><i class="fa fa-heart text-danger"></i> Saved Trips</h1>
+      <p>Your personal shortlist of favorite holiday packages, hotels, and rental vehicles</p>
+    </div>
+    <div class="header-links">
+      <a routerLink="/packages" class="btn btn-primary btn-sm"><i class="fa fa-suitcase"></i> Packages</a>
+      <a routerLink="/hotel" class="btn btn-default btn-sm"><i class="fa fa-building"></i> Hotels</a>
+      <a routerLink="/vehicle" class="btn btn-default btn-sm"><i class="fa fa-car"></i> Vehicles</a>
+    </div>
+  </div>
+
+  <!-- Category Filter Tabs -->
+  <div class="filter-bar">
+    <ul class="nav nav-pills saved-tabs">
+      <li [class.active]="activeTab === 'All'">
+        <a href="javascript:void(0)" (click)="setTab('All')">
+          All Saved <span class="badge">{{ getCount('All') }}</span>
+        </a>
+      </li>
+      <li [class.active]="activeTab === 'Package'">
+        <a href="javascript:void(0)" (click)="setTab('Package')">
+          <i class="fa fa-suitcase"></i> Packages <span class="badge">{{ getCount('Package') }}</span>
+        </a>
+      </li>
+      <li [class.active]="activeTab === 'Hotel'">
+        <a href="javascript:void(0)" (click)="setTab('Hotel')">
+          <i class="fa fa-building"></i> Hotels <span class="badge">{{ getCount('Hotel') }}</span>
+        </a>
+      </li>
+      <li [class.active]="activeTab === 'Vehicle'">
+        <a href="javascript:void(0)" (click)="setTab('Vehicle')">
+          <i class="fa fa-car"></i> Vehicles <span class="badge">{{ getCount('Vehicle') }}</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Error -->
+  <div *ngIf="errorMsg" class="alert alert-danger error-banner">
+    <div><i class="fa fa-exclamation-circle"></i> {{ errorMsg }}</div>
+    <button type="button" class="btn btn-danger btn-sm" (click)="refreshWishlist()">Retry</button>
+  </div>
+
+  <!-- Skeletons -->
+  <div *ngIf="isLoading" class="row">
+    <div class="col-md-4 col-sm-6" *ngFor="let s of skeletonItems">
+      <app-skeleton-card variant="grid"></app-skeleton-card>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="!isLoading && !errorMsg && filteredItems.length === 0" class="state-card">
+    <i class="fa fa-heart-o fa-3x text-muted"></i>
+    <h4>No saved {{ activeTab === 'All' ? 'trips' : (activeTab | lowercase) + 's' }} yet</h4>
+    <p>Tap the heart icon on any package, hotel, or vehicle to shortlist it for later.</p>
+    <a routerLink="/packages" class="btn btn-primary">Explore Packages</a>
+  </div>
+
+  <!-- Saved Cards -->
+  <div class="row" *ngIf="!isLoading && filteredItems.length > 0">
+    <div class="col-md-4 col-sm-6" *ngFor="let item of filteredItems" style="margin-bottom: 24px;">
+      <div class="panel panel-default saved-card">
+        <div class="saved-banner">
+          <div class="banner-top">
+            <span class="label label-info">
+              <i class="fa" [ngClass]="getCategoryIcon(item.itemType)"></i> {{ item.badge || item.itemType }}
+            </span>
+            <span class="rating-pill" *ngIf="item.rating">
+              <i class="fa fa-star"></i> {{ item.rating }}
+            </span>
+          </div>
+          <h4>{{ item.itemName }}</h4>
+          <small *ngIf="item.location"><i class="fa fa-map-marker"></i> {{ item.location }}</small>
+        </div>
+
+        <div class="panel-body">
+          <div class="saved-price">
+            <strong>{{ item.price | travelPrice }}</strong>
+            <small class="text-muted">{{ item.priceLabel }}</small>
+          </div>
+          <small class="text-muted saved-date">Saved {{ item.createdAt | date:'mediumDate' }}</small>
+
+          <div class="saved-actions">
+            <button type="button" class="btn btn-primary btn-sm" (click)="openItem(item)">
+              View &amp; Book <i class="fa fa-arrow-right"></i>
+            </button>
+            <button
+              type="button"
+              class="btn btn-default btn-sm text-danger"
+              (click)="removeItem(item)"
+              [disabled]="removingId === item.id"
+              title="Remove from Saved Trips">
+              <i class="fa" [ngClass]="removingId === item.id ? 'fa-spinner fa-spin' : 'fa-heart'"></i>
+              Remove
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-footer></app-footer>

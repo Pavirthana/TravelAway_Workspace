@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { NgForm } from '@angular/forms';
 import { CustomerService } from '../travelaway-services/customer-service/customer.service';
+import { ToastService } from '../travelaway-services/toast-service/toast.service';
 import { IContact } from '../travelaway-interfaces/customer-interface/booking';
 
 @Component({
@@ -22,7 +23,10 @@ export class ContactComponent implements OnInit {
 
   readonly emailPattern = '^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$';
 
-  constructor(private customerService: CustomerService) { }
+  constructor(
+    private customerService: CustomerService,
+    private toastService: ToastService
+  ) { }
 
   ngOnInit(): void {
     const raw = sessionStorage.getItem('userDetails');
@@ -62,10 +66,12 @@ export class ContactComponent implements OnInit {
         this.message = '';
         form.control.markAsPristine();
         form.control.markAsUntouched();
+        this.toastService.success('Your support inquiry has been received.', 'Message Sent');
       },
       error: (err: Error) => {
         this.isSubmitting = false;
         this.errorMsg = err.message || 'Unable to submit your inquiry right now. Please try again.';
+        this.toastService.error(this.errorMsg, 'Submission Failed');
       }
     });
   }

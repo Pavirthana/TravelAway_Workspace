@@ -1,0 +1,106 @@
+<section class="reviews-card" *ngIf="itemId > 0">
+  <div class="reviews-header">
+    <div>
+      <h3><i class="fa fa-comments text-primary"></i> Traveler Reviews &amp; Ratings</h3>
+      <p *ngIf="itemName">Verified community feedback for {{ itemName }}</p>
+    </div>
+    <div class="avg-badge" *ngIf="!isLoading">
+      <div class="avg-score">
+        <i class="fa fa-star"></i>
+        <span>{{ reviewCount > 0 ? (averageRating | number:'1.1-2') : 'New' }}</span>
+      </div>
+      <small>{{ reviewCount }} Review{{ reviewCount === 1 ? '' : 's' }}</small>
+    </div>
+  </div>
+
+  <!-- Write a Review Form -->
+  <div class="write-review-box">
+    <div *ngIf="isLoggedInCustomer">
+      <h4>Share Your Experience</h4>
+      <div class="star-picker" role="radiogroup" aria-label="Select star rating">
+        <span class="picker-label">Your Rating:</span>
+        <button
+          type="button"
+          class="star-btn"
+          *ngFor="let star of starScale"
+          (click)="setRating(star)"
+          (mouseenter)="hoverRating = star"
+          (mouseleave)="hoverRating = 0"
+          [class.active]="star <= (hoverRating || selectedRating)"
+          [attr.aria-label]="star + ' star' + (star === 1 ? '' : 's')">
+          <i class="fa fa-star"></i>
+        </button>
+        <span class="rating-label">{{ selectedRating }} / 5</span>
+      </div>
+
+      <div class="form-group" style="margin-bottom: 10px;">
+        <textarea
+          name="reviewComment"
+          [(ngModel)]="comment"
+          rows="3"
+          maxlength="2000"
+          class="form-control"
+          [disabled]="isSubmitting"
+          placeholder="What stood out about the location, comfort, or service?"></textarea>
+      </div>
+
+      <div *ngIf="submitError" class="alert alert-danger" style="padding: 8px 12px; margin-bottom: 10px;">
+        <i class="fa fa-exclamation-circle"></i> {{ submitError }}
+      </div>
+
+      <button
+        type="button"
+        class="btn btn-primary btn-sm"
+        (click)="submitReview()"
+        [disabled]="isSubmitting || comment.trim().length < 3">
+        <i class="fa" [ngClass]="isSubmitting ? 'fa-spinner fa-spin' : 'fa-paper-plane'"></i>
+        {{ isSubmitting ? 'Publishing...' : 'Submit Review' }}
+      </button>
+    </div>
+
+    <div *ngIf="!isLoggedInCustomer" class="signin-review-prompt">
+      <span><i class="fa fa-star-o text-warning"></i> Traveled here? Sign in to rate and review this {{ itemType | lowercase }}.</span>
+      <button type="button" class="btn btn-default btn-xs" (click)="goToLogin()">
+        <i class="fa fa-sign-in"></i> Sign In to Review
+      </button>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="isLoading" class="reviews-loading">
+    <div class="skeleton-line w-80"></div>
+    <div class="skeleton-line w-60"></div>
+    <div class="skeleton-line w-40"></div>
+  </div>
+
+  <!-- Error -->
+  <div *ngIf="!isLoading && errorMsg" class="alert alert-danger" style="margin-bottom: 0;">
+    <i class="fa fa-exclamation-circle"></i> {{ errorMsg }}
+  </div>
+
+  <!-- Empty -->
+  <div *ngIf="!isLoading && !errorMsg && reviews.length === 0" class="reviews-empty">
+    <i class="fa fa-star-o fa-2x text-muted"></i>
+    <p>No traveler reviews yet. Be the first to share your thoughts!</p>
+  </div>
+
+  <!-- Review List -->
+  <div class="review-list" *ngIf="!isLoading && !errorMsg && reviews.length > 0">
+    <article class="review-item" *ngFor="let r of reviews">
+      <div class="review-top">
+        <div class="reviewer-meta">
+          <span class="avatar-circle">{{ (r.customerName || 'T').charAt(0).toUpperCase() }}</span>
+          <div>
+            <strong>{{ r.customerName }}</strong>
+            <small>{{ r.createdAt | date:'mediumDate' }}</small>
+          </div>
+        </div>
+        <span class="review-stars">
+          <i class="fa fa-star" *ngFor="let s of starScale" [class.dim]="s > r.rating"></i>
+          <strong>{{ r.rating }}.0</strong>
+        </span>
+      </div>
+      <p class="review-comment">{{ r.comment }}</p>
+    </article>
+  </div>
+</section>

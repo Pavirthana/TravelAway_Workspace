@@ -75,7 +75,7 @@ namespace TravelAway.API.Tests
         // =====================================================================
 
         [Fact]
-        public void AdminController_RequiresAdminRoleAndOnlyLoginAllowsAnonymous()
+        public void AdminController_RequiresAdminRoleAndHasNoAllowAnonymousEndpoints()
         {
             var classAuth = typeof(AdminController).GetCustomAttribute<AuthorizeAttribute>();
             Assert.NotNull(classAuth);
@@ -90,20 +90,18 @@ namespace TravelAway.API.Tests
 
             foreach (var action in httpActions)
             {
-                var allowAnon = action.GetCustomAttribute<AllowAnonymousAttribute>();
-                if (action.Name == nameof(AdminController.Login))
-                {
-                    Assert.NotNull(allowAnon);
-                }
-                else
-                {
-                    Assert.Null(allowAnon);
-                }
+                Assert.Null(action.GetCustomAttribute<AllowAnonymousAttribute>());
             }
         }
 
         [Fact]
-        public void CustomerController_PublicCatalogAndAuthEndpointsAreAllowAnonymous_ProfileAndBookingEndpointsRequireAuth()
+        public void AuthController_IsExplicitlyPublicAllowAnonymous()
+        {
+            Assert.NotNull(typeof(AuthController).GetCustomAttribute<AllowAnonymousAttribute>());
+        }
+
+        [Fact]
+        public void CustomerController_PublicCatalogEndpointsAreAllowAnonymous_ProfileAndBookingEndpointsRequireAuth()
         {
             var expectedAnonymous = new HashSet<string>
             {
@@ -114,9 +112,6 @@ namespace TravelAway.API.Tests
                 nameof(CustomerController.GetPackageDetailsByPackageId),
                 nameof(CustomerController.SearchHotels),
                 nameof(CustomerController.SearchVehicles),
-                nameof(CustomerController.Login),
-                nameof(CustomerController.Register),
-                nameof(CustomerController.AddCustomer),
                 nameof(CustomerController.SubmitContact)
             };
 
@@ -265,7 +260,7 @@ namespace TravelAway.API.Tests
                 FirstName = "Hacked",
                 LastName = "Name"
             }, CancellationToken.None)).Result);
-            Assert.IsType<ForbidResult>((await aliceController.UpdateCustomer(new CustomerController.CustomerUpdateRequest
+            Assert.IsType<ForbidResult>((await aliceController.UpdateCustomer(new CustomerUpdateRequest
             {
                 CustomerId = 2,
                 FirstName = "Hacked",
@@ -308,16 +303,18 @@ namespace TravelAway.API.Tests
                 IsActive = true
             });
 
-            var adminController = new AdminController(
-                new FakeHotelRepository(),
-                new FakeVehicleRepository(),
-                new FakePackageRepository(),
+            var hotels = new FakeHotelRepository();
+            var vehicles = new FakeVehicleRepository();
+            var packages = new FakePackageRepository();
+            var adminService = new AdminService(
+                hotels,
+                vehicles,
+                packages,
                 customers,
                 new FakeBookingRepository(),
-                new FakeContactRepository(),
-                passwordService,
-                _jwtTokenService,
-                new ConfigurationBuilder().Build());
+                new FakeContactRepository());
+            var catalogService = new CatalogService(packages, hotels, vehicles);
+            var adminController = new AdminController(adminService, catalogService);
 
             var result = await adminController.GetCustomers(null, CancellationToken.None);
 
@@ -339,17 +336,10 @@ namespace TravelAway.API.Tests
             var bookings = new FakeBookingRepository();
             var contacts = new FakeContactRepository();
             var bookingService = new BookingService(customers, packages, hotels, vehicles, bookings);
+            var customerService = new CustomerService(customers, bookings, contacts, passwordService, bookingService);
+            var catalogService = new CatalogService(packages, hotels, vehicles);
 
-            return new CustomerController(
-                customers,
-                packages,
-                hotels,
-                vehicles,
-                bookings,
-                contacts,
-                passwordService,
-                _jwtTokenService,
-                bookingService)
+            return new CustomerController(customerService, catalogService, bookingService)
             {
                 ControllerContext = new ControllerContext
                 {

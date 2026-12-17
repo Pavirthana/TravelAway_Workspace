@@ -51,4 +51,59 @@ namespace TravelAway.API.DTOs
 
         public DateTime? DateOfBirth { get; set; }
     }
+
+    public sealed class CustomerRegistrationRequest
+    {
+        [Required, MaxLength(100)]
+        public string FirstName { get; set; } = string.Empty;
+
+        [Required, MaxLength(100)]
+        public string LastName { get; set; } = string.Empty;
+
+        [Required, EmailAddress, MaxLength(150)]
+        public string EmailId { get; set; } = string.Empty;
+
+        [Required, MinLength(6), MaxLength(100)]
+        public string Password { get; set; } = string.Empty;
+
+        [MaxLength(50)]
+        public string? Dob { get; set; }
+
+        [MaxLength(20)]
+        public string? Gender { get; set; }
+
+        public long Contactno { get; set; }
+
+        [MaxLength(500)]
+        public string? Cusaddress { get; set; }
+    }
+
+    public sealed class CustomerUpdateRequest
+    {
+        [Range(1, int.MaxValue)]
+        public int CustomerId { get; set; }
+
+        [Required, MaxLength(100)]
+        public string FirstName { get; set; } = string.Empty;
+
+        [Required, MaxLength(100)]
+        public string LastName { get; set; } = string.Empty;
+
+        [Required, EmailAddress, MaxLength(150)]
+        public string EmailId { get; set; } = string.Empty;
+
+        [MinLength(6), MaxLength(100)]
+        public string? Password { get; set; }
+
+        [MaxLength(50)]
+        public string? Dob { get; set; }
+
+        [MaxLength(20)]
+        public string? Gender { get; set; }
+
+        public long Contactno { get; set; }
+
+        [MaxLength(500)]
+        public string? Cusaddress { get; set; }
+    }
 }

@@ -8,10 +8,13 @@
   </div>
 
   <!-- LOADING STATE -->
-  <div *ngIf="isLoading" class="state-card">
-    <i class="fa fa-spinner fa-spin fa-3x text-primary"></i>
-    <h4>Loading itinerary details...</h4>
-    <p>Fetching live pricing, availability, and inclusions.</p>
+  <div *ngIf="isLoading" class="row">
+    <div class="col-md-7">
+      <app-skeleton-card variant="detail"></app-skeleton-card>
+    </div>
+    <div class="col-md-5">
+      <app-skeleton-card variant="grid"></app-skeleton-card>
+    </div>
   </div>
 
   <!-- ERROR STATE -->
@@ -41,6 +44,15 @@
             <span class="rating-badge" *ngIf="package.rating">
               <i class="fa fa-star"></i> {{ package.rating }} / 5
             </span>
+            <button
+              type="button"
+              class="wishlist-heart-btn"
+              style="margin-left: auto;"
+              [class.saved]="isSaved()"
+              (click)="toggleWishlist()">
+              <i class="fa" [ngClass]="isSaved() ? 'fa-heart' : 'fa-heart-o'"></i>
+              {{ isSaved() ? 'Saved' : 'Save' }}
+            </button>
           </div>
           <h1>{{ package.packageName }}</h1>
           <p class="hero-location">
@@ -68,22 +80,37 @@
                 <th>Group Size</th>
                 <td>{{ package.minGuests || 1 }} to {{ package.maxGuests || 10 }} Travelers</td>
               </tr>
+              <tr *ngIf="package.availableSeats !== undefined">
+                <th>Availability</th>
+                <td>
+                  <span class="label" [ngClass]="package.availableSeats > 5 ? 'label-success' : (package.availableSeats > 0 ? 'label-warning' : 'label-danger')">
+                    {{ package.availableSeats > 0 ? (package.availableSeats + ' Seats Available') : 'Sold Out' }}
+                  </span>
+                </td>
+              </tr>
               <tr>
                 <th>Accommodation</th>
                 <td>
-                  <span class="label" [ngClass]="package.accommodation === 'Available' ? 'label-success' : 'label-danger'">
-                    {{ package.accommodation }}
+                  <span class="label" [ngClass]="package.accommodation && package.accommodation.toLowerCase().includes('not') ? 'label-danger' : 'label-success'">
+                    {{ package.accommodation || 'Included' }}
                   </span>
                 </td>
               </tr>
               <tr>
                 <th>Base Rate</th>
-                <td><strong>₹ {{ package.price | number }}</strong> per adult (50% off for children)</td>
+                <td><strong>{{ package.price | travelPrice }}</strong> per adult (50% off for children)</td>
               </tr>
             </tbody>
           </table>
         </div>
       </div>
+
+      <app-reviews-section
+        itemType="Package"
+        [itemId]="package.packageId"
+        [itemName]="package.packageName"
+        (ratingUpdated)="onRatingUpdated($event)">
+      </app-reviews-section>
     </div>
 
     <!-- Right Column: Sticky Booking Summary & Price Calculator -->
@@ -99,9 +126,14 @@
           </p>
           <p style="margin-bottom: 8px; font-size: 13px;">
             {{ confirmedBooking.guestCount }} traveler(s) &middot; Total Charged:
-            <strong>₹ {{ confirmedBooking.totalPrice | number }}</strong>
+            <strong>{{ confirmedBooking.totalPrice | travelPrice }}</strong>
           </p>
-          <a routerLink="/my-bookings" class="btn btn-success btn-xs">View in My Bookings &rarr;</a>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <a routerLink="/my-bookings" class="btn btn-success btn-xs">View in My Bookings &rarr;</a>
+            <button type="button" class="btn btn-default btn-xs" (click)="printConfirmedItinerary()">
+              <i class="fa fa-print"></i> Print Itinerary
+            </button>
+          </div>
         </div>
 
         <div *ngIf="bookingError" class="alert alert-danger">
@@ -111,11 +143,23 @@
         <div class="row">
           <div class="col-xs-6 form-group">
             <label>Travel Start Date</label>
-            <input type="date" name="startDate" [(ngModel)]="startDate" (change)="onStartDateChange()" class="form-control">
+            <input
+              type="date"
+              name="startDate"
+              [(ngModel)]="startDate"
+              [min]="minDate"
+              (change)="onStartDateChange()"
+              class="form-control">
           </div>
           <div class="col-xs-6 form-group">
             <label>Travel End Date</label>
-            <input type="date" name="endDate" [(ngModel)]="endDate" class="form-control">
+            <input
+              type="date"
+              name="endDate"
+              [(ngModel)]="endDate"
+              [min]="minEndDate"
+              (change)="onEndDateChange()"
+              class="form-control">
           </div>
         </div>
 
@@ -150,25 +194,25 @@
         <!-- Dynamic Price Breakdown -->
         <div class="price-breakdown">
           <div class="price-row">
-            <span>Adults ({{ adults }} &times; ₹ {{ package.price | number }})</span>
-            <strong>₹ {{ adultsSubtotal | number }}</strong>
+            <span>Adults ({{ adults }} &times; {{ package.price | travelPrice }})</span>
+            <strong>{{ adultsSubtotal | travelPrice }}</strong>
           </div>
           <div class="price-row" *ngIf="children > 0">
             <span>Children ({{ children }} &times; 50%)</span>
-            <strong>₹ {{ childrenSubtotal | number }}</strong>
+            <strong>{{ childrenSubtotal | travelPrice }}</strong>
           </div>
           <div class="price-row">
             <span>Service Fee (5%)</span>
-            <strong>₹ {{ serviceFee | number }}</strong>
+            <strong>{{ serviceFee | travelPrice }}</strong>
           </div>
           <div class="price-row">
             <span>Taxes (12%)</span>
-            <strong>₹ {{ taxAmount | number }}</strong>
+            <strong>{{ taxAmount | travelPrice }}</strong>
           </div>
           <hr>
           <div class="price-row grand-total">
             <span>Estimated Total ({{ totalGuests }} Guest{{ totalGuests === 1 ? '' : 's' }})</span>
-            <span>₹ {{ grandTotal | number }}</span>
+            <span>{{ grandTotal | travelPrice }}</span>
           </div>
         </div>
 

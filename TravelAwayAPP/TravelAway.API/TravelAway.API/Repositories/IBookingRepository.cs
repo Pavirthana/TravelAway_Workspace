@@ -15,5 +15,6 @@ namespace TravelAway.API.Repositories
         Task<PagedResultDto<Booking>> SearchAsync(BookingFilterDto filter, CancellationToken cancellationToken = default);
         Task<int> GetBookedHotelRoomsCountAsync(int hotelId, DateTime startDate, DateTime endDate, int? excludeBookingId = null, CancellationToken cancellationToken = default);
         Task<bool> HasOverlappingVehicleBookingAsync(int vehicleId, DateTime startDate, DateTime endDate, int? excludeBookingId = null, CancellationToken cancellationToken = default);
+        Task<bool> HasOverlappingCustomerPackageBookingAsync(int customerId, int packageId, DateTime startDate, DateTime endDate, int? excludeBookingId = null, CancellationToken cancellationToken = default);
     }
 }

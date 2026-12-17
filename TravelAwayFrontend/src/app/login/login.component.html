@@ -13,6 +13,10 @@
           <i class="fa fa-clock-o"></i> {{ sessionNotice }}
         </div>
 
+        <div *ngIf="bookingReturnNotice" class="alert alert-info" role="alert">
+          <i class="fa fa-calendar-check-o"></i> {{ bookingReturnNotice }}
+        </div>
+
         <div *ngIf="errorMsg" class="alert alert-danger" role="alert">
           <i class="fa fa-exclamation-circle"></i> {{ errorMsg }}
         </div>
@@ -117,7 +121,7 @@
         </form>
 
         <div class="text-center register-link">
-          New to TravelAway? <a routerLink="/register">Create a Customer Account</a>
+          New to TravelAway? <a routerLink="/register" [queryParams]="returnUrl ? { returnUrl: returnUrl } : null">Create a Customer Account</a>
         </div>
       </div>
     </div>

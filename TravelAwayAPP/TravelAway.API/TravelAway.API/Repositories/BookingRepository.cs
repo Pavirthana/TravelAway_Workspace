@@ -179,5 +179,30 @@ namespace TravelAway.API.Repositories
 
             return await query.AnyAsync(cancellationToken);
         }
+
+        public async Task<bool> HasOverlappingCustomerPackageBookingAsync(
+            int customerId,
+            int packageId,
+            DateTime startDate,
+            DateTime endDate,
+            int? excludeBookingId = null,
+            CancellationToken cancellationToken = default)
+        {
+            var query = _context.Bookings
+                .AsNoTracking()
+                .Where(b =>
+                    b.CustomerId == customerId &&
+                    b.PackageId == packageId &&
+                    b.Status != "Cancelled" &&
+                    b.StartDate < endDate &&
+                    b.EndDate > startDate);
+
+            if (excludeBookingId.HasValue)
+            {
+                query = query.Where(b => b.BookingId != excludeBookingId.Value);
+            }
+
+            return await query.AnyAsync(cancellationToken);
+        }
     }
 }

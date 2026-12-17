@@ -1,7 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { NgForm } from '@angular/forms';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from '../travelaway-services/auth-service/auth.service';
+import { ToastService } from '../travelaway-services/toast-service/toast.service';
 
 @Component({
   selector: 'app-customer-register',
@@ -23,6 +24,7 @@ export class CustomerRegisterComponent implements OnInit {
   isSubmitting: boolean = false;
   errorMsg: string = '';
   successMsg: string = '';
+  private returnUrl: string = '';
 
   readonly emailPattern = '^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$';
   readonly phonePattern = '^[0-9]{10,15}$';
@@ -30,10 +32,14 @@ export class CustomerRegisterComponent implements OnInit {
 
   constructor(
     private authService: AuthService,
+    private toastService: ToastService,
+    private route: ActivatedRoute,
     private router: Router
   ) { }
 
-  ngOnInit(): void { }
+  ngOnInit(): void {
+    this.returnUrl = this.route.snapshot.queryParamMap.get('returnUrl') || '';
+  }
 
   get passwordsMismatch(): boolean {
     return this.confirmPassword.length > 0 && this.password !== this.confirmPassword;
@@ -76,16 +82,22 @@ export class CustomerRegisterComponent implements OnInit {
         this.isSubmitting = false;
         if (authRes?.token) {
           this.authService.setSessionFromAuthResponse(authRes);
+          const targetRoute = this.returnUrl && this.returnUrl.startsWith('/') && !this.returnUrl.startsWith('/login')
+            ? this.returnUrl
+            : '/packages';
           this.successMsg = `Welcome, ${authRes.firstName || authRes.email}! Account created and signed in. Redirecting...`;
-          setTimeout(() => this.router.navigate(['/packages']), 800);
+          this.toastService.success(`Welcome to TravelAway, ${authRes.firstName || authRes.email}!`, 'Account Created');
+          setTimeout(() => this.router.navigateByUrl(targetRoute), 600);
         } else {
           this.successMsg = `Account created for ${authRes.email}! Redirecting to sign in...`;
-          setTimeout(() => this.router.navigate(['/login']), 900);
+          this.toastService.success('Account created! Please sign in to continue.', 'Account Created');
+          setTimeout(() => this.router.navigate(['/login'], { queryParams: this.returnUrl ? { returnUrl: this.returnUrl } : undefined }), 700);
         }
       },
       error: (err: Error) => {
         this.isSubmitting = false;
         this.errorMsg = err.message || 'Registration failed. Please check your details and try again.';
+        this.toastService.error(this.errorMsg, 'Registration Failed');
       }
     });
   }

@@ -205,8 +205,8 @@ namespace TravelAway.API.Tests
                 IsActive = true
             });
 
-            var controller = CreateCustomerController(customers);
-            var actionResult = await controller.Login(
+            var controller = CreateAuthController(customers);
+            var actionResult = await controller.CustomerLogin(
                 new LoginDto { Email = "ALICE@EXAMPLE.COM", Password = "ValidPass123!" },
                 CancellationToken.None);
 
@@ -271,12 +271,12 @@ namespace TravelAway.API.Tests
                     IsActive = true
                 });
 
-            var controller = CreateCustomerController(customers);
+            var controller = CreateAuthController(customers);
 
-            var wrongPass = await controller.Login(new LoginDto { Email = "alice@example.com", Password = "Wrong!" }, CancellationToken.None);
-            var unknownEmail = await controller.Login(new LoginDto { Email = "nobody@example.com", Password = "CorrectPass!" }, CancellationToken.None);
-            var inactiveUser = await controller.Login(new LoginDto { Email = "inactive@example.com", Password = "CorrectPass!" }, CancellationToken.None);
-            var plaintextStored = await controller.Login(new LoginDto { Email = "legacy@example.com", Password = "PlainTextPassword" }, CancellationToken.None);
+            var wrongPass = await controller.CustomerLogin(new LoginDto { Email = "alice@example.com", Password = "Wrong!" }, CancellationToken.None);
+            var unknownEmail = await controller.CustomerLogin(new LoginDto { Email = "nobody@example.com", Password = "CorrectPass!" }, CancellationToken.None);
+            var inactiveUser = await controller.CustomerLogin(new LoginDto { Email = "inactive@example.com", Password = "CorrectPass!" }, CancellationToken.None);
+            var plaintextStored = await controller.CustomerLogin(new LoginDto { Email = "legacy@example.com", Password = "PlainTextPassword" }, CancellationToken.None);
 
             Assert.IsType<UnauthorizedObjectResult>(wrongPass.Result);
             Assert.IsType<UnauthorizedObjectResult>(unknownEmail.Result);
@@ -288,7 +288,7 @@ namespace TravelAway.API.Tests
         public async Task CustomerRegister_HashesPasswordAssignsCustomerRoleAndRejectsDuplicateEmail()
         {
             var customers = new FakeCustomerRepository();
-            var controller = CreateCustomerController(customers);
+            var controller = CreateAuthController(customers);
 
             var registerDto = new RegisterDto
             {
@@ -341,8 +341,8 @@ namespace TravelAway.API.Tests
                 })
                 .Build();
 
-            var controller = CreateAdminController(config);
-            var result = controller.Login(new LoginDto
+            var controller = CreateAuthController(new FakeCustomerRepository(), config);
+            var result = controller.AdminLogin(new LoginDto
             {
                 Email = "ADMIN@travelaway.local",
                 Password = "AdminStr0ng#Pass"
@@ -378,10 +378,10 @@ namespace TravelAway.API.Tests
                 })
                 .Build();
 
-            var controller = CreateAdminController(validConfig);
+            var controller = CreateAuthController(new FakeCustomerRepository(), validConfig);
 
-            var wrongPass = controller.Login(new LoginDto { Email = "admin@travelaway.local", Password = "Wrong" });
-            var wrongEmail = controller.Login(new LoginDto { Email = "wrong@travelaway.local", Password = "AdminStr0ng#Pass" });
+            var wrongPass = controller.AdminLogin(new LoginDto { Email = "admin@travelaway.local", Password = "Wrong" });
+            var wrongEmail = controller.AdminLogin(new LoginDto { Email = "wrong@travelaway.local", Password = "AdminStr0ng#Pass" });
             Assert.IsType<UnauthorizedObjectResult>(wrongPass.Result);
             Assert.IsType<UnauthorizedObjectResult>(wrongEmail.Result);
 
@@ -393,8 +393,8 @@ namespace TravelAway.API.Tests
                     ["AdminAuth:PasswordHash"] = "AdminStr0ng#Pass"
                 })
                 .Build();
-            var plaintextController = CreateAdminController(plaintextConfig);
-            var plaintextResult = plaintextController.Login(new LoginDto { Email = "admin@travelaway.local", Password = "AdminStr0ng#Pass" });
+            var plaintextController = CreateAuthController(new FakeCustomerRepository(), plaintextConfig);
+            var plaintextResult = plaintextController.AdminLogin(new LoginDto { Email = "admin@travelaway.local", Password = "AdminStr0ng#Pass" });
             Assert.IsType<UnauthorizedObjectResult>(plaintextResult.Result);
         }
 
@@ -402,9 +402,9 @@ namespace TravelAway.API.Tests
         public void AdminLogin_MissingConfiguration_Returns503ServiceUnavailable()
         {
             var emptyConfig = new ConfigurationBuilder().Build();
-            var controller = CreateAdminController(emptyConfig);
+            var controller = CreateAuthController(new FakeCustomerRepository(), emptyConfig);
 
-            var result = controller.Login(new LoginDto { Email = "admin@travelaway.local", Password = "anything" });
+            var result = controller.AdminLogin(new LoginDto { Email = "admin@travelaway.local", Password = "anything" });
 
             var status = Assert.IsType<ObjectResult>(result.Result);
             Assert.Equal(StatusCodes.Status503ServiceUnavailable, status.StatusCode);
@@ -420,39 +420,17 @@ namespace TravelAway.API.Tests
             Assert.DoesNotContain(profileProps, n => n.Contains("Password", StringComparison.OrdinalIgnoreCase));
         }
 
-        private CustomerController CreateCustomerController(FakeCustomerRepository customers)
+        private AuthController CreateAuthController(
+            FakeCustomerRepository customers,
+            IConfiguration? configuration = null)
         {
-            var packages = new FakePackageRepository();
-            var hotels = new FakeHotelRepository();
-            var vehicles = new FakeVehicleRepository();
-            var bookings = new FakeBookingRepository();
-            var contacts = new FakeContactRepository();
-            var bookingService = new BookingService(customers, packages, hotels, vehicles, bookings);
-
-            return new CustomerController(
+            var authService = new AuthService(
                 customers,
-                packages,
-                hotels,
-                vehicles,
-                bookings,
-                contacts,
                 _passwordService,
                 CreateJwtTokenService(),
-                bookingService);
-        }
+                configuration ?? new ConfigurationBuilder().Build());
 
-        private AdminController CreateAdminController(IConfiguration configuration)
-        {
-            return new AdminController(
-                new FakeHotelRepository(),
-                new FakeVehicleRepository(),
-                new FakePackageRepository(),
-                new FakeCustomerRepository(),
-                new FakeBookingRepository(),
-                new FakeContactRepository(),
-                _passwordService,
-                CreateJwtTokenService(),
-                configuration);
+            return new AuthController(authService);
         }
     }
 }

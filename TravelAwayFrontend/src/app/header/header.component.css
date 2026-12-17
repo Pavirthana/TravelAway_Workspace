@@ -53,3 +53,39 @@
   color: #fff !important;
   background-color: #c0392b !important;
 }
+
+.currency-nav-item {
+  display: flex;
+  align-items: center;
+  padding: 10px 8px;
+}
+
+.currency-switcher-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 18px;
+  padding: 3px 9px;
+}
+
+.currency-icon {
+  color: #f39c12;
+  font-size: 12px;
+}
+
+.currency-select {
+  background: transparent;
+  border: none;
+  color: #ecf0f1;
+  font-size: 12px;
+  font-weight: 600;
+  outline: none;
+  cursor: pointer;
+}
+
+.currency-select option {
+  background: #1a252f;
+  color: #ecf0f1;
+}

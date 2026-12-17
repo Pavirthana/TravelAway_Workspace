@@ -294,6 +294,25 @@ namespace TravelAway.API.Tests.Fakes
 
             return Task.FromResult(overlap);
         }
+
+        public Task<bool> HasOverlappingCustomerPackageBookingAsync(
+            int customerId,
+            int packageId,
+            DateTime startDate,
+            DateTime endDate,
+            int? excludeBookingId = null,
+            CancellationToken cancellationToken = default)
+        {
+            var overlap = Items.Any(b =>
+                b.CustomerId == customerId &&
+                b.PackageId == packageId &&
+                !string.Equals(b.Status, "Cancelled", StringComparison.OrdinalIgnoreCase) &&
+                (!excludeBookingId.HasValue || b.BookingId != excludeBookingId.Value) &&
+                b.StartDate < endDate &&
+                b.EndDate > startDate);
+
+            return Task.FromResult(overlap);
+        }
     }
 
     internal sealed class FakeContactRepository : InMemoryRepository<Contact>, IContactRepository
@@ -305,5 +324,59 @@ namespace TravelAway.API.Tests.Fakes
             Task.FromResult<IReadOnlyList<Contact>>(Items
                 .Where(c => string.Equals(c.Status, status.Trim(), StringComparison.OrdinalIgnoreCase))
                 .ToList());
+    }
+
+    internal sealed class FakeReviewRepository : InMemoryRepository<Review>, IReviewRepository
+    {
+        protected override int GetId(Review entity) => entity.Id;
+        protected override void SetId(Review entity, int id) => entity.Id = id;
+
+        public Task<IReadOnlyList<Review>> GetByItemAsync(
+            string itemType,
+            int itemId,
+            CancellationToken cancellationToken = default)
+        {
+            var matches = Items
+                .Where(r => string.Equals(r.ItemType, itemType.Trim(), StringComparison.OrdinalIgnoreCase) &&
+                            r.ItemId == itemId)
+                .OrderByDescending(r => r.CreatedAt)
+                .ThenByDescending(r => r.Id)
+                .ToList();
+
+            return Task.FromResult<IReadOnlyList<Review>>(matches);
+        }
+    }
+
+    internal sealed class FakeWishlistRepository : InMemoryRepository<WishlistItem>, IWishlistRepository
+    {
+        protected override int GetId(WishlistItem entity) => entity.Id;
+        protected override void SetId(WishlistItem entity, int id) => entity.Id = id;
+
+        public Task<IReadOnlyList<WishlistItem>> GetByCustomerAsync(
+            int customerId,
+            CancellationToken cancellationToken = default)
+        {
+            var matches = Items
+                .Where(w => w.CustomerId == customerId)
+                .OrderByDescending(w => w.CreatedAt)
+                .ThenByDescending(w => w.Id)
+                .ToList();
+
+            return Task.FromResult<IReadOnlyList<WishlistItem>>(matches);
+        }
+
+        public Task<WishlistItem?> FindByCustomerAndItemAsync(
+            int customerId,
+            string itemType,
+            int itemId,
+            CancellationToken cancellationToken = default)
+        {
+            var match = Items.FirstOrDefault(w =>
+                w.CustomerId == customerId &&
+                string.Equals(w.ItemType, itemType.Trim(), StringComparison.OrdinalIgnoreCase) &&
+                w.ItemId == itemId);
+
+            return Task.FromResult(match);
+        }
     }
 }

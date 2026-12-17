@@ -120,18 +120,20 @@ namespace TravelAway.API.Repositories
 
             query = (filter.SortBy?.Trim().ToLowerInvariant()) switch
             {
-                "price_asc" => query.OrderBy(v => v.PricePerDay > 0 ? v.PricePerDay : v.RatePerHour * 8m),
-                "price_desc" => query.OrderByDescending(v => v.PricePerDay > 0 ? v.PricePerDay : v.RatePerHour * 8m),
-                "price" or "priceperday" => filter.SortDescending
+                "price_asc" => query.OrderBy(v => v.PricePerDay > 0 ? v.PricePerDay : v.RatePerHour * 8m).ThenBy(v => v.VehicleId),
+                "price_desc" => query.OrderByDescending(v => v.PricePerDay > 0 ? v.PricePerDay : v.RatePerHour * 8m).ThenBy(v => v.VehicleId),
+                "price" or "priceperday" => (filter.SortDescending
                     ? query.OrderByDescending(v => v.PricePerDay > 0 ? v.PricePerDay : v.RatePerHour * 8m)
-                    : query.OrderBy(v => v.PricePerDay > 0 ? v.PricePerDay : v.RatePerHour * 8m),
-                "rateperhour" => filter.SortDescending ? query.OrderByDescending(v => v.RatePerHour) : query.OrderBy(v => v.RatePerHour),
-                "rateperkm" => filter.SortDescending ? query.OrderByDescending(v => v.RatePerKm) : query.OrderBy(v => v.RatePerKm),
-                "rating_desc" => query.OrderByDescending(v => v.Rating),
-                "rating_asc" => query.OrderBy(v => v.Rating),
-                "rating" => filter.SortDescending ? query.OrderByDescending(v => v.Rating) : query.OrderBy(v => v.Rating),
-                "seats" => filter.SortDescending ? query.OrderByDescending(v => v.SeatingCapacity) : query.OrderBy(v => v.SeatingCapacity),
-                _ => filter.SortDescending ? query.OrderByDescending(v => v.VehicleName) : query.OrderBy(v => v.VehicleName)
+                    : query.OrderBy(v => v.PricePerDay > 0 ? v.PricePerDay : v.RatePerHour * 8m)).ThenBy(v => v.VehicleId),
+                "rateperhour" => (filter.SortDescending ? query.OrderByDescending(v => v.RatePerHour) : query.OrderBy(v => v.RatePerHour)).ThenBy(v => v.VehicleId),
+                "rateperkm" => (filter.SortDescending ? query.OrderByDescending(v => v.RatePerKm) : query.OrderBy(v => v.RatePerKm)).ThenBy(v => v.VehicleId),
+                "rating_desc" => query.OrderByDescending(v => v.Rating).ThenBy(v => v.VehicleId),
+                "rating_asc" => query.OrderBy(v => v.Rating).ThenBy(v => v.VehicleId),
+                "rating" => (filter.SortDescending ? query.OrderByDescending(v => v.Rating) : query.OrderBy(v => v.Rating)).ThenBy(v => v.VehicleId),
+                "seats_desc" => query.OrderByDescending(v => v.SeatingCapacity).ThenBy(v => v.VehicleId),
+                "seats_asc" => query.OrderBy(v => v.SeatingCapacity).ThenBy(v => v.VehicleId),
+                "seats" => (filter.SortDescending ? query.OrderByDescending(v => v.SeatingCapacity) : query.OrderBy(v => v.SeatingCapacity)).ThenBy(v => v.VehicleId),
+                _ => (filter.SortDescending ? query.OrderByDescending(v => v.VehicleName) : query.OrderBy(v => v.VehicleName)).ThenBy(v => v.VehicleId)
             };
 
             var page = Math.Max(1, filter.Page);

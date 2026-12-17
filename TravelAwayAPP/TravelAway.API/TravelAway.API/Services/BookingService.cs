@@ -55,9 +55,20 @@ namespace TravelAway.API.Services
                 return new BookingOperationResult(StatusCodes.Status400BadRequest, ErrorMessage: "Valid StartDate and EndDate are required.");
             }
 
+            if (dto.StartDate.Date < DateTime.UtcNow.Date)
+            {
+                return new BookingOperationResult(StatusCodes.Status400BadRequest, ErrorMessage: "StartDate cannot be in the past.");
+            }
+
             if (dto.EndDate <= dto.StartDate)
             {
                 return new BookingOperationResult(StatusCodes.Status400BadRequest, ErrorMessage: "EndDate must be after StartDate.");
+            }
+
+            var durationUnits = Math.Max(1, (int)Math.Ceiling((dto.EndDate - dto.StartDate).TotalDays));
+            if (durationUnits > 365)
+            {
+                return new BookingOperationResult(StatusCodes.Status400BadRequest, ErrorMessage: "Booking duration cannot exceed 365 days.");
             }
 
             if (dto.Adults <= 0)
@@ -110,8 +121,6 @@ namespace TravelAway.API.Services
                 }
             }
 
-            var durationUnits = Math.Max(1, (int)Math.Ceiling((dto.EndDate - dto.StartDate).TotalDays));
-
             Package? package = null;
             Hotel? hotel = null;
             Vehicle? vehicle = null;
@@ -128,6 +137,20 @@ namespace TravelAway.API.Services
                         return new BookingOperationResult(StatusCodes.Status404NotFound, ErrorMessage: $"Available package with ID {itemId} was not found.");
                     }
 
+                    if (package.AvailableFrom.HasValue && dto.StartDate.Date < package.AvailableFrom.Value.Date)
+                    {
+                        return new BookingOperationResult(
+                            StatusCodes.Status400BadRequest,
+                            ErrorMessage: $"Package '{package.PackageName}' is only available starting {package.AvailableFrom.Value:yyyy-MM-dd}.");
+                    }
+
+                    if (package.AvailableTo.HasValue && dto.EndDate.Date > package.AvailableTo.Value.Date)
+                    {
+                        return new BookingOperationResult(
+                            StatusCodes.Status400BadRequest,
+                            ErrorMessage: $"Package '{package.PackageName}' is only available through {package.AvailableTo.Value:yyyy-MM-dd}.");
+                    }
+
                     if (guestCount < package.MinGuests || guestCount > package.MaxGuests)
                     {
                         return new BookingOperationResult(
@@ -142,6 +165,24 @@ namespace TravelAway.API.Services
                             ErrorMessage: $"Only {package.AvailableSeats} seat(s) available for package '{package.PackageName}'.");
                     }
 
+                    var hasPackageOverlap = await _bookingRepository.HasOverlappingCustomerPackageBookingAsync(
+                        customer.CustomerId,
+                        package.PackageId,
+                        dto.StartDate,
+                        dto.EndDate,
+                        cancellationToken: cancellationToken);
+
+                    if (hasPackageOverlap)
+                    {
+                        return new BookingOperationResult(
+                            StatusCodes.Status409Conflict,
+                            ErrorMessage: $"You already have an active booking for package '{package.PackageName}' overlapping the selected dates.");
+                    }
+
+                    // Reserve package seat inventory atomically alongside the booking
+                    package.AvailableSeats -= guestCount;
+                    _packageRepository.Update(package);
+
                     // Server-computed package subtotal: adult rate + 50% child rate
                     baseAmount = Math.Round((package.Price * adults) + (package.Price * 0.5m * children), 2);
                     currency = string.IsNullOrWhiteSpace(package.Currency) ? "INR" : package.Currency;
@@ -155,6 +196,14 @@ namespace TravelAway.API.Services
                     }
 
                     var requestedRooms = dto.RoomsCount ?? Math.Max(1, (int)Math.Ceiling((double)guestCount / Math.Max(1, hotel.MaxGuestsPerRoom)));
+
+                    if (guestCount > hotel.MaxGuestsPerRoom * requestedRooms)
+                    {
+                        return new BookingOperationResult(
+                            StatusCodes.Status400BadRequest,
+                            ErrorMessage: $"Requested {guestCount} guest(s) exceed capacity for {requestedRooms} room(s) ({hotel.MaxGuestsPerRoom} per room).");
+                    }
+
                     var bookedRooms = await _bookingRepository.GetBookedHotelRoomsCountAsync(
                         hotel.HotelId,
                         dto.StartDate,
@@ -167,13 +216,6 @@ namespace TravelAway.API.Services
                         return new BookingOperationResult(
                             StatusCodes.Status409Conflict,
                             ErrorMessage: $"Only {remainingRooms} room(s) available at '{hotel.HotelName}' for the selected dates.");
-                    }
-
-                    if (guestCount > hotel.MaxGuestsPerRoom * requestedRooms)
-                    {
-                        return new BookingOperationResult(
-                            StatusCodes.Status400BadRequest,
-                            ErrorMessage: $"Requested {guestCount} guest(s) exceed capacity for {requestedRooms} room(s) ({hotel.MaxGuestsPerRoom} per room).");
                     }
 
                     roomsCount = requestedRooms;
@@ -296,6 +338,20 @@ namespace TravelAway.API.Services
             booking.Status = "Cancelled";
             booking.UpdatedAt = DateTime.UtcNow;
 
+            // Restore package seat inventory immediately upon cancellation.
+            // (Hotel rooms and vehicle date reservations are computed from non-cancelled bookings,
+            // so marking the booking Cancelled automatically releases their date-range capacity.)
+            if (string.Equals(booking.ItemType, "Package", StringComparison.OrdinalIgnoreCase) || booking.PackageId.HasValue)
+            {
+                var packageId = booking.PackageId ?? booking.ItemId;
+                var package = booking.Package ?? await _packageRepository.GetByIdAsync(packageId, cancellationToken);
+                if (package != null && booking.GuestCount > 0)
+                {
+                    package.AvailableSeats += booking.GuestCount;
+                    _packageRepository.Update(package);
+                }
+            }
+
             _bookingRepository.Update(booking);
             await _bookingRepository.SaveChangesAsync(cancellationToken);
 
@@ -326,51 +382,7 @@ namespace TravelAway.API.Services
             return filtered.Select(MapBooking).ToList();
         }
 
-        public BookingDto MapBooking(Booking booking)
-        {
-            var itemName = booking.ItemType switch
-            {
-                "Package" => booking.Package?.PackageName,
-                "Hotel" => booking.Hotel?.HotelName,
-                "Vehicle" => booking.Vehicle?.VehicleName,
-                _ => booking.Package?.PackageName ?? booking.Hotel?.HotelName ?? booking.Vehicle?.VehicleName
-            };
-
-            return new BookingDto
-            {
-                BookingId = booking.BookingId,
-                BookingReference = booking.BookingReference,
-                CustomerId = booking.CustomerId,
-                CustomerName = booking.Customer?.FullName,
-                ItemType = booking.ItemType,
-                ItemId = booking.ItemId > 0
-                    ? booking.ItemId
-                    : (booking.PackageId ?? booking.HotelId ?? booking.VehicleId ?? 0),
-                ItemName = itemName,
-                PackageId = booking.PackageId,
-                PackageName = booking.Package?.PackageName,
-                HotelId = booking.HotelId,
-                HotelName = booking.Hotel?.HotelName,
-                VehicleId = booking.VehicleId,
-                VehicleName = booking.Vehicle?.VehicleName,
-                StartDate = booking.StartDate,
-                EndDate = booking.EndDate,
-                Adults = booking.Adults,
-                Children = booking.Children,
-                GuestCount = booking.GuestCount,
-                RoomsCount = booking.RoomsCount,
-                UnitPrice = booking.UnitPrice,
-                ServiceFee = booking.ServiceFee,
-                TaxAmount = booking.TaxAmount,
-                DiscountAmount = booking.DiscountAmount,
-                TotalPrice = booking.TotalPrice,
-                Currency = booking.Currency,
-                Status = booking.Status,
-                SpecialRequests = booking.SpecialRequests,
-                CreatedAt = booking.CreatedAt,
-                UpdatedAt = booking.UpdatedAt
-            };
-        }
+        public BookingDto MapBooking(Booking booking) => DtoMapper.ToDto(booking);
 
         private static (string ItemType, int ItemId, string? Error) ResolveItemTarget(CreateBookingDto dto)
         {

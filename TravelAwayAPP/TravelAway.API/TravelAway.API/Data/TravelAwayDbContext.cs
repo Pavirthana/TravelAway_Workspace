@@ -15,6 +15,8 @@ namespace TravelAway.API.Data
         public DbSet<Vehicle> Vehicles => Set<Vehicle>();
         public DbSet<Booking> Bookings => Set<Booking>();
         public DbSet<Contact> Contacts => Set<Contact>();
+        public DbSet<Review> Reviews => Set<Review>();
+        public DbSet<WishlistItem> WishlistItems => Set<WishlistItem>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -98,6 +100,32 @@ namespace TravelAway.API.Data
             {
                 entity.HasIndex(c => c.Status);
                 entity.HasIndex(c => c.SubmittedAt);
+            });
+
+            modelBuilder.Entity<Review>(entity =>
+            {
+                entity.Property(r => r.ItemType).IsRequired().HasMaxLength(30);
+                entity.Property(r => r.Comment).IsRequired().HasMaxLength(2000);
+                entity.HasIndex(r => new { r.ItemType, r.ItemId });
+                entity.HasIndex(r => r.CustomerId);
+                entity.HasIndex(r => r.CreatedAt);
+
+                entity.HasOne(r => r.Customer)
+                      .WithMany()
+                      .HasForeignKey(r => r.CustomerId)
+                      .OnDelete(DeleteBehavior.Restrict);
+            });
+
+            modelBuilder.Entity<WishlistItem>(entity =>
+            {
+                entity.Property(w => w.ItemType).IsRequired().HasMaxLength(30);
+                entity.HasIndex(w => new { w.CustomerId, w.ItemType, w.ItemId }).IsUnique();
+                entity.HasIndex(w => w.CustomerId);
+
+                entity.HasOne(w => w.Customer)
+                      .WithMany()
+                      .HasForeignKey(w => w.CustomerId)
+                      .OnDelete(DeleteBehavior.Restrict);
             });
         }
     }

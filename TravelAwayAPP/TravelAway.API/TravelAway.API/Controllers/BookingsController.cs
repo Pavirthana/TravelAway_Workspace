@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Security.Claims;
 using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authorization;
@@ -12,9 +11,8 @@ using TravelAway.API.Services;
 namespace TravelAway.API.Controllers
 {
     [Route("api/[controller]")]
-    [ApiController]
     [Authorize]
-    public class BookingsController : ControllerBase
+    public class BookingsController : ApiControllerBase
     {
         private readonly IBookingService _bookingService;
         private readonly IBookingRepository _bookingRepository;
@@ -30,52 +28,29 @@ namespace TravelAway.API.Controllers
         // POST: /api/bookings
         [HttpPost]
         [ProducesResponseType(typeof(BookingDto), StatusCodes.Status201Created)]
-        [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
-        [ProducesResponseType(StatusCodes.Status404NotFound)]
-        [ProducesResponseType(StatusCodes.Status409Conflict)]
+        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status409Conflict)]
         public async Task<ActionResult<BookingDto>> CreateBooking(
             [FromBody] CreateBookingDto dto,
-            CancellationToken cancellationToken)
+            CancellationToken cancellationToken = default)
         {
             if (!ModelState.IsValid)
             {
                 return ValidationProblem(ModelState);
             }
 
-            var isAdmin = User.IsInRole("Admin");
-            var callerCustomerId = GetAuthenticatedCustomerId();
-
-            int targetCustomerId;
-            if (isAdmin && dto.CustomerId.HasValue && dto.CustomerId.Value > 0)
+            if (!TryResolveBookingCustomerId(dto.CustomerId, out var targetCustomerId, out var errorResult))
             {
-                targetCustomerId = dto.CustomerId.Value;
-            }
-            else if (callerCustomerId.HasValue)
-            {
-                if (dto.CustomerId.HasValue && dto.CustomerId.Value != callerCustomerId.Value)
-                {
-                    return Forbid();
-                }
-
-                targetCustomerId = callerCustomerId.Value;
-            }
-            else
-            {
-                return Unauthorized(new { message = "Authenticated customer identity is required to create a booking." });
+                return errorResult!;
             }
 
             var result = await _bookingService.CreateBookingAsync(targetCustomerId, dto, cancellationToken);
             if (!result.Succeeded)
             {
-                return result.StatusCode switch
-                {
-                    StatusCodes.Status403Forbidden => Forbid(),
-                    StatusCodes.Status404NotFound => NotFound(new { message = result.ErrorMessage }),
-                    StatusCodes.Status409Conflict => Conflict(new { message = result.ErrorMessage }),
-                    _ => BadRequest(new { message = result.ErrorMessage })
-                };
+                return CreateErrorResult(result.StatusCode, result.ErrorMessage);
             }
 
             return CreatedAtAction(nameof(GetBookingById), new { id = result.Booking!.BookingId }, result.Booking);
@@ -84,7 +59,7 @@ namespace TravelAway.API.Controllers
         // GET: /api/bookings/me
         [HttpGet("me")]
         [ProducesResponseType(typeof(IReadOnlyList<BookingDto>), StatusCodes.Status200OK)]
-        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status401Unauthorized)]
         public async Task<ActionResult<IReadOnlyList<BookingDto>>> GetMyBookings(
             [FromQuery] string? status = null,
             [FromQuery] string? itemType = null,
@@ -93,7 +68,7 @@ namespace TravelAway.API.Controllers
             var customerId = GetAuthenticatedCustomerId();
             if (!customerId.HasValue)
             {
-                return Unauthorized(new { message = "Customer account claim not found in token." });
+                return CreateErrorResult(StatusCodes.Status401Unauthorized, "Customer account claim not found in token.");
             }
 
             var bookings = await _bookingService.GetCustomerBookingsAsync(customerId.Value, status, itemType, cancellationToken);
@@ -103,24 +78,24 @@ namespace TravelAway.API.Controllers
         // GET: /api/bookings/5
         [HttpGet("{id:int}")]
         [ProducesResponseType(typeof(BookingDto), StatusCodes.Status200OK)]
-        [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
-        [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public async Task<ActionResult<BookingDto>> GetBookingById(int id, CancellationToken cancellationToken)
+        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+        public async Task<ActionResult<BookingDto>> GetBookingById(int id, CancellationToken cancellationToken = default)
         {
             if (id <= 0)
             {
-                return BadRequest(new { message = "Booking ID must be a positive integer." });
+                return CreateErrorResult(StatusCodes.Status400BadRequest, "Booking ID must be a positive integer.");
             }
 
             var booking = await _bookingRepository.GetByIdWithDetailsAsync(id, cancellationToken);
             if (booking == null)
             {
-                return NotFound(new { message = $"Booking with ID {id} was not found." });
+                return CreateErrorResult(StatusCodes.Status404NotFound, $"Booking with ID {id} was not found.");
             }
 
-            if (!CanAccessBooking(booking.CustomerId))
+            if (!CanAccessCustomer(booking.CustomerId))
             {
                 return Forbid();
             }
@@ -131,26 +106,26 @@ namespace TravelAway.API.Controllers
         // GET: /api/bookings/reference/TRV-20261217-ABC123
         [HttpGet("reference/{bookingReference}")]
         [ProducesResponseType(typeof(BookingDto), StatusCodes.Status200OK)]
-        [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
-        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
         public async Task<ActionResult<BookingDto>> GetBookingByReference(
             string bookingReference,
-            CancellationToken cancellationToken)
+            CancellationToken cancellationToken = default)
         {
             if (string.IsNullOrWhiteSpace(bookingReference))
             {
-                return BadRequest(new { message = "Booking reference is required." });
+                return CreateErrorResult(StatusCodes.Status400BadRequest, "Booking reference is required.");
             }
 
             var booking = await _bookingRepository.GetByReferenceAsync(bookingReference, cancellationToken);
             if (booking == null)
             {
-                return NotFound(new { message = $"Booking '{bookingReference}' was not found." });
+                return CreateErrorResult(StatusCodes.Status404NotFound, $"Booking '{bookingReference}' was not found.");
             }
 
-            if (!CanAccessBooking(booking.CustomerId))
+            if (!CanAccessCustomer(booking.CustomerId))
             {
                 return Forbid();
             }
@@ -161,21 +136,21 @@ namespace TravelAway.API.Controllers
         // PATCH: /api/bookings/5/cancel
         [HttpPatch("{id:int}/cancel")]
         [ProducesResponseType(typeof(BookingDto), StatusCodes.Status200OK)]
-        [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
-        [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public Task<ActionResult<BookingDto>> CancelBookingPatch(int id, CancellationToken cancellationToken) =>
+        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+        public Task<ActionResult<BookingDto>> CancelBookingPatch(int id, CancellationToken cancellationToken = default) =>
             CancelBookingCoreAsync(id, cancellationToken);
 
         // POST: /api/bookings/5/cancel
         [HttpPost("{id:int}/cancel")]
         [ProducesResponseType(typeof(BookingDto), StatusCodes.Status200OK)]
-        [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
-        [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public Task<ActionResult<BookingDto>> CancelBookingPost(int id, CancellationToken cancellationToken) =>
+        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+        public Task<ActionResult<BookingDto>> CancelBookingPost(int id, CancellationToken cancellationToken = default) =>
             CancelBookingCoreAsync(id, cancellationToken);
 
         private async Task<ActionResult<BookingDto>> CancelBookingCoreAsync(int id, CancellationToken cancellationToken)
@@ -183,37 +158,12 @@ namespace TravelAway.API.Controllers
             var result = await _bookingService.CancelBookingAsync(
                 id,
                 GetAuthenticatedCustomerId(),
-                User.IsInRole("Admin"),
+                IsAdmin,
                 cancellationToken);
 
-            if (!result.Succeeded)
-            {
-                return result.StatusCode switch
-                {
-                    StatusCodes.Status403Forbidden => Forbid(),
-                    StatusCodes.Status404NotFound => NotFound(new { message = result.ErrorMessage }),
-                    _ => BadRequest(new { message = result.ErrorMessage })
-                };
-            }
-
-            return Ok(result.Booking);
-        }
-
-        private int? GetAuthenticatedCustomerId()
-        {
-            var claim = User.FindFirstValue(ClaimTypes.NameIdentifier);
-            return int.TryParse(claim, out var id) && id > 0 ? id : null;
-        }
-
-        private bool CanAccessBooking(int bookingCustomerId)
-        {
-            if (User.IsInRole("Admin"))
-            {
-                return true;
-            }
-
-            var callerId = GetAuthenticatedCustomerId();
-            return callerId.HasValue && callerId.Value == bookingCustomerId;
+            return result.Succeeded
+                ? Ok(result.Booking)
+                : CreateErrorResult(result.StatusCode, result.ErrorMessage);
         }
     }
 }

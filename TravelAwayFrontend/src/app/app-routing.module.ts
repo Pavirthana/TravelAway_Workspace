@@ -15,6 +15,8 @@ import { ViewHotelComponent } from './view-hotel/view-hotel.component';
 import { ViewVehicleComponent } from './view-vehicle/view-vehicle.component';
 import { MyBookingsComponent } from './my-bookings/my-bookings.component';
 import { CompareBarComponent } from './compare-bar/compare-bar.component';
+import { SavedTripsComponent } from './saved-trips/saved-trips.component';
+import { ReviewsSectionComponent } from './reviews-section/reviews-section.component';
 import { authGuard } from './core/guards/auth.guard';
 import { adminGuard } from './core/guards/admin.guard';
 
@@ -24,6 +26,7 @@ const routes: Routes = [
   { path: 'editprofile', component: EditProfileComponent, canActivate: [authGuard] },
   { path: 'edit-profile', component: EditProfileComponent, canActivate: [authGuard] },
   { path: 'my-bookings', component: MyBookingsComponent, canActivate: [authGuard] },
+  { path: 'saved', component: SavedTripsComponent, canActivate: [authGuard] },
   { path: 'login', component: LoginComponent },
   { path: 'register', component: CustomerRegisterComponent },
   { path: 'contact', component: ContactComponent },
@@ -61,4 +64,6 @@ export const allRoute = [
   ViewVehicleComponent,
   MyBookingsComponent,
   CompareBarComponent,
+  SavedTripsComponent,
+  ReviewsSectionComponent,
 ];

@@ -4,32 +4,52 @@ A full-stack, Wego-style travel discovery and booking application built with an 
 
 ---
 
+## Highlights (`refactor/travelaway-cleanup`)
+
+- **Clean Layered Backend & DevOps**: Thin controllers (`AuthController`, `CatalogController`, `BookingsController`, `ReviewsController`, `WishlistController`, `CustomerController`, `AdminController`), dedicated application services, EF Core `Migrations/` (`InitialCreate`, `AddReviewsAndWishlist`), `docker-compose.yml` (SQL Server + API), and `WebApplicationFactory<Program>` integration tests.
+- **Reviews, Ratings & Wishlist**: Public review summaries and authenticated review submissions with server-side average rating recomputation; customer-scoped wishlist endpoints, toggleable heart buttons across listings/details, a dedicated `/saved` page, and a review modal for completed trips in `my-bookings`.
+- **Traveler UX Polish**: Toast notifications, skeleton loaders, coupled date pickers, localStorage recent searches, header currency switcher (`INR`/`USD`/`EUR`), return-URL preservation for unauthenticated booking flows, Upcoming/Past/Cancelled tabs with an in-page cancel modal, and printable itineraries.
+- **Rich Catalog & Availability Integrity**: Idempotent `DevDataSeeder` with 10 hotels, 10 packages, and 10 vehicles across domestic & international cities; strict past-date, availability-window, capacity, and overlap checks in `BookingService` with seat/room/vehicle availability restored on cancellation.
+
+---
+
 ## Architecture Overview
 
 ```text
 TravelAwayFrontend (Angular 22 + RxJS + Vitest)
   │  Functional Auth/Error Interceptors (Bearer JWT + 401 redirect)
   │  Functional Route Guards (authGuard, adminGuard)
-  │  Unified Search, Multi-Filter Catalog, Side-by-Side Compare, Sticky Booking Panel, My Bookings
+  │  Unified Search, Multi-Filter Catalog, Side-by-Side Compare, Sticky Booking Panel,
+  │  Reviews & Ratings, Saved Trips (/saved), Toasts, Currency Switcher, My Bookings
   ▼
 TravelAway.API (ASP.NET Core 8 Web API)
   ├── Middleware Pipeline
   │     GlobalExceptionHandler (RFC 7807 ProblemDetails + traceId)
   │     RequestLoggingMiddleware (Structured UTC/JSON telemetry)
   │     CORS -> RateLimiter ("auth" IP fixed-window) -> JWT AuthN -> RBAC AuthZ
-  ├── Controllers (Thin HTTP & Claims Boundary)
+  ├── Controllers (Thin HTTP & Claims Boundary via ApiControllerBase)
+  │     AuthController       (/api/auth/* + /api/Customer/login, /register, /api/Admin/login)
   │     CatalogController    (/api/packages, /api/hotels, /api/vehicles — public discovery)
   │     BookingsController   (/api/bookings, /api/bookings/me, cancel — authenticated ownership)
-  │     CustomerController   (/api/Customer/login, /register, profile, legacy aliases)
-  │     AdminController      (/api/Admin/* — [Authorize(Roles = "Admin")])
-  ├── Services (Domain & Security Logic)
-  │     BookingService       (Server-side pricing, overlap checks, capacity & ownership enforcement)
+  │     ReviewsController    (/api/reviews/{itemType}/{itemId}, POST /api/reviews)
+  │     WishlistController   (/api/wishlist/me, /api/wishlist/toggle, DELETE /api/wishlist/{id})
+  │     CustomerController   (/api/Customer/* — catalog aliases, profile, bookings, contact)
+  │     AdminController      (/api/Admin/* — strictly [Authorize(Roles = "Admin")])
+  ├── Services (Application, Domain & Security Logic)
+  │     AuthService          (BCrypt credential checks, registration, JWT issuance)
+  │     CatalogService       (Filter validation, pagination, centralized DtoMapper)
+  │     AdminService         (Catalog CRUD, customer search, booking status, contact resolution)
+  │     CustomerService      (Profile updates, ownership enforcement, contact submission)
+  │     BookingService       (Server-side pricing, date/capacity/overlap checks, cancellation restore)
+  │     ReviewService        (Review validation & server-side catalog average rating recomputation)
+  │     WishlistService      (Customer-scoped saved trips, toggle, metadata hydration, ownership)
   │     BcryptPasswordService (BCrypt work factor 11, rejects plaintext comparisons)
   │     JwtTokenService      (Short-lived 15–60 min HMAC-SHA256 JWTs with role claims)
   │     DatabaseHealthCheck  (/health DB readiness + /health/live container liveness)
-  └── Data & Repositories (Async EF Core 8 + Parameterized LINQ)
+  └── Data & Repositories (Async EF Core 8 + Migrations + Parameterized LINQ)
         TravelAwayDbContext  (SQL Server, precision decimals, unique & search indexes)
-        DevDataSeeder        (Idempotent dev-only catalog seeding, zero secrets/passwords)
+        Migrations/          (EF Core schema migrations replacing manual SQL scripts)
+        DevDataSeeder        (Idempotent dev-only catalog seeding: 10 hotels, 10 packages, 10 vehicles)
 ```
 
 ---
@@ -39,13 +59,13 @@ TravelAway.API (ASP.NET Core 8 Web API)
 - **Password Security**: Passwords are hashed exclusively with **BCrypt** (`BCrypt.Net-Next`, work factor 11) via `BcryptPasswordService`. Non-BCrypt/plaintext values are rejected outright, and raw hashes are excluded from every DTO (`AuthResponseDto`, `CustomerProfileDto`) and entity serialization (`[JsonIgnore]`).
 - **Strict JWT Validation**: Tokens are signed with a ≥32-byte key loaded solely from **.NET User Secrets** or environment variables (`Jwt:SigningKey`), validated with `ValidateIssuer`, `ValidateAudience`, `ValidateLifetime`, `ValidateIssuerSigningKey`, and `ClockSkew = TimeSpan.Zero`. Lifetimes are clamped between 15 and 60 minutes.
 - **RBAC & Resource Ownership**:
-  - `AdminController` enforces `[Authorize(Roles = "Admin")]` at the controller level (only `/api/Admin/login` is `[AllowAnonymous]`).
-  - `BookingsController` and customer profile/mutation endpoints derive caller identity from `ClaimTypes.NameIdentifier` and enforce strict ownership checks (`403 Forbidden` on cross-user access; `Admin` override supported).
-  - Public catalog browsing (`CatalogController` and public `CustomerController` search routes) remains open for anonymous discovery.
-- **Server-Side Booking Pricing**: `CreateBookingDto` intentionally omits all price/total fields. `BookingService` computes `UnitPrice` (duration/guests/rooms × catalog rate), `ServiceFee` (5%), `TaxAmount` (12% on subtotal + service fee), and `TotalPrice` strictly server-side, while checking hotel room inventory overlaps, package seat limits, and vehicle schedule conflicts.
-- **Built-In Rate Limiting**: Authentication & registration endpoints (`/api/Customer/login`, `/api/Customer/register`, `/api/Customer/AddCustomer`, `/api/Admin/login`) are protected by an IP-partitioned fixed-window rate limiter (`RateLimitPolicies.Auth`, default 10 req/min) returning RFC 7807 `429 Too Many Requests` with `Retry-After`.
+  - `AdminController` enforces `[Authorize(Roles = "Admin")]` across every action (with zero `[AllowAnonymous]` exceptions; admin login lives on `AuthController`).
+  - `BookingsController`, `WishlistController`, and customer profile/mutation endpoints derive caller identity from `ClaimTypes.NameIdentifier` and enforce strict ownership checks (`403 Forbidden` on cross-user access; `Admin` override supported).
+  - Public catalog browsing (`CatalogController`, public `ReviewsController` GET routes, and public `CustomerController` search routes) remains open for anonymous discovery.
+- **Server-Side Booking Pricing & Availability**: `CreateBookingDto` intentionally omits all price/total fields. `BookingService` computes `UnitPrice` (duration/guests/rooms × catalog rate), `ServiceFee` (5%), `TaxAmount` (12% on subtotal + service fee), and `TotalPrice` strictly server-side, while enforcing past-date/window/capacity/overlap rules and restoring package seat & date-range inventory on cancellation.
+- **Built-In Rate Limiting**: Authentication & registration endpoints (`/api/auth/*`, `/api/Customer/login`, `/api/Customer/register`, `/api/Customer/AddCustomer`, `/api/Admin/login`) are protected by an IP-partitioned fixed-window rate limiter (`RateLimitPolicies.Auth`, default 10 req/min) returning RFC 7807 `429 Too Many Requests` with `Retry-After`.
 - **Observability & Operations**:
-  - Global RFC 7807 `ProblemDetails` exception handling (`GlobalExceptionHandler`) with `traceId` correlation and zero stack-trace leakage in Production.
+  - Global RFC 7807 `ProblemDetails` error responses (`GlobalExceptionHandler`, `UseStatusCodePages`, and `ApiControllerBase`) with `traceId` correlation and zero stack-trace leakage in Production.
   - Structured console logging (JSON in Production, UTC-timestamped scopes in Development) + request timing telemetry (`RequestLoggingMiddleware`) that excludes credentials/headers.
   - Health probes at `/health` (EF Core DB readiness) and `/health/live` (container liveness), plus OpenAPI/Swagger UI with JWT Bearer authorization header support.
 
@@ -59,13 +79,16 @@ TravelAway.API (ASP.NET Core 8 Web API)
 | **Catalog** | `GET /api/packages`, `GET /api/packages/{id}` | Public | Search, filter (`city`, `minPrice`, `maxPrice`, `guests`, `sortBy`), paginate & view packages |
 | **Catalog** | `GET /api/hotels`, `GET /api/hotels/{id}` | Public | Search, filter (`city`, `minRating`, `amenity`, check-in/out availability), paginate & view hotels |
 | **Catalog** | `GET /api/vehicles`, `GET /api/vehicles/{id}` | Public | Search, filter (`city`, `vehicleType`, `minSeats`, effective daily price, date overlap), paginate & view vehicles |
-| **Auth** | `POST /api/Customer/register`, `POST /api/Customer/login` | Public (Rate-Limited) | Customer registration (BCrypt) and JWT login |
-| **Auth** | `POST /api/Admin/login` | Public (Rate-Limited) | Admin BCrypt credential check & `Admin`-role JWT login |
+| **Reviews** | `GET /api/reviews/{itemType}/{itemId}` | Public | List reviews, average rating & review count for a Hotel, Package, or Vehicle |
+| **Reviews** | `POST /api/reviews` | Authenticated | Submit a 1–5 star review and recompute catalog item average rating server-side |
+| **Wishlist** | `GET /api/wishlist/me`, `POST /api/wishlist/toggle`, `DELETE /api/wishlist/{id}` | Authenticated | List, toggle, and remove customer-scoped saved trips |
+| **Auth** | `POST /api/auth/register`, `POST /api/auth/login` (aliases: `/api/Customer/*`) | Public (Rate-Limited) | Customer registration (BCrypt) and JWT login |
+| **Auth** | `POST /api/auth/admin/login` (alias: `/api/Admin/login`) | Public (Rate-Limited) | Admin BCrypt credential check & `Admin`-role JWT login |
 | **Profile** | `GET /api/Customer/{id}`, `PUT /api/Customer/{id}` | `Customer` (Owner) / `Admin` | View or update own profile safely |
-| **Bookings** | `POST /api/bookings` | Authenticated | Create Hotel/Package/Vehicle booking with server-computed pricing |
+| **Bookings** | `POST /api/bookings` | Authenticated | Create Hotel/Package/Vehicle booking with server-computed pricing & availability checks |
 | **Bookings** | `GET /api/bookings/me` | Authenticated | List logged-in customer's bookings (`status`, `itemType` filters) |
 | **Bookings** | `GET /api/bookings/{id}`, `GET /api/bookings/reference/{ref}` | Owner / `Admin` | View booking details |
-| **Bookings** | `PATCH /api/bookings/{id}/cancel` | Owner / `Admin` | Cancel active booking with ownership check |
+| **Bookings** | `PATCH /api/bookings/{id}/cancel` | Owner / `Admin` | Cancel active booking with ownership check & inventory restore |
 | **Admin** | `CRUD /api/Admin/hotels`, `/vehicles`, `/packages` | `Admin` | Catalog management |
 | **Admin** | `GET /api/Admin/customers`, `/bookings`, `/contacts` | `Admin` | Customer, booking status, and inquiry management |
 
@@ -75,15 +98,13 @@ TravelAway.API (ASP.NET Core 8 Web API)
 
 GitHub Actions (`.github/workflows/build.yml`) runs both suites on every push and pull request:
 
-- **Backend (`TravelAway.API.Tests` — xUnit + EF Core InMemory)**:
-  - `BookingServiceTests`: Package/Hotel/Vehicle creation, server-side pricing & rounding, date/quantity validation, room & vehicle overlap conflicts, cancellation & ownership rules.
-  - `BookingsAuthorizationTests`: Controller-level `[Authorize]` checks, spoofed `CustomerId` rejection, owner vs. non-owner vs. admin access.
-  - `AuthAndSecurityTests`: BCrypt hashing/plaintext rejection, JWT signing/validation/clamping, login/register flows, sensitive-field non-exposure.
-  - `RoleAuthorizationTests`: `AdminController` vs `CustomerController` RBAC attributes, real ASP.NET Core `IAuthorizationService` policy evaluation with signed JWTs, cross-user profile isolation.
-  - `CatalogQueryAndValidationTests`: Real EF Core LINQ filtering, price bounds, sorting, pagination clamping, overlapping availability, and `400`/`404` ID handling.
-  - `ProductionReadinessTests`: `DevDataSeeder` idempotency & zero-credential check, `GlobalExceptionHandler` ProblemDetails redaction, `DatabaseHealthCheck`, and auth endpoint rate-limiting attributes.
-- **Frontend (`TravelAwayFrontend` — Angular 22 + Vitest + jsdom)**:
-  - 35 unit tests across `AuthService`, `authInterceptor`, `errorInterceptor`, `authGuard`, `adminGuard`, `CustomerService`, `AdminServiceService`, and `BookingService`.
+- **Backend (`TravelAway.API.Tests` — 163 xUnit tests with EF Core InMemory + `WebApplicationFactory<Program>`)**:
+  - `ApiIntegrationTests`: Full HTTP pipeline tests via `WebApplicationFactory<Program>` verifying `/health` & `/health/live`, `401 Unauthorized` on protected routes, `403 Forbidden` on admin routes for customers, `200 OK` for admins, cross-customer isolation, auth aliases, RFC 7807 `ProblemDetails`, seeded catalog filtering/sorting/pagination, and package seat decrement/restore lifecycle.
+  - `BookingServiceTests`: Package/Hotel/Vehicle creation, server-side pricing & rounding, past-date/window/quantity/capacity validation, room/vehicle/package overlap conflicts, cancellation inventory restore & ownership rules.
+  - `ReviewAndWishlistTests`: Review submission, server-side average rating recomputation across packages/hotels/vehicles, wishlist toggle & metadata hydration, customer ownership isolation, and controller authorization attributes.
+  - `BookingsAuthorizationTests`, `AuthAndSecurityTests`, `RoleAuthorizationTests`, `CatalogQueryAndValidationTests`, and `ProductionReadinessTests`.
+- **Frontend (`TravelAwayFrontend` — 40 Angular 22 Vitest + jsdom tests)**:
+  - Unit tests across `AuthService`, `authInterceptor`, `errorInterceptor`, `authGuard`, `adminGuard`, `CustomerService`, `AdminServiceService`, `BookingService`, `ToastService`, `CurrencyService`, `RecentSearchService`, and coupled date-range utilities.
 
 ---
 
@@ -104,35 +125,33 @@ dotnet user-secrets set "AdminAuth:Email" "admin@travelaway.local"
 dotnet user-secrets set "AdminAuth:PasswordHash" "<bcrypt-hash-of-admin-password>"
 ```
 
-### 2. Build, Test & Run the .NET API
+### 2. Apply EF Core Migrations, Build, Test & Run the .NET API
 
 ```bash
 cd TravelAwayAPP/TravelAway.API
+
+# Apply EF Core migrations to your configured SQL Server instance
+dotnet ef database update --project TravelAway.API/TravelAway.API.csproj
 
 dotnet restore TravelAway.API.slnx
 dotnet build TravelAway.API.slnx --configuration Release
 dotnet test TravelAway.API.slnx --configuration Release --no-build
 
-# Run in Development (enables Swagger UI & idempotent DevDataSeeder for sample catalog items)
+# Run in Development (auto-applies pending migrations & idempotent DevDataSeeder)
 dotnet run --project TravelAway.API/TravelAway.API.csproj
 ```
 
 Swagger UI is available at `https://localhost:63174/swagger` in Development; health probes are served at `/health` and `/health/live`.
 
-### 3. Run the API in Docker
+### 3. Run the Full API Stack with Docker Compose (SQL Server + API)
+
+From the repository root:
 
 ```bash
-cd TravelAwayAPP/TravelAway.API
-
-docker build -t travelaway-api:latest .
-docker run --rm -p 8080:8080 \
-  -e ConnectionStrings__DefaultConnection="Server=host.docker.internal,1433;Database=TravelAwayDB;User Id=sa;Password=<strong-pass>;TrustServerCertificate=True;" \
-  -e Jwt__SigningKey="<your-32+-character-random-signing-key>" \
-  -e AdminAuth__Email="admin@travelaway.local" \
-  -e AdminAuth__PasswordHash="<bcrypt-hash>" \
-  -e Swagger__Enabled="true" \
-  travelaway-api:latest
+docker compose up --build
 ```
+
+This starts SQL Server 2022 (`sqlserver`) and `TravelAway.API` (`api` on `http://localhost:8080`), automatically applying EF Core `Migrations/` on startup. Override credentials via environment variables (`MSSQL_SA_PASSWORD`, `JWT_SIGNING_KEY`, `ADMIN_AUTH_EMAIL`, `ADMIN_AUTH_PASSWORD_HASH`).
 
 ### 4. Build, Test & Run the Angular Frontend
 
