@@ -275,6 +275,116 @@ namespace TravelAway.API.Tests
         }
 
         // =====================================================================
+        // SEEDED CATALOG FILTERING, SORTING, PAGINATION & BOOKING LIFECYCLE
+        // =====================================================================
+
+        [Fact]
+        public async Task SeededCatalog_FilteringSortingPaginationEmptyAndErrorStates_WorkEndToEnd()
+        {
+            using (var scope = _factory.Services.CreateScope())
+            {
+                var db = scope.ServiceProvider.GetRequiredService<TravelAwayDbContext>();
+                await DevDataSeeder.SeedCatalogAsync(db);
+            }
+
+            // 1. Packages pagination (page 1 & page 2 of pageSize=6 -> 6 + 4 = 10 unique items, sorted by price_asc)
+            var pkgPage1 = await _client.GetFromJsonAsync<PagedResultDto<PackageDto>>("/api/packages?sortBy=price_asc&page=1&pageSize=6", JsonOptions);
+            var pkgPage2 = await _client.GetFromJsonAsync<PagedResultDto<PackageDto>>("/api/packages?sortBy=price_asc&page=2&pageSize=6", JsonOptions);
+
+            Assert.NotNull(pkgPage1);
+            Assert.NotNull(pkgPage2);
+            Assert.Equal(10, pkgPage1!.TotalCount);
+            Assert.Equal(2, pkgPage1.TotalPages);
+            Assert.Equal(6, pkgPage1.Items.Count);
+            Assert.Equal(4, pkgPage2!.Items.Count);
+
+            var allPkgIds = pkgPage1.Items.Concat(pkgPage2.Items).Select(p => p.PackageId).ToList();
+            Assert.Equal(10, allPkgIds.Distinct().Count());
+            Assert.True(pkgPage1.Items.Last().Price <= pkgPage2.Items.First().Price);
+
+            // 2. Hotels filtering (city=Goa & minRating=4) + sorting (price_desc)
+            var goaHotels = await _client.GetFromJsonAsync<PagedResultDto<HotelDto>>("/api/hotels?city=Goa&minRating=4&sortBy=price_desc&page=1&pageSize=6", JsonOptions);
+            Assert.NotNull(goaHotels);
+            Assert.NotEmpty(goaHotels!.Items);
+            Assert.All(goaHotels.Items, h =>
+            {
+                Assert.Contains("Goa", h.City, StringComparison.OrdinalIgnoreCase);
+                Assert.True(h.Rating >= 4);
+            });
+
+            // 3. Vehicles sorting by seats_desc and pagination
+            var vehiclesPage1 = await _client.GetFromJsonAsync<PagedResultDto<VehicleDto>>("/api/vehicles?sortBy=seats_desc&page=1&pageSize=6", JsonOptions);
+            Assert.NotNull(vehiclesPage1);
+            Assert.Equal(10, vehiclesPage1!.TotalCount);
+            Assert.Equal(6, vehiclesPage1.Items.Count);
+            Assert.True(vehiclesPage1.Items.First().SeatingCapacity >= vehiclesPage1.Items.Last().SeatingCapacity);
+
+            // 4. Empty state query returns 200 OK with empty items and totalCount = 0
+            var emptyHotels = await _client.GetFromJsonAsync<PagedResultDto<HotelDto>>("/api/hotels?city=AtlantisNowhere", JsonOptions);
+            Assert.NotNull(emptyHotels);
+            Assert.Empty(emptyHotels!.Items);
+            Assert.Equal(0, emptyHotels.TotalCount);
+
+            // 5. Invalid filter bounds return 400 BadRequest ProblemDetails
+            var badRange = await _client.GetAsync("/api/packages?minPrice=50000&maxPrice=10000");
+            Assert.Equal(HttpStatusCode.BadRequest, badRange.StatusCode);
+            await AssertProblemDetailsAsync(badRange, HttpStatusCode.BadRequest);
+
+            var negativePrice = await _client.GetAsync("/api/hotels?minPrice=-500");
+            Assert.Equal(HttpStatusCode.BadRequest, negativePrice.StatusCode);
+            await AssertProblemDetailsAsync(negativePrice, HttpStatusCode.BadRequest);
+        }
+
+        [Fact]
+        public async Task BookingLifecycle_DecrementsAndRestoresPackageSeatsEndToEnd()
+        {
+            int targetPackageId;
+            int initialSeats;
+
+            using (var scope = _factory.Services.CreateScope())
+            {
+                var db = scope.ServiceProvider.GetRequiredService<TravelAwayDbContext>();
+                await DevDataSeeder.SeedCatalogAsync(db);
+                var pkg = await db.Packages.OrderBy(p => p.PackageId).FirstAsync();
+                targetPackageId = pkg.PackageId;
+                initialSeats = pkg.AvailableSeats;
+            }
+
+            var customerAuth = await RegisterCustomerAsync($"booker-{Guid.NewGuid():N}@example.com");
+
+            // Create booking for 2 guests
+            using var createReq = new HttpRequestMessage(HttpMethod.Post, "/api/bookings")
+            {
+                Content = JsonContent.Create(new CreateBookingDto
+                {
+                    ItemType = "Package",
+                    ItemId = targetPackageId,
+                    StartDate = new DateTime(2027, 8, 10),
+                    EndDate = new DateTime(2027, 8, 14),
+                    Adults = 2
+                })
+            };
+            createReq.Headers.Authorization = new AuthenticationHeaderValue("Bearer", customerAuth.Token);
+            var createResp = await _client.SendAsync(createReq);
+            Assert.Equal(HttpStatusCode.Created, createResp.StatusCode);
+            var created = await createResp.Content.ReadFromJsonAsync<BookingDto>(JsonOptions);
+            Assert.NotNull(created);
+
+            // Verify seats decremented by 2
+            var afterBook = await _client.GetFromJsonAsync<PackageDto>($"/api/packages/{targetPackageId}", JsonOptions);
+            Assert.Equal(initialSeats - 2, afterBook!.AvailableSeats);
+
+            // Cancel booking -> seats restored back to initialSeats
+            using var cancelReq = new HttpRequestMessage(HttpMethod.Patch, $"/api/bookings/{created!.BookingId}/cancel");
+            cancelReq.Headers.Authorization = new AuthenticationHeaderValue("Bearer", customerAuth.Token);
+            var cancelResp = await _client.SendAsync(cancelReq);
+            Assert.Equal(HttpStatusCode.OK, cancelResp.StatusCode);
+
+            var afterCancel = await _client.GetFromJsonAsync<PackageDto>($"/api/packages/{targetPackageId}", JsonOptions);
+            Assert.Equal(initialSeats, afterCancel!.AvailableSeats);
+        }
+
+        // =====================================================================
         // HELPERS & CUSTOM WEBAPPLICATIONFACTORY
         // =====================================================================
 

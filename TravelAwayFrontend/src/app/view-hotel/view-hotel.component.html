@@ -321,6 +321,10 @@
             <textarea name="hotelRequests" [(ngModel)]="specialRequests" rows="2" class="form-control input-sm" placeholder="Late check-in, high floor, extra bed..."></textarea>
           </div>
 
+          <div *ngIf="roomCapacityError" class="alert alert-warning" style="padding: 8px 10px; font-size: 12px; margin-bottom: 10px;">
+            <i class="fa fa-exclamation-triangle"></i> {{ roomCapacityError }}
+          </div>
+
           <div class="stay-calculator">
             <div class="calc-row">
               <span>{{ selectedHotel.price | travelPrice }} &times; {{ stayNights }}N &times; {{ rooms }}R</span>
@@ -345,7 +349,7 @@
             class="btn btn-success btn-lg btn-block"
             style="font-weight: 700;"
             (click)="bookSelectedHotel()"
-            [disabled]="isBooking || hasInvalidDates">
+            [disabled]="isBooking || hasInvalidDates || !!roomCapacityError">
             <i class="fa" [ngClass]="isBooking ? 'fa-spinner fa-spin' : 'fa-check-circle'"></i>
             {{ isBooking ? 'Confirming Stay...' : (isLoggedInCustomer ? 'Confirm Hotel Booking' : 'Sign In to Book') }}
           </button>

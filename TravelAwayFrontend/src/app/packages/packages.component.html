@@ -150,6 +150,9 @@
             <div class="meta-row">
               <span><i class="fa fa-calendar"></i> {{ pack.numberOfDays }}D / {{ pack.numberOfNights }}N</span>
               <span><i class="fa fa-users"></i> {{ pack.minGuests || 1 }}–{{ pack.maxGuests || 10 }} Guests</span>
+              <span *ngIf="pack.availableSeats !== undefined" [class.text-danger]="pack.availableSeats === 0">
+                <i class="fa fa-ticket"></i> {{ pack.availableSeats > 0 ? (pack.availableSeats + ' seats left') : 'Sold Out' }}
+              </span>
             </div>
 
             <p class="pkg-desc">{{ pack.descriptions }}</p>

@@ -294,6 +294,25 @@ namespace TravelAway.API.Tests.Fakes
 
             return Task.FromResult(overlap);
         }
+
+        public Task<bool> HasOverlappingCustomerPackageBookingAsync(
+            int customerId,
+            int packageId,
+            DateTime startDate,
+            DateTime endDate,
+            int? excludeBookingId = null,
+            CancellationToken cancellationToken = default)
+        {
+            var overlap = Items.Any(b =>
+                b.CustomerId == customerId &&
+                b.PackageId == packageId &&
+                !string.Equals(b.Status, "Cancelled", StringComparison.OrdinalIgnoreCase) &&
+                (!excludeBookingId.HasValue || b.BookingId != excludeBookingId.Value) &&
+                b.StartDate < endDate &&
+                b.EndDate > startDate);
+
+            return Task.FromResult(overlap);
+        }
     }
 
     internal sealed class FakeContactRepository : InMemoryRepository<Contact>, IContactRepository

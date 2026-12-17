@@ -135,16 +135,16 @@ namespace TravelAway.API.Repositories
 
             query = (filter.SortBy?.Trim().ToLowerInvariant()) switch
             {
-                "price_asc" => query.OrderBy(p => p.Price),
-                "price_desc" => query.OrderByDescending(p => p.Price),
-                "price" => filter.SortDescending ? query.OrderByDescending(p => p.Price) : query.OrderBy(p => p.Price),
-                "rating_desc" => query.OrderByDescending(p => p.Rating),
-                "rating_asc" => query.OrderBy(p => p.Rating),
-                "rating" => filter.SortDescending ? query.OrderByDescending(p => p.Rating) : query.OrderBy(p => p.Rating),
-                "duration_desc" => query.OrderByDescending(p => p.NumberOfDays),
-                "duration_asc" => query.OrderBy(p => p.NumberOfDays),
-                "duration" => filter.SortDescending ? query.OrderByDescending(p => p.NumberOfDays) : query.OrderBy(p => p.NumberOfDays),
-                _ => filter.SortDescending ? query.OrderByDescending(p => p.PackageName) : query.OrderBy(p => p.PackageName)
+                "price_asc" => query.OrderBy(p => p.Price).ThenBy(p => p.PackageId),
+                "price_desc" => query.OrderByDescending(p => p.Price).ThenBy(p => p.PackageId),
+                "price" => (filter.SortDescending ? query.OrderByDescending(p => p.Price) : query.OrderBy(p => p.Price)).ThenBy(p => p.PackageId),
+                "rating_desc" => query.OrderByDescending(p => p.Rating).ThenBy(p => p.PackageId),
+                "rating_asc" => query.OrderBy(p => p.Rating).ThenBy(p => p.PackageId),
+                "rating" => (filter.SortDescending ? query.OrderByDescending(p => p.Rating) : query.OrderBy(p => p.Rating)).ThenBy(p => p.PackageId),
+                "duration_desc" => query.OrderByDescending(p => p.NumberOfDays).ThenBy(p => p.PackageId),
+                "duration_asc" => query.OrderBy(p => p.NumberOfDays).ThenBy(p => p.PackageId),
+                "duration" => (filter.SortDescending ? query.OrderByDescending(p => p.NumberOfDays) : query.OrderBy(p => p.NumberOfDays)).ThenBy(p => p.PackageId),
+                _ => (filter.SortDescending ? query.OrderByDescending(p => p.PackageName) : query.OrderBy(p => p.PackageName)).ThenBy(p => p.PackageId)
             };
 
             var page = Math.Max(1, filter.Page);

@@ -166,6 +166,11 @@ export class PackageDetailsComponent implements OnInit {
     if (this.totalGuests < min || this.totalGuests > max) {
       return `Total guests must be between ${min} and ${max} for this package.`;
     }
+    if (this.package.availableSeats !== undefined && this.totalGuests > this.package.availableSeats) {
+      return this.package.availableSeats === 0
+        ? 'This package is currently sold out.'
+        : `Only ${this.package.availableSeats} seat(s) remain for this package.`;
+    }
     return '';
   }
 
@@ -178,6 +183,18 @@ export class PackageDetailsComponent implements OnInit {
     }
     if (this.endDate <= this.startDate) {
       return 'End date must be after the start date.';
+    }
+    if (this.package?.availableFrom) {
+      const fromIso = this.package.availableFrom.slice(0, 10);
+      if (this.startDate < fromIso) {
+        return `This package is only available starting ${fromIso}.`;
+      }
+    }
+    if (this.package?.availableTo) {
+      const toIso = this.package.availableTo.slice(0, 10);
+      if (this.endDate > toIso) {
+        return `This package is only available through ${toIso}.`;
+      }
     }
     return '';
   }
@@ -225,6 +242,9 @@ export class PackageDetailsComponent implements OnInit {
     }).subscribe({
       next: (booking) => {
         this.confirmedBooking = booking;
+        if (this.package && this.package.availableSeats !== undefined) {
+          this.package.availableSeats = Math.max(0, this.package.availableSeats - (booking.guestCount || this.totalGuests));
+        }
         this.isBooking = false;
         this.toastService.success(
           `Package booked! Reference: ${booking.bookingReference}`,

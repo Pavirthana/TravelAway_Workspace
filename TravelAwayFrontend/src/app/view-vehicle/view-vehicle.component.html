@@ -93,7 +93,7 @@
             <option value="price_asc">Daily Rate: Low to High</option>
             <option value="price_desc">Daily Rate: High to Low</option>
             <option value="rating_desc">Rating: Highest First</option>
-            <option value="seats">Seating Capacity</option>
+            <option value="seats_desc">Seating Capacity: Most First</option>
             <option value="name">Model Name</option>
           </select>
         </div>
@@ -305,12 +305,22 @@
             </div>
           </div>
 
-          <div class="form-group">
-            <label>Estimate Mode</label>
-            <select name="sumMode" [(ngModel)]="billingMode" class="form-control input-sm">
-              <option value="daily">Daily Rate ({{ rentalDays }} day{{ rentalDays === 1 ? '' : 's' }})</option>
-              <option value="usage">Hourly + Distance Estimator</option>
-            </select>
+          <div class="row">
+            <div class="col-xs-6 form-group">
+              <label>Passengers</label>
+              <input type="number" name="sumPassengers" [(ngModel)]="passengers" min="1" max="60" class="form-control input-sm">
+            </div>
+            <div class="col-xs-6 form-group">
+              <label>Estimate Mode</label>
+              <select name="sumMode" [(ngModel)]="billingMode" class="form-control input-sm">
+                <option value="daily">Daily ({{ rentalDays }}d)</option>
+                <option value="usage">Hourly + Km</option>
+              </select>
+            </div>
+          </div>
+
+          <div *ngIf="seatingCapacityError" class="alert alert-warning" style="padding: 8px 10px; font-size: 12px; margin-bottom: 10px;">
+            <i class="fa fa-exclamation-triangle"></i> {{ seatingCapacityError }}
           </div>
 
           <div class="row" *ngIf="billingMode === 'usage'">
@@ -357,7 +367,7 @@
             class="btn btn-success btn-lg btn-block"
             style="font-weight: 700;"
             (click)="bookSelectedVehicle()"
-            [disabled]="isBooking || hasInvalidDates">
+            [disabled]="isBooking || hasInvalidDates || !!seatingCapacityError">
             <i class="fa" [ngClass]="isBooking ? 'fa-spinner fa-spin' : 'fa-check-circle'"></i>
             {{ isBooking ? 'Reserving Vehicle...' : (isLoggedInCustomer ? 'Confirm Vehicle Reservation' : 'Sign In to Reserve') }}
           </button>

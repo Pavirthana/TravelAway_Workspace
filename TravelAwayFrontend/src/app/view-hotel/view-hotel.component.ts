@@ -41,7 +41,7 @@ export class ViewHotelComponent implements OnInit {
 
   // Pagination & UI state
   page: number = 1;
-  pageSize: number = 10;
+  pageSize: number = 6;
   totalPages: number = 1;
   hotels: IHotel[] = [];
   totalCount: number = 0;
@@ -133,6 +133,21 @@ export class ViewHotelComponent implements OnInit {
 
   get hasInvalidDates(): boolean {
     return !!(this.checkInDate && this.checkOutDate && this.checkOutDate <= this.checkInDate);
+  }
+
+  get roomCapacityError(): string {
+    if (!this.selectedHotel) {
+      return '';
+    }
+    const requestedRooms = Math.max(1, this.rooms || 1);
+    const maxPerRoom = Math.max(1, this.selectedHotel.maxGuestsPerRoom || 2);
+    if (this.guests > maxPerRoom * requestedRooms) {
+      return `${this.guests} guests exceed capacity for ${requestedRooms} room(s) (max ${maxPerRoom} per room). Increase rooms or lower guest count.`;
+    }
+    if (this.selectedHotel.availableRooms !== undefined && requestedRooms > this.selectedHotel.availableRooms) {
+      return `Only ${this.selectedHotel.availableRooms} room(s) available at this hotel.`;
+    }
+    return '';
   }
 
   onCheckInChange(): void {
@@ -336,6 +351,12 @@ export class ViewHotelComponent implements OnInit {
     if (this.hasInvalidDates) {
       this.bookingError = 'Check-out date must be after check-in date.';
       this.toastService.warning(this.bookingError, 'Check Dates');
+      return;
+    }
+
+    if (this.roomCapacityError) {
+      this.bookingError = this.roomCapacityError;
+      this.toastService.warning(this.bookingError, 'Room Capacity');
       return;
     }
 

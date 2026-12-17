@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Linq;
 using System.Reflection;
 using System.Text.Json;
 using System.Threading;
@@ -31,25 +32,40 @@ namespace TravelAway.API.Tests
 
             await using var context = new TravelAwayDbContext(options);
 
-            // First seed populates hotels, packages, and vehicles
+            // First seed populates 10 varied hotels, packages, and vehicles across multiple cities
             await DevDataSeeder.SeedCatalogAsync(context, NullLogger.Instance);
 
-            var hotelsCount = await context.Hotels.CountAsync();
-            var packagesCount = await context.Packages.CountAsync();
-            var vehiclesCount = await context.Vehicles.CountAsync();
+            var hotels = await context.Hotels.ToListAsync();
+            var packages = await context.Packages.ToListAsync();
+            var vehicles = await context.Vehicles.ToListAsync();
             var customersCount = await context.Customers.CountAsync();
 
-            Assert.True(hotelsCount >= 3);
-            Assert.True(packagesCount >= 3);
-            Assert.True(vehiclesCount >= 3);
+            Assert.True(hotels.Count >= 10, $"Expected >= 10 seeded hotels, got {hotels.Count}.");
+            Assert.True(packages.Count >= 10, $"Expected >= 10 seeded packages, got {packages.Count}.");
+            Assert.True(vehicles.Count >= 10, $"Expected >= 10 seeded vehicles, got {vehicles.Count}.");
             Assert.Equal(0, customersCount); // Never seeds user credentials or passwords
+
+            // Verify realistic multi-city, price-point, rating, and availability diversity
+            Assert.True(hotels.Select(h => h.City).Distinct(StringComparer.OrdinalIgnoreCase).Count() >= 6);
+            Assert.True(hotels.Select(h => h.Rating).Distinct().Count() >= 3);
+            Assert.True(hotels.Max(h => h.Price) > hotels.Min(h => h.Price) * 3m);
+            Assert.True(hotels.Select(h => h.AvailableRooms).Distinct().Count() >= 5);
+
+            Assert.True(packages.Select(p => p.City).Distinct(StringComparer.OrdinalIgnoreCase).Count() >= 6);
+            Assert.Contains(packages, p => p.PackageType == "Domestic");
+            Assert.Contains(packages, p => p.PackageType == "International");
+            Assert.True(packages.Select(p => p.AvailableSeats).Distinct().Count() >= 5);
+
+            Assert.True(vehicles.Select(v => v.City).Distinct(StringComparer.OrdinalIgnoreCase).Count() >= 6);
+            Assert.True(vehicles.Select(v => v.VehicleType).Distinct().Count() >= 4);
+            Assert.True(vehicles.Select(v => v.SeatingCapacity).Distinct().Count() >= 4);
 
             // Second seed is a no-op (idempotent)
             await DevDataSeeder.SeedCatalogAsync(context, NullLogger.Instance);
 
-            Assert.Equal(hotelsCount, await context.Hotels.CountAsync());
-            Assert.Equal(packagesCount, await context.Packages.CountAsync());
-            Assert.Equal(vehiclesCount, await context.Vehicles.CountAsync());
+            Assert.Equal(hotels.Count, await context.Hotels.CountAsync());
+            Assert.Equal(packages.Count, await context.Packages.CountAsync());
+            Assert.Equal(vehicles.Count, await context.Vehicles.CountAsync());
         }
 
         [Fact]

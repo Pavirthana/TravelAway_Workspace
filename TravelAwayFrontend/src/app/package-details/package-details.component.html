@@ -80,11 +80,19 @@
                 <th>Group Size</th>
                 <td>{{ package.minGuests || 1 }} to {{ package.maxGuests || 10 }} Travelers</td>
               </tr>
+              <tr *ngIf="package.availableSeats !== undefined">
+                <th>Availability</th>
+                <td>
+                  <span class="label" [ngClass]="package.availableSeats > 5 ? 'label-success' : (package.availableSeats > 0 ? 'label-warning' : 'label-danger')">
+                    {{ package.availableSeats > 0 ? (package.availableSeats + ' Seats Available') : 'Sold Out' }}
+                  </span>
+                </td>
+              </tr>
               <tr>
                 <th>Accommodation</th>
                 <td>
-                  <span class="label" [ngClass]="package.accommodation === 'Available' ? 'label-success' : 'label-danger'">
-                    {{ package.accommodation }}
+                  <span class="label" [ngClass]="package.accommodation && package.accommodation.toLowerCase().includes('not') ? 'label-danger' : 'label-success'">
+                    {{ package.accommodation || 'Included' }}
                   </span>
                 </td>
               </tr>

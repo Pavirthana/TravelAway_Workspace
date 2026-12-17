@@ -35,7 +35,7 @@ export class PackagesComponent implements OnInit {
 
   // Pagination & UI state
   page: number = 1;
-  pageSize: number = 9;
+  pageSize: number = 6;
   totalPages: number = 1;
   packages: IPackages[] = [];
   totalCount: number = 0;

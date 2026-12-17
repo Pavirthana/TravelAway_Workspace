@@ -45,10 +45,11 @@ export class ViewVehicleComponent implements OnInit {
   billingMode: RentalBillingMode = 'daily';
   estimatedHours: number = 8;
   estimatedKm: number = 100;
+  passengers: number = 2;
 
   // Pagination & UI state
   page: number = 1;
-  pageSize: number = 10;
+  pageSize: number = 6;
   totalPages: number = 1;
   vehicles: IVehicle[] = [];
   totalCount: number = 0;
@@ -98,6 +99,7 @@ export class ViewVehicleComponent implements OnInit {
       const guestsParam = Number(params.get('guests') || params.get('minSeats'));
       if (!isNaN(guestsParam) && guestsParam >= 1) {
         this.minSeats = guestsParam;
+        this.passengers = guestsParam;
       }
 
       const vehicleIdParam = Number(params.get('vehicleId'));
@@ -152,6 +154,17 @@ export class ViewVehicleComponent implements OnInit {
 
   get hasInvalidDates(): boolean {
     return !!(this.pickupDate && this.returnDate && this.returnDate <= this.pickupDate);
+  }
+
+  get seatingCapacityError(): string {
+    if (!this.selectedVehicle) {
+      return '';
+    }
+    const maxSeats = Math.max(1, this.selectedVehicle.seatingCapacity || 4);
+    if ((this.passengers || 1) > maxSeats) {
+      return `${this.passengers} passenger(s) exceed this vehicle's seating capacity (${maxSeats} seats).`;
+    }
+    return '';
   }
 
   onPickupDateChange(): void {
@@ -360,6 +373,12 @@ export class ViewVehicleComponent implements OnInit {
       return;
     }
 
+    if (this.seatingCapacityError) {
+      this.bookingError = this.seatingCapacityError;
+      this.toastService.warning(this.bookingError, 'Seating Capacity');
+      return;
+    }
+
     if (!this.isLoggedInCustomer) {
       const returnUrl = this.buildReturnUrl();
       this.toastService.info('Sign in to reserve your vehicle — your dates and vehicle choice are saved.', 'Sign In Required', 3500);
@@ -367,7 +386,7 @@ export class ViewVehicleComponent implements OnInit {
       return;
     }
 
-    const seatsNeeded = Math.min(this.selectedVehicle.seatingCapacity || 4, Math.max(1, this.minSeats || 1));
+    const seatsNeeded = Math.max(1, this.passengers || 1);
 
     this.isBooking = true;
     this.bookingService.createBooking({
@@ -442,7 +461,7 @@ export class ViewVehicleComponent implements OnInit {
     const queryParams: Record<string, any> = {
       pickupDate: this.pickupDate || undefined,
       returnDate: this.returnDate || undefined,
-      guests: this.minSeats || undefined,
+      guests: this.passengers || this.minSeats || undefined,
       vehicleId: this.selectedVehicle?.vehicleId || undefined,
       billingMode: this.billingMode !== 'daily' ? this.billingMode : undefined,
       estimatedHours: this.billingMode === 'usage' ? this.estimatedHours : undefined,

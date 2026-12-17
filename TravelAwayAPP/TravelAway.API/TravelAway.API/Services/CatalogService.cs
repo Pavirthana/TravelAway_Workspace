@@ -31,14 +31,34 @@ namespace TravelAway.API.Services
             PackageFilterDto filter,
             CancellationToken cancellationToken = default)
         {
+            if (filter.MinPrice < 0 || filter.MaxPrice < 0)
+            {
+                return ServiceResult<PagedResultDto<PackageDto>>.BadRequest("Price filters cannot be negative.");
+            }
+
             if (filter.MinPrice.HasValue && filter.MaxPrice.HasValue && filter.MinPrice > filter.MaxPrice)
             {
                 return ServiceResult<PagedResultDto<PackageDto>>.BadRequest("MinPrice cannot be greater than MaxPrice.");
             }
 
+            if (filter.MinDays <= 0 || filter.MaxDays <= 0)
+            {
+                return ServiceResult<PagedResultDto<PackageDto>>.BadRequest("Duration day filters must be positive.");
+            }
+
             if (filter.MinDays.HasValue && filter.MaxDays.HasValue && filter.MinDays > filter.MaxDays)
             {
                 return ServiceResult<PagedResultDto<PackageDto>>.BadRequest("MinDays cannot be greater than MaxDays.");
+            }
+
+            if (filter.Guests <= 0)
+            {
+                return ServiceResult<PagedResultDto<PackageDto>>.BadRequest("Guests filter must be at least 1.");
+            }
+
+            if (filter.MinRating < 0 || filter.MinRating > 5)
+            {
+                return ServiceResult<PagedResultDto<PackageDto>>.BadRequest("MinRating must be between 0 and 5.");
             }
 
             if (filter.TravelStartDate.HasValue && filter.TravelEndDate.HasValue && filter.TravelEndDate <= filter.TravelStartDate)
@@ -123,9 +143,24 @@ namespace TravelAway.API.Services
             HotelFilterDto filter,
             CancellationToken cancellationToken = default)
         {
+            if (filter.MinPrice < 0 || filter.MaxPrice < 0)
+            {
+                return ServiceResult<PagedResultDto<HotelDto>>.BadRequest("Price filters cannot be negative.");
+            }
+
             if (filter.MinPrice.HasValue && filter.MaxPrice.HasValue && filter.MinPrice > filter.MaxPrice)
             {
                 return ServiceResult<PagedResultDto<HotelDto>>.BadRequest("MinPrice cannot be greater than MaxPrice.");
+            }
+
+            if (filter.Guests <= 0 || filter.Rooms <= 0)
+            {
+                return ServiceResult<PagedResultDto<HotelDto>>.BadRequest("Guests and Rooms filters must be at least 1.");
+            }
+
+            if (filter.MinRating < 1 || filter.MinRating > 5)
+            {
+                return ServiceResult<PagedResultDto<HotelDto>>.BadRequest("MinRating must be between 1 and 5.");
             }
 
             if (filter.CheckInDate.HasValue && filter.CheckOutDate.HasValue && filter.CheckOutDate <= filter.CheckInDate)
@@ -191,9 +226,24 @@ namespace TravelAway.API.Services
             CancellationToken cancellationToken = default)
         {
             var effectiveMaxPrice = filter.MaxPrice ?? filter.MaxPricePerDay;
+            if (filter.MinPrice < 0 || effectiveMaxPrice < 0)
+            {
+                return ServiceResult<PagedResultDto<VehicleDto>>.BadRequest("Price filters cannot be negative.");
+            }
+
             if (filter.MinPrice.HasValue && effectiveMaxPrice.HasValue && filter.MinPrice > effectiveMaxPrice)
             {
                 return ServiceResult<PagedResultDto<VehicleDto>>.BadRequest("MinPrice cannot be greater than MaxPrice.");
+            }
+
+            if (filter.MinSeats <= 0)
+            {
+                return ServiceResult<PagedResultDto<VehicleDto>>.BadRequest("MinSeats filter must be at least 1.");
+            }
+
+            if (filter.MinRating < 0 || filter.MinRating > 5)
+            {
+                return ServiceResult<PagedResultDto<VehicleDto>>.BadRequest("MinRating must be between 0 and 5.");
             }
 
             if (filter.PickupDate.HasValue && filter.ReturnDate.HasValue && filter.ReturnDate <= filter.PickupDate)

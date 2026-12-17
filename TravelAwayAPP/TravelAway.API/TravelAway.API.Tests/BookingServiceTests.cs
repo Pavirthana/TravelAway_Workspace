@@ -849,5 +849,235 @@ namespace TravelAway.API.Tests
             var match = Assert.Single(aliceConfirmedHotels);
             Assert.Equal(60, match.BookingId);
         }
+
+        // =====================================================================
+        // DATE BOUNDS, OVERLAP & INVENTORY RESTORE ON CANCELLATION
+        // =====================================================================
+
+        [Fact]
+        public async Task CreateBookingAsync_PastStartDate_ReturnsBadRequest()
+        {
+            var yesterday = DateTime.UtcNow.Date.AddDays(-1);
+            var dto = new CreateBookingDto
+            {
+                ItemType = "Hotel",
+                ItemId = 20,
+                StartDate = yesterday,
+                EndDate = yesterday.AddDays(2),
+                Adults = 2
+            };
+
+            var result = await _service.CreateBookingAsync(1, dto);
+
+            Assert.False(result.Succeeded);
+            Assert.Equal(StatusCodes.Status400BadRequest, result.StatusCode);
+            Assert.Contains("in the past", result.ErrorMessage);
+            Assert.Equal(0, _bookings.SaveChangesCallCount);
+        }
+
+        [Fact]
+        public async Task CreateBookingAsync_DurationExceeds365Days_ReturnsBadRequest()
+        {
+            var start = DateTime.UtcNow.Date.AddDays(5);
+            var dto = new CreateBookingDto
+            {
+                ItemType = "Hotel",
+                ItemId = 20,
+                StartDate = start,
+                EndDate = start.AddDays(400),
+                Adults = 2
+            };
+
+            var result = await _service.CreateBookingAsync(1, dto);
+
+            Assert.False(result.Succeeded);
+            Assert.Equal(StatusCodes.Status400BadRequest, result.StatusCode);
+            Assert.Contains("365 days", result.ErrorMessage);
+        }
+
+        [Fact]
+        public async Task CreateBookingAsync_PackageOutsideAvailabilityWindow_ReturnsBadRequest()
+        {
+            _packages.Seed(new Package
+            {
+                PackageId = 18,
+                PackageName = "Seasonal Ladakh Expedition",
+                Destination = "Ladakh",
+                PackageType = "Domestic",
+                Descriptions = "Summer window only",
+                PlacesToVisit = "Pangong Lake",
+                NumberOfDays = 5,
+                NumberOfNights = 4,
+                Price = 25000m,
+                MinGuests = 1,
+                MaxGuests = 6,
+                AvailableSeats = 10,
+                AvailableFrom = new DateTime(2027, 5, 1),
+                AvailableTo = new DateTime(2027, 9, 30),
+                IsActive = true,
+                IsAvailable = true
+            });
+
+            var tooEarly = await _service.CreateBookingAsync(1, new CreateBookingDto
+            {
+                ItemType = "Package",
+                ItemId = 18,
+                StartDate = new DateTime(2027, 4, 15),
+                EndDate = new DateTime(2027, 4, 20),
+                Adults = 2
+            });
+
+            var tooLate = await _service.CreateBookingAsync(1, new CreateBookingDto
+            {
+                ItemType = "Package",
+                ItemId = 18,
+                StartDate = new DateTime(2027, 9, 28),
+                EndDate = new DateTime(2027, 10, 3),
+                Adults = 2
+            });
+
+            Assert.Equal(StatusCodes.Status400BadRequest, tooEarly.StatusCode);
+            Assert.Contains("2027-05-01", tooEarly.ErrorMessage);
+            Assert.Equal(StatusCodes.Status400BadRequest, tooLate.StatusCode);
+            Assert.Contains("2027-09-30", tooLate.ErrorMessage);
+        }
+
+        [Fact]
+        public async Task PackageBooking_DecrementsSeats_BlocksDuplicateOverlap_AndRestoresSeatsOnCancel()
+        {
+            // Package 10 starts with AvailableSeats = 5
+            var package = await _packages.GetByIdAsync(10);
+            Assert.NotNull(package);
+            Assert.Equal(5, package!.AvailableSeats);
+
+            var first = await _service.CreateBookingAsync(1, new CreateBookingDto
+            {
+                ItemType = "Package",
+                ItemId = 10,
+                StartDate = new DateTime(2027, 6, 10),
+                EndDate = new DateTime(2027, 6, 14),
+                Adults = 3
+            });
+
+            Assert.Equal(StatusCodes.Status201Created, first.StatusCode);
+            Assert.Equal(2, package.AvailableSeats); // 5 - 3 = 2 seats left
+
+            // Same customer overlapping dates is blocked (409 Conflict)
+            var duplicateOverlap = await _service.CreateBookingAsync(1, new CreateBookingDto
+            {
+                ItemType = "Package",
+                ItemId = 10,
+                StartDate = new DateTime(2027, 6, 12),
+                EndDate = new DateTime(2027, 6, 16),
+                Adults = 1
+            });
+            Assert.Equal(StatusCodes.Status409Conflict, duplicateOverlap.StatusCode);
+            Assert.Equal(2, package.AvailableSeats);
+
+            // Another customer asking for 3 seats fails (only 2 left)
+            var insufficientSeats = await _service.CreateBookingAsync(2, new CreateBookingDto
+            {
+                ItemType = "Package",
+                ItemId = 10,
+                StartDate = new DateTime(2027, 6, 10),
+                EndDate = new DateTime(2027, 6, 14),
+                Adults = 3
+            });
+            Assert.Equal(StatusCodes.Status409Conflict, insufficientSeats.StatusCode);
+
+            // Cancelling customer 1's booking restores all 3 seats back to 5
+            var cancelResult = await _service.CancelBookingAsync(first.Booking!.BookingId, callerCustomerId: 1, isAdmin: false);
+            Assert.Equal(StatusCodes.Status200OK, cancelResult.StatusCode);
+            Assert.Equal(5, package.AvailableSeats);
+
+            // Now customer 2 can successfully book 3 seats on those same dates
+            var afterRestore = await _service.CreateBookingAsync(2, new CreateBookingDto
+            {
+                ItemType = "Package",
+                ItemId = 10,
+                StartDate = new DateTime(2027, 6, 10),
+                EndDate = new DateTime(2027, 6, 14),
+                Adults = 3
+            });
+            Assert.Equal(StatusCodes.Status201Created, afterRestore.StatusCode);
+            Assert.Equal(2, package.AvailableSeats);
+        }
+
+        [Fact]
+        public async Task HotelAndVehicleCancellation_RestoresOverlappingDateCapacityImmediately()
+        {
+            // Hotel 20 has 3 rooms; customer 1 reserves all 3 rooms
+            var hotelBooking = await _service.CreateBookingAsync(1, new CreateBookingDto
+            {
+                ItemType = "Hotel",
+                ItemId = 20,
+                StartDate = new DateTime(2027, 11, 20),
+                EndDate = new DateTime(2027, 11, 23),
+                Adults = 6,
+                RoomsCount = 3
+            });
+            Assert.Equal(StatusCodes.Status201Created, hotelBooking.StatusCode);
+
+            // Customer 2 cannot book 1 room during overlap
+            var blockedHotel = await _service.CreateBookingAsync(2, new CreateBookingDto
+            {
+                ItemType = "Hotel",
+                ItemId = 20,
+                StartDate = new DateTime(2027, 11, 21),
+                EndDate = new DateTime(2027, 11, 22),
+                Adults = 2,
+                RoomsCount = 1
+            });
+            Assert.Equal(StatusCodes.Status409Conflict, blockedHotel.StatusCode);
+
+            // Cancel customer 1's hotel booking via CancelBookingAsync -> capacity restored!
+            var cancelHotel = await _service.CancelBookingAsync(hotelBooking.Booking!.BookingId, callerCustomerId: 1, isAdmin: false);
+            Assert.Equal(StatusCodes.Status200OK, cancelHotel.StatusCode);
+
+            var rebookedHotel = await _service.CreateBookingAsync(2, new CreateBookingDto
+            {
+                ItemType = "Hotel",
+                ItemId = 20,
+                StartDate = new DateTime(2027, 11, 21),
+                EndDate = new DateTime(2027, 11, 22),
+                Adults = 2,
+                RoomsCount = 1
+            });
+            Assert.Equal(StatusCodes.Status201Created, rebookedHotel.StatusCode);
+
+            // Vehicle 30: customer 1 reserves it, customer 2 is blocked, cancel restores availability
+            var vehicleBooking = await _service.CreateBookingAsync(1, new CreateBookingDto
+            {
+                ItemType = "Vehicle",
+                ItemId = 30,
+                StartDate = new DateTime(2027, 11, 20),
+                EndDate = new DateTime(2027, 11, 23),
+                Adults = 4
+            });
+            Assert.Equal(StatusCodes.Status201Created, vehicleBooking.StatusCode);
+
+            var blockedVehicle = await _service.CreateBookingAsync(2, new CreateBookingDto
+            {
+                ItemType = "Vehicle",
+                ItemId = 30,
+                StartDate = new DateTime(2027, 11, 21),
+                EndDate = new DateTime(2027, 11, 24),
+                Adults = 2
+            });
+            Assert.Equal(StatusCodes.Status409Conflict, blockedVehicle.StatusCode);
+
+            var cancelVehicle = await _service.CancelBookingAsync(vehicleBooking.Booking!.BookingId, callerCustomerId: 1, isAdmin: false);
+            Assert.Equal(StatusCodes.Status200OK, cancelVehicle.StatusCode);
+
+            var rebookedVehicle = await _service.CreateBookingAsync(2, new CreateBookingDto
+            {
+                ItemType = "Vehicle",
+                ItemId = 30,
+                StartDate = new DateTime(2027, 11, 21),
+                EndDate = new DateTime(2027, 11, 24),
+                Adults = 2
+            });
+            Assert.Equal(StatusCodes.Status201Created, rebookedVehicle.StatusCode);
+        }
     }
 }
