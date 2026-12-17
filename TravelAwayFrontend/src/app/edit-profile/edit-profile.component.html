@@ -1,110 +1,258 @@
 <app-header></app-header>
 
-<div class="container" style="margin-top: 50px; min-height: 70vh;">
-  <div class="row">
-    <div class="col-md-8 col-md-offset-2 col-sm-10 col-sm-offset-1">
-      <div class="jumbotron" style="padding: 40px; border-radius: 12px;">
-        <h2 style="font-weight: 700; color: #2c3e50; margin-top: 0;"><i class="fa fa-user-circle"></i> Edit Customer Profile</h2>
-        <p style="color: #7f8c8d; margin-bottom: 30px;">Update your personal details and account information</p>
+<div class="container profile-page">
+  <!-- Unauthenticated Guard -->
+  <div *ngIf="!isAuthenticated" class="jumbotron text-center unauth-card">
+    <i class="fa fa-lock fa-3x text-muted"></i>
+    <h3>Sign In Required</h3>
+    <p>Please sign in with your customer account to view and edit your profile.</p>
+    <button type="button" class="btn btn-primary btn-lg" (click)="goToLogin()">
+      <i class="fa fa-sign-in"></i> Go to Login
+    </button>
+  </div>
 
-        <form #registerform="ngForm" (ngSubmit)="submitUpdateForm(registerform)">
+  <!-- Authenticated Content -->
+  <div class="row" *ngIf="isAuthenticated">
+    <!-- Profile Form -->
+    <div class="col-md-7">
+      <div class="jumbotron profile-card">
+        <div class="card-header-bar">
+          <div>
+            <h2><i class="fa fa-user-circle text-primary"></i> My Profile</h2>
+            <p class="subtitle">Manage your contact details and account preferences</p>
+          </div>
+          <span class="label label-info id-pill">ID #{{ customerId }}</span>
+        </div>
+
+        <div *ngIf="isLoading" class="alert alert-info">
+          <i class="fa fa-spinner fa-spin"></i> Syncing latest profile details...
+        </div>
+
+        <div *ngIf="errorMsg" class="alert alert-danger" role="alert">
+          <i class="fa fa-exclamation-circle"></i> {{ errorMsg }}
+        </div>
+
+        <div *ngIf="successMsg" class="alert alert-success" role="alert">
+          <i class="fa fa-check-circle"></i> {{ successMsg }}
+        </div>
+
+        <form #profileForm="ngForm" (ngSubmit)="submitUpdateForm(profileForm)" novalidate>
           <div class="row">
-            <div class="col-md-12 form-group">
-              <label>Customer ID (Read Only)</label>
-              <input type="text" name="cusid" [ngModel]="customerId" class="form-control" readonly style="background-color: #f1f2f6;">
+            <div class="col-sm-6 form-group" [class.has-error]="fnameR.invalid && (fnameR.dirty || fnameR.touched)">
+              <label for="prof-fname">First Name *</label>
+              <input
+                id="prof-fname"
+                type="text"
+                name="fname"
+                [(ngModel)]="firstName"
+                #fnameR="ngModel"
+                class="form-control"
+                required
+                minlength="2"
+                [disabled]="isSaving">
+              <div *ngIf="fnameR.errors && (fnameR.dirty || fnameR.touched)" class="field-error">
+                <span *ngIf="fnameR.errors['required']">First name is required.</span>
+                <span *ngIf="fnameR.errors['minlength']">Minimum 2 characters required.</span>
+              </div>
+            </div>
+
+            <div class="col-sm-6 form-group" [class.has-error]="lnameR.invalid && (lnameR.dirty || lnameR.touched)">
+              <label for="prof-lname">Last Name *</label>
+              <input
+                id="prof-lname"
+                type="text"
+                name="lname"
+                [(ngModel)]="lastName"
+                #lnameR="ngModel"
+                class="form-control"
+                required
+                minlength="2"
+                [disabled]="isSaving">
+              <div *ngIf="lnameR.errors && (lnameR.dirty || lnameR.touched)" class="field-error">
+                <span *ngIf="lnameR.errors['required']">Last name is required.</span>
+                <span *ngIf="lnameR.errors['minlength']">Minimum 2 characters required.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group" [class.has-error]="emailRef.invalid && (emailRef.dirty || emailRef.touched)">
+            <label for="prof-email">Email Address *</label>
+            <input
+              id="prof-email"
+              type="email"
+              name="email"
+              [(ngModel)]="email"
+              #emailRef="ngModel"
+              class="form-control"
+              required
+              [pattern]="emailPattern"
+              [disabled]="isSaving">
+            <div *ngIf="emailRef.errors && (emailRef.dirty || emailRef.touched)" class="field-error">
+              <span *ngIf="emailRef.errors['required']">Email address is required.</span>
+              <span *ngIf="emailRef.errors['pattern']">Please enter a valid email address.</span>
             </div>
           </div>
 
           <div class="row">
-            <div class="col-md-6 form-group">
-              <label>First Name</label>
-              <input type="text" name="fname" [(ngModel)]="firstName" #fnameR="ngModel" class="form-control" required>
-              <div *ngIf="fnameR.errors && (fnameR.dirty || fnameR.touched)" style="color: #e74c3c; font-size: 12px; margin-top: 5px;">
-                <span *ngIf="fnameR.errors['required']">First name is mandatory</span>
-              </div>
+            <div class="col-sm-6 form-group">
+              <label for="prof-dob">Date of Birth</label>
+              <input
+                id="prof-dob"
+                type="date"
+                name="dob"
+                [(ngModel)]="dob"
+                [max]="maxDob"
+                class="form-control"
+                [disabled]="isSaving">
             </div>
 
-            <div class="col-md-6 form-group">
-              <label>Last Name</label>
-              <input type="text" name="lname" [(ngModel)]="lastName" #lnameR="ngModel" class="form-control" required>
-              <div *ngIf="lnameR.errors && (lnameR.dirty || lnameR.touched)" style="color: #e74c3c; font-size: 12px; margin-top: 5px;">
-                <span *ngIf="lnameR.errors['required']">Last name is mandatory</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="row">
-            <div class="col-md-12 form-group">
-              <label>Email Address</label>
-              <input type="email" name="email" [(ngModel)]="emailId" #emailRef="ngModel" class="form-control" required pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$">
-              <div *ngIf="emailRef.errors && (emailRef.dirty || emailRef.touched)" style="color: #e74c3c; font-size: 12px; margin-top: 5px;">
-                <span *ngIf="emailRef.errors['required']">Email is mandatory</span>
-                <span *ngIf="emailRef.errors['pattern']">Invalid email format</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="row">
-            <div class="col-md-6 form-group">
-              <label>Password</label>
-              <input type="password" name="password" [(ngModel)]="password" #passwordRef="ngModel" class="form-control" required>
-              <div *ngIf="passwordRef.errors && (passwordRef.dirty || passwordRef.touched)" style="color: #e74c3c; font-size: 12px; margin-top: 5px;">
-                <span *ngIf="passwordRef.errors['required']">Password is mandatory</span>
-              </div>
-            </div>
-
-            <div class="col-md-6 form-group">
-              <label>Confirm Password</label>
-              <input type="password" name="cpassword" [(ngModel)]="cpassword" #cpasswordRef="ngModel" class="form-control" required>
-              <div *ngIf="cpasswordRef.errors && (cpasswordRef.dirty || cpasswordRef.touched)" style="color: #e74c3c; font-size: 12px; margin-top: 5px;">
-                <span *ngIf="cpasswordRef.errors['required']">Confirm password is mandatory</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="row">
-            <div class="col-md-6 form-group">
-              <label>Date of Birth</label>
-              <input type="date" name="dob" [(ngModel)]="dob" class="form-control" required>
-            </div>
-
-            <div class="col-md-6 form-group">
+            <div class="col-sm-6 form-group">
               <label style="display: block;">Gender</label>
-              <label class="radio-inline" style="font-weight: normal; margin-top: 8px;">
-                <input type="radio" name="gender" [(ngModel)]="gender" value="m" required> Male
-              </label>
-              <label class="radio-inline" style="font-weight: normal; margin-top: 8px;">
-                <input type="radio" name="gender" [(ngModel)]="gender" value="f" required> Female
-              </label>
-            </div>
-          </div>
-
-          <div class="row">
-            <div class="col-md-12 form-group">
-              <label>Contact Number</label>
-              <input type="text" name="contactno" [(ngModel)]="contactno" #contactnoR="ngModel" class="form-control" required>
-              <div *ngIf="contactnoR.errors && (contactnoR.dirty || contactnoR.touched)" style="color: #e74c3c; font-size: 12px; margin-top: 5px;">
-                <span *ngIf="contactnoR.errors['required']">Contact number is mandatory</span>
+              <div class="gender-options">
+                <label class="radio-inline">
+                  <input type="radio" name="gender" [(ngModel)]="gender" value="Male" [disabled]="isSaving"> Male
+                </label>
+                <label class="radio-inline">
+                  <input type="radio" name="gender" [(ngModel)]="gender" value="Female" [disabled]="isSaving"> Female
+                </label>
+                <label class="radio-inline">
+                  <input type="radio" name="gender" [(ngModel)]="gender" value="Other" [disabled]="isSaving"> Other
+                </label>
               </div>
             </div>
           </div>
 
-          <div class="row">
-            <div class="col-md-12 form-group">
-              <label>Customer Address</label>
-              <textarea rows="3" name="address" [(ngModel)]="cusaddress" #addressR="ngModel" class="form-control" required></textarea>
-              <div *ngIf="addressR.errors && (addressR.dirty || addressR.touched)" style="color: #e74c3c; font-size: 12px; margin-top: 5px;">
-                <span *ngIf="addressR.errors['required']">Address is mandatory</span>
+          <div class="form-group" [class.has-error]="contactnoR.invalid && (contactnoR.dirty || contactnoR.touched)">
+            <label for="prof-contact">Contact Number *</label>
+            <input
+              id="prof-contact"
+              type="tel"
+              name="contactno"
+              [(ngModel)]="contactno"
+              #contactnoR="ngModel"
+              class="form-control"
+              required
+              [pattern]="phonePattern"
+              [disabled]="isSaving">
+            <div *ngIf="contactnoR.errors && (contactnoR.dirty || contactnoR.touched)" class="field-error">
+              <span *ngIf="contactnoR.errors['required']">Contact number is required.</span>
+              <span *ngIf="contactnoR.errors['pattern']">Enter a valid 10 to 15 digit phone number.</span>
+            </div>
+          </div>
+
+          <div class="form-group" [class.has-error]="addressR.invalid && (addressR.dirty || addressR.touched)">
+            <label for="prof-address">Address *</label>
+            <textarea
+              id="prof-address"
+              rows="2"
+              name="address"
+              [(ngModel)]="address"
+              #addressR="ngModel"
+              class="form-control"
+              required
+              minlength="5"
+              [disabled]="isSaving"></textarea>
+            <div *ngIf="addressR.errors && (addressR.dirty || addressR.touched)" class="field-error">
+              <span *ngIf="addressR.errors['required']">Address is required.</span>
+              <span *ngIf="addressR.errors['minlength']">Please enter a complete address.</span>
+            </div>
+          </div>
+
+          <!-- Optional Password Update -->
+          <div class="password-section">
+            <h4>Change Password <small>(Leave blank to keep current password)</small></h4>
+            <div class="row">
+              <div class="col-sm-6 form-group" [class.has-error]="newPasswordTooShort">
+                <label for="prof-newpass">New Password</label>
+                <input
+                  id="prof-newpass"
+                  type="password"
+                  name="newPassword"
+                  [(ngModel)]="newPassword"
+                  class="form-control"
+                  [disabled]="isSaving"
+                  placeholder="Min. 6 characters">
+                <div *ngIf="newPasswordTooShort" class="field-error">
+                  Password must be at least 6 characters.
+                </div>
+              </div>
+
+              <div class="col-sm-6 form-group" [class.has-error]="passwordsMismatch">
+                <label for="prof-confirmpass">Confirm New Password</label>
+                <input
+                  id="prof-confirmpass"
+                  type="password"
+                  name="confirmPassword"
+                  [(ngModel)]="confirmPassword"
+                  class="form-control"
+                  [disabled]="isSaving"
+                  placeholder="Re-enter new password">
+                <div *ngIf="passwordsMismatch" class="field-error">
+                  Passwords do not match.
+                </div>
               </div>
             </div>
           </div>
 
-          <div style="margin-top: 25px;">
-            <button type="submit" [disabled]="!registerform.form.valid" class="btn btn-success btn-lg btn-block" style="font-weight: 600;">
-              Save Changes
-            </button>
-          </div>
+          <button
+            type="submit"
+            [disabled]="!profileForm.form.valid || newPasswordTooShort || passwordsMismatch || isSaving"
+            class="btn btn-success btn-lg btn-block save-btn">
+            <i class="fa" [ngClass]="isSaving ? 'fa-spinner fa-spin' : 'fa-save'"></i>
+            {{ isSaving ? 'Saving Changes...' : 'Save Profile Changes' }}
+          </button>
         </form>
+      </div>
+    </div>
+
+    <!-- Recent Bookings Sidebar -->
+    <div class="col-md-5">
+      <div class="jumbotron bookings-card">
+        <h3><i class="fa fa-ticket text-warning"></i> My Bookings</h3>
+        <p class="subtitle">Track your upcoming packages, hotels, and vehicle rentals</p>
+
+        <div *ngIf="isLoadingBookings" class="text-center state-mini">
+          <i class="fa fa-spinner fa-spin fa-2x text-primary"></i>
+          <p>Loading your bookings...</p>
+        </div>
+
+        <div *ngIf="!isLoadingBookings && bookings.length === 0" class="text-center state-mini">
+          <i class="fa fa-suitcase fa-2x text-muted"></i>
+          <p>No bookings yet. Explore packages, hotels, or vehicles to plan your next trip!</p>
+          <a routerLink="/packages" class="btn btn-primary btn-sm">Explore Packages</a>
+        </div>
+
+        <div class="booking-item" *ngFor="let b of bookings">
+          <div class="booking-top">
+            <strong>{{ b.bookingReference }}</strong>
+            <span
+              class="label"
+              [ngClass]="{
+                'label-success': b.status === 'Confirmed',
+                'label-warning': b.status === 'Pending',
+                'label-danger': b.status === 'Cancelled',
+                'label-info': b.status === 'Completed'
+              }">
+              {{ b.status }}
+            </span>
+          </div>
+          <div class="booking-title">
+            {{ b.packageName || b.hotelName || b.vehicleName || b.bookingType }}
+          </div>
+          <div class="booking-meta">
+            <span><i class="fa fa-calendar"></i> {{ b.startDate | date:'mediumDate' }} &rarr; {{ b.endDate | date:'mediumDate' }}</span>
+            <strong>₹ {{ b.totalPrice | number }}</strong>
+          </div>
+          <button
+            *ngIf="b.status === 'Confirmed' || b.status === 'Pending'"
+            type="button"
+            class="btn btn-xs btn-danger"
+            (click)="cancelBooking(b)"
+            [disabled]="cancellingBookingId === b.bookingId">
+            <i class="fa" [ngClass]="cancellingBookingId === b.bookingId ? 'fa-spinner fa-spin' : 'fa-times'"></i>
+            {{ cancellingBookingId === b.bookingId ? 'Cancelling...' : 'Cancel Booking' }}
+          </button>
+        </div>
       </div>
     </div>
   </div>

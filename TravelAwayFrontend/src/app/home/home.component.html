@@ -1,99 +1,219 @@
 <app-header></app-header>
 
-<!-- HERO SECTION -->
-<div style="background: linear-gradient(rgba(26, 37, 47, 0.7), rgba(26, 37, 47, 0.7)), url('https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat; padding: 110px 0 90px 0; color: white; text-align: center; margin-top: -20px;">
+<!-- HERO & UNIFIED SEARCH SECTION -->
+<section class="hero-banner">
   <div class="container">
-    <h1 style="font-size: 48px; font-weight: 700; text-shadow: 0 2px 8px rgba(0,0,0,0.4);">
-      Discover Your Next <span style="color: #f39c12;">Adventure</span>
-    </h1>
-    <p style="font-size: 18px; max-width: 650px; margin: 20px auto 30px auto; color: #ecf0f1;">
-      Explore premium holiday destinations, luxury hotel stays, and hassle-free vehicle rentals tailored just for you.
-    </p>
-    <div>
-      <a routerLink="/register" class="btn btn-warning btn-lg" style="margin-right: 12px; font-weight: 600; padding: 12px 30px;">Get Started</a>
-      <a routerLink="/contact" class="btn btn-default btn-lg" style="font-weight: 600; padding: 12px 30px;">Contact Us</a>
+    <div class="text-center hero-copy">
+      <h1>Discover Your Next <span>Adventure</span></h1>
+      <p>
+        Search curated holiday packages, verified hotels, and reliable rental vehicles with instant dynamic pricing.
+      </p>
+    </div>
+
+    <div class="search-card">
+      <ul class="nav nav-pills search-tabs">
+        <li [class.active]="activeTab === 'packages'">
+          <a href="javascript:void(0)" (click)="setTab('packages')">
+            <i class="fa fa-suitcase"></i> Holiday Packages
+          </a>
+        </li>
+        <li [class.active]="activeTab === 'hotels'">
+          <a href="javascript:void(0)" (click)="setTab('hotels')">
+            <i class="fa fa-building"></i> Hotels
+          </a>
+        </li>
+        <li [class.active]="activeTab === 'vehicles'">
+          <a href="javascript:void(0)" (click)="setTab('vehicles')">
+            <i class="fa fa-car"></i> Vehicle Rentals
+          </a>
+        </li>
+      </ul>
+
+      <form (ngSubmit)="onSearch()" class="search-form">
+        <div class="row">
+          <div class="col-md-3 col-sm-6 form-group">
+            <label>{{ activeTab === 'vehicles' ? 'City or Vehicle Model' : 'Destination / City' }}</label>
+            <input
+              type="text"
+              name="destination"
+              [(ngModel)]="destination"
+              class="form-control"
+              [placeholder]="activeTab === 'vehicles' ? 'e.g. Goa, Innova, SUV' : 'e.g. Goa, Paris, Swiss Alps'">
+          </div>
+
+          <div class="col-md-2 col-sm-6 form-group" *ngIf="activeTab === 'packages'">
+            <label>Category</label>
+            <select name="category" [(ngModel)]="category" class="form-control">
+              <option value="">All Categories</option>
+              <option value="Domestic">Domestic</option>
+              <option value="International">International</option>
+            </select>
+          </div>
+
+          <div class="col-md-2 col-sm-6 form-group" *ngIf="activeTab === 'vehicles'">
+            <label>Vehicle Type</label>
+            <select name="vcategory" [(ngModel)]="category" class="form-control">
+              <option value="">All Types</option>
+              <option value="Two-Wheeler">Two-Wheeler</option>
+              <option value="Four-Wheeler">Four-Wheeler</option>
+              <option value="SUV">SUV</option>
+              <option value="Mini-Bus">Mini-Bus</option>
+            </select>
+          </div>
+
+          <div class="col-md-2 col-sm-6 form-group" *ngIf="activeTab === 'hotels'">
+            <label>Rooms</label>
+            <input type="number" name="rooms" [(ngModel)]="rooms" min="1" max="10" class="form-control">
+          </div>
+
+          <div class="col-md-2 col-sm-6 form-group">
+            <label>{{ activeTab === 'hotels' ? 'Check-in' : (activeTab === 'vehicles' ? 'Pickup Date' : 'Start Date') }}</label>
+            <input type="date" name="startDate" [(ngModel)]="startDate" class="form-control">
+          </div>
+
+          <div class="col-md-2 col-sm-6 form-group">
+            <label>{{ activeTab === 'hotels' ? 'Check-out' : (activeTab === 'vehicles' ? 'Return Date' : 'End Date') }}</label>
+            <input type="date" name="endDate" [(ngModel)]="endDate" class="form-control">
+          </div>
+
+          <div class="col-md-1 col-sm-4 form-group">
+            <label>{{ activeTab === 'vehicles' ? 'Seats' : 'Guests' }}</label>
+            <input type="number" name="guests" [(ngModel)]="guests" min="1" max="20" class="form-control">
+          </div>
+
+          <div class="col-md-2 col-sm-8 form-group search-submit-col">
+            <label class="hidden-xs">&nbsp;</label>
+            <button type="submit" class="btn btn-warning btn-block search-btn">
+              <i class="fa fa-search"></i> Search
+            </button>
+          </div>
+        </div>
+
+        <div *ngIf="searchError" class="alert alert-danger" style="margin-top: 10px; margin-bottom: 0;">
+          <i class="fa fa-exclamation-circle"></i> {{ searchError }}
+        </div>
+      </form>
+
+      <div class="quick-chips">
+        <span>Popular:</span>
+        <button
+          type="button"
+          class="btn btn-xs btn-default chip-btn"
+          *ngFor="let place of quickDestinations"
+          (click)="searchQuickDestination(place)">
+          <i class="fa fa-map-marker"></i> {{ place }}
+        </button>
+      </div>
     </div>
   </div>
-</div>
+</section>
 
-<!-- FEATURES SECTION -->
-<section style="padding: 60px 0 30px 0;">
+<!-- CORE VALUE PROPS -->
+<section class="features-section">
   <div class="container">
     <div class="row text-center">
       <div class="col-md-4 col-sm-4">
-        <div style="padding: 30px 20px; background: white; border-radius: 8px; border-top: 4px solid #3498db; box-shadow: 0 2px 10px rgba(0,0,0,0.06); margin-bottom: 25px;">
-          <i class="fa fa-globe fa-3x" style="color: #3498db; margin-bottom: 15px;"></i>
-          <h4>Handpicked Tours</h4>
-          <p style="color: #7f8c8d; font-size: 13px; line-height: 1.7;">
-            Curated domestic and international destinations designed for solo travelers, couples, and families.
-          </p>
+        <div class="feature-card border-blue">
+          <i class="fa fa-globe fa-3x text-primary"></i>
+          <h4>Curated Holiday Packages</h4>
+          <p>Compare domestic and international itineraries by destination, duration, price, and traveler count.</p>
+          <a routerLink="/packages" class="btn btn-link">Explore Packages &rarr;</a>
         </div>
       </div>
 
       <div class="col-md-4 col-sm-4">
-        <div style="padding: 30px 20px; background: white; border-radius: 8px; border-top: 4px solid #2ecc71; box-shadow: 0 2px 10px rgba(0,0,0,0.06); margin-bottom: 25px;">
-          <i class="fa fa-bed fa-3x" style="color: #2ecc71; margin-bottom: 15px;"></i>
-          <h4>Verified Hotels</h4>
-          <p style="color: #7f8c8d; font-size: 13px; line-height: 1.7;">
-            Top-rated partner resorts and accommodations with world-class amenities at guaranteed best rates.
-          </p>
+        <div class="feature-card border-green">
+          <i class="fa fa-bed fa-3x text-success"></i>
+          <h4>Verified Stays &amp; Resorts</h4>
+          <p>Check room capacity, nightly rates, amenities, and exact multi-night stay totals with taxes included.</p>
+          <a routerLink="/hotel" class="btn btn-link">Browse Hotels &rarr;</a>
         </div>
       </div>
 
       <div class="col-md-4 col-sm-4">
-        <div style="padding: 30px 20px; background: white; border-radius: 8px; border-top: 4px solid #e74c3c; box-shadow: 0 2px 10px rgba(0,0,0,0.06); margin-bottom: 25px;">
-          <i class="fa fa-car fa-3x" style="color: #e74c3c; margin-bottom: 15px;"></i>
-          <h4>Convenient Transit</h4>
-          <p style="color: #7f8c8d; font-size: 13px; line-height: 1.7;">
-            Rent cars, SUVs, and luxury buses with professional drivers on flexible hourly and per-km pricing.
-          </p>
+        <div class="feature-card border-red">
+          <i class="fa fa-car fa-3x text-danger"></i>
+          <h4>Flexible Fleet Rentals</h4>
+          <p>Estimate daily or hourly + distance vehicle costs for solo trips, families, and group travel.</p>
+          <a routerLink="/vehicle" class="btn btn-link">View Fleet &rarr;</a>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- POPULAR DESTINATIONS PREVIEW -->
-<section style="padding: 30px 0 60px 0;">
+<!-- LIVE FEATURED PACKAGES -->
+<section class="featured-section">
   <div class="container">
-    <div class="text-center" style="margin-bottom: 40px;">
-      <h2 style="font-weight: 700;">Featured Highlights</h2>
-      <p style="color: #7f8c8d;">Sample itineraries loved by thousands of travelers</p>
+    <div class="section-header">
+      <div>
+        <h2>Featured Holiday Packages</h2>
+        <p>Live recommendations with estimated totals for {{ guests }} traveler(s)</p>
+      </div>
+      <a routerLink="/packages" class="btn btn-primary">
+        View All Packages <i class="fa fa-arrow-right"></i>
+      </a>
     </div>
 
-    <div class="row">
-      <div class="col-md-4 col-sm-4">
-        <div class="panel panel-default">
-          <img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=600&q=80" style="width: 100%; height: 180px; object-fit: cover; border-top-left-radius: 8px; border-top-right-radius: 8px;">
-          <div class="panel-body">
-            <h4 style="font-weight: 600; color: #2c3e50;">Goa Beach Retreat</h4>
-            <p style="color: #7f8c8d; font-size: 13px;">
-              Bask in the tropical sun, explore historic forts, and experience thrilling water sports along the Arabian Sea.
-            </p>
+    <!-- Loading Skeletons -->
+    <div *ngIf="isLoadingFeatured" class="row">
+      <div class="col-md-4 col-sm-6" *ngFor="let n of [1, 2, 3]">
+        <div class="skeleton-card">
+          <div class="skeleton-banner"></div>
+          <div class="skeleton-body">
+            <div class="skeleton-line w-80"></div>
+            <div class="skeleton-line w-60"></div>
+            <div class="skeleton-line w-40"></div>
           </div>
         </div>
       </div>
+    </div>
 
-      <div class="col-md-4 col-sm-4">
-        <div class="panel panel-default">
-          <img src="https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&fit=crop&w=600&q=80" style="width: 100%; height: 180px; object-fit: cover; border-top-left-radius: 8px; border-top-right-radius: 8px;">
-          <div class="panel-body">
-            <h4 style="font-weight: 600; color: #2c3e50;">Swiss Alps Expedition</h4>
-            <p style="color: #7f8c8d; font-size: 13px;">
-              Glide through snow-clad peaks, scenic mountain railways, and serene lakes in the heart of Europe.
-            </p>
-          </div>
-        </div>
+    <!-- Error -->
+    <div *ngIf="!isLoadingFeatured && featuredError" class="alert alert-danger state-alert">
+      <div>
+        <i class="fa fa-exclamation-triangle"></i> {{ featuredError }}
       </div>
+      <button type="button" class="btn btn-danger btn-sm" (click)="loadFeaturedPackages()">
+        <i class="fa fa-refresh"></i> Retry
+      </button>
+    </div>
 
-      <div class="col-md-4 col-sm-4">
-        <div class="panel panel-default">
-          <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=600&q=80" style="width: 100%; height: 180px; object-fit: cover; border-top-left-radius: 8px; border-top-right-radius: 8px;">
+    <!-- Empty -->
+    <div *ngIf="!isLoadingFeatured && !featuredError && featuredPackages.length === 0" class="state-box">
+      <i class="fa fa-compass fa-2x text-muted"></i>
+      <p>No packages are published yet. Check back soon or explore our hotel and vehicle listings.</p>
+    </div>
+
+    <!-- Cards -->
+    <div class="row" *ngIf="!isLoadingFeatured && !featuredError && featuredPackages.length > 0">
+      <div class="col-md-4 col-sm-6" *ngFor="let pack of featuredPackages" style="margin-bottom: 25px;">
+        <div class="panel panel-default pkg-card">
+          <div class="pkg-banner">
+            <span class="label" [ngClass]="pack.packageType === 'International' ? 'label-warning' : 'label-info'">
+              {{ pack.packageType }}
+            </span>
+            <h4>{{ pack.packageName }}</h4>
+            <small><i class="fa fa-map-marker"></i> {{ pack.destination || pack.placesToVisit }}</small>
+          </div>
           <div class="panel-body">
-            <h4 style="font-weight: 600; color: #2c3e50;">Parisian Elegance</h4>
-            <p style="color: #7f8c8d; font-size: 13px;">
-              Explore world-renowned art museums, gourmet cuisine, and romantic sunset river cruises along the Seine.
-            </p>
+            <div class="pkg-meta">
+              <span><i class="fa fa-calendar"></i> {{ pack.numberOfDays }}D / {{ pack.numberOfNights }}N</span>
+              <span *ngIf="pack.rating"><i class="fa fa-star text-warning"></i> {{ pack.rating }}</span>
+            </div>
+            <p class="pkg-desc">{{ pack.descriptions }}</p>
+            <div class="pkg-footer">
+              <div>
+                <small class="text-muted">₹ {{ pack.price | number }} / person</small>
+                <div class="pkg-total">₹ {{ getEstimatedTotal(pack) | number }} <small>est. ({{ guests }})</small></div>
+              </div>
+              <a
+                class="btn btn-primary btn-sm"
+                [routerLink]="['/package-details', pack.packageId]"
+                [queryParams]="{ startDate: startDate, endDate: endDate, guests: guests }">
+                Details <i class="fa fa-arrow-right"></i>
+              </a>
+            </div>
           </div>
         </div>
       </div>

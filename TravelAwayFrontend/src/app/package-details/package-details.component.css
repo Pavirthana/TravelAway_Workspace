@@ -1,0 +1,151 @@
+.details-page {
+  margin-top: 30px;
+  margin-bottom: 50px;
+  min-height: 72vh;
+}
+
+.breadcrumb-bar {
+  margin-bottom: 20px;
+}
+
+.state-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 50px 25px;
+  text-align: center;
+  color: #7f8c8d;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.state-error {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.error-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.details-card,
+.booking-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+.hero-header {
+  background: linear-gradient(135deg, #1a252f, #2c3e50);
+  color: #fff;
+  padding: 30px;
+  border-bottom: 4px solid #f39c12;
+}
+
+.hero-badges {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.rating-badge {
+  background: rgba(255, 255, 255, 0.16);
+  padding: 4px 10px;
+  border-radius: 14px;
+  color: #f1c40f;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.hero-header h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.hero-location {
+  margin: 0;
+  color: #bdc3c7;
+}
+
+.details-body {
+  padding: 25px 30px;
+}
+
+.details-body h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #2c3e50;
+  margin-top: 0;
+}
+
+.lead-desc {
+  color: #555;
+  line-height: 1.75;
+  margin-bottom: 24px;
+}
+
+.spec-table th {
+  width: 34%;
+  background: #f8f9fa;
+  color: #2c3e50;
+}
+
+.booking-card {
+  padding: 25px;
+}
+
+.booking-card h3 {
+  margin-top: 0;
+  font-weight: 700;
+  color: #2c3e50;
+}
+
+.booking-card label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #7f8c8d;
+  text-transform: uppercase;
+}
+
+.validation-note {
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+.price-breakdown {
+  background: #f8f9fa;
+  border-radius: 8px;
+  padding: 16px;
+  margin: 16px 0 18px;
+}
+
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: #34495e;
+}
+
+.grand-total {
+  font-size: 18px;
+  font-weight: 700;
+  color: #e74c3c;
+  margin-bottom: 0;
+}
+
+.book-btn {
+  font-weight: 700;
+}
+
+.login-prompt {
+  text-align: center;
+  color: #7f8c8d;
+  font-size: 13px;
+}

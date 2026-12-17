@@ -1,59 +1,211 @@
 <app-header></app-header>
 
-<div class="container" style="margin-top: 40px; min-height: 70vh;">
-  <div class="text-center" style="margin-bottom: 40px;">
-    <h1 style="font-weight: 700; color: #2c3e50;">All Holiday Packages</h1>
-    <p style="color: #7f8c8d; font-size: 15px;">Choose from our exclusive collection of travel itineraries</p>
+<div class="container packages-page">
+  <div class="page-header-bar">
+    <div>
+      <h1>Explore Holiday Packages</h1>
+      <p>Filter curated itineraries by destination, category, budget, dates, and group size — or compare up to 3 side-by-side</p>
+    </div>
+    <span class="badge result-badge" *ngIf="!isLoading">
+      {{ totalCount }} Package{{ totalCount === 1 ? '' : 's' }} Found
+    </span>
   </div>
 
-  <div *ngIf="errorMsg" class="alert alert-danger text-center">
-    {{ errorMsg }}
-  </div>
-
-  <div class="row">
-    <div *ngFor="let pack of filteredPackages" class="col-md-4 col-sm-6" style="margin-bottom: 30px;">
-      <div class="panel panel-default" style="height: 100%; display: flex; flex-direction: column; border: 1px solid #e0e0e0; box-shadow: 0 4px 15px rgba(0,0,0,0.06); border-radius: 10px; overflow: hidden;">
-
-        <!-- Offline-Safe Styled Destination Banner -->
-        <div style="background: linear-gradient(135deg, #1a252f, #34495e); height: 160px; display: flex; align-items: center; justify-content: center; color: white; text-align: center; padding: 20px; border-bottom: 4px solid #3498db;">
-          <div>
-            <i class="fa fa-globe fa-3x" style="color: #f39c12; margin-bottom: 8px;"></i>
-            <h4 style="margin: 0; font-weight: 700; color: white;">{{ pack.packageName }}</h4>
-            <small style="color: #bdc3c7;"><i class="fa fa-map-marker" style="color: #e74c3c;"></i> {{ pack.placesToVisit }}</small>
-          </div>
+  <!-- SEARCH & MULTI-FILTER PANEL -->
+  <div class="filter-panel">
+    <form (ngSubmit)="searchPackages(true)">
+      <div class="row">
+        <div class="col-md-3 col-sm-6 form-group">
+          <label>Search / Destination</label>
+          <input type="text" name="searchTerm" [(ngModel)]="searchTerm" class="form-control" placeholder="e.g. Goa, Paris, Alps">
         </div>
 
-        <div class="panel-body" style="flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 20px;">
+        <div class="col-md-2 col-sm-6 form-group">
+          <label>City</label>
+          <input type="text" name="city" [(ngModel)]="city" class="form-control" placeholder="Any city">
+        </div>
+
+        <div class="col-md-2 col-sm-6 form-group">
+          <label>Category</label>
+          <select name="packType" [(ngModel)]="packType" class="form-control">
+            <option value="">All Types</option>
+            <option value="Domestic">Domestic</option>
+            <option value="International">International</option>
+          </select>
+        </div>
+
+        <div class="col-md-2 col-sm-6 form-group">
+          <label>Min Price (₹)</label>
+          <input type="number" name="minPrice" [(ngModel)]="minPrice" min="0" class="form-control" placeholder="0">
+        </div>
+
+        <div class="col-md-2 col-sm-6 form-group">
+          <label>Max Price (₹)</label>
+          <input type="number" name="maxPrice" [(ngModel)]="maxPrice" min="0" class="form-control" placeholder="100000">
+        </div>
+
+        <div class="col-md-1 col-sm-6 form-group">
+          <label>Guests</label>
+          <input type="number" name="guests" [(ngModel)]="guests" min="1" max="20" class="form-control">
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-3 col-sm-6 form-group">
+          <label>Travel Start Date</label>
+          <input type="date" name="travelStartDate" [(ngModel)]="travelStartDate" class="form-control">
+        </div>
+
+        <div class="col-md-3 col-sm-6 form-group">
+          <label>Travel End Date</label>
+          <input type="date" name="travelEndDate" [(ngModel)]="travelEndDate" class="form-control">
+        </div>
+
+        <div class="col-md-3 col-sm-6 form-group">
+          <label>Sort By</label>
+          <select name="sortBy" [(ngModel)]="sortBy" (change)="searchPackages(true)" class="form-control">
+            <option value="price_asc">Price: Low to High</option>
+            <option value="price_desc">Price: High to Low</option>
+            <option value="rating_desc">Rating: Highest First</option>
+            <option value="duration_desc">Duration: Longest First</option>
+            <option value="name">Name: A to Z</option>
+          </select>
+        </div>
+
+        <div class="col-md-3 col-sm-6 form-group">
+          <label class="hidden-xs">&nbsp;</label>
+          <div class="action-buttons">
+            <button type="submit" class="btn btn-primary" [disabled]="isLoading">
+              <i class="fa fa-search"></i> Apply
+            </button>
+            <button type="button" class="btn btn-default" (click)="resetFilters()" [disabled]="isLoading">
+              <i class="fa fa-undo"></i> Reset
+            </button>
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <div *ngIf="validationMsg" class="alert alert-warning" style="margin-bottom: 0; margin-top: 8px;">
+      <i class="fa fa-exclamation-triangle"></i> {{ validationMsg }}
+    </div>
+  </div>
+
+  <div *ngIf="compareNotice" class="alert alert-info">
+    <i class="fa fa-info-circle"></i> {{ compareNotice }}
+  </div>
+
+  <!-- LOADING SKELETONS -->
+  <div *ngIf="isLoading" class="row">
+    <div *ngFor="let s of skeletonItems" class="col-md-4 col-sm-6">
+      <div class="skeleton-card">
+        <div class="skeleton-banner"></div>
+        <div class="skeleton-body">
+          <div class="skeleton-line w-80"></div>
+          <div class="skeleton-line w-60"></div>
+          <div class="skeleton-line w-80"></div>
+          <div class="skeleton-line w-40"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ERROR STATE -->
+  <div *ngIf="!isLoading && errorMsg" class="alert alert-danger error-banner">
+    <div><strong><i class="fa fa-exclamation-circle"></i> Error:</strong> {{ errorMsg }}</div>
+    <button type="button" class="btn btn-danger btn-sm" (click)="searchPackages()">
+      <i class="fa fa-refresh"></i> Retry
+    </button>
+  </div>
+
+  <!-- EMPTY STATE -->
+  <div *ngIf="!isLoading && !errorMsg && packages.length === 0" class="state-card">
+    <i class="fa fa-search fa-3x text-muted"></i>
+    <h4>No matching holiday packages found</h4>
+    <p>Try widening your budget, changing the travel dates, or resetting your search filters.</p>
+    <button type="button" class="btn btn-primary" (click)="resetFilters()">
+      <i class="fa fa-undo"></i> Reset All Filters
+    </button>
+  </div>
+
+  <!-- RESULTS GRID -->
+  <div class="row" *ngIf="!isLoading && !errorMsg && packages.length > 0">
+    <div *ngFor="let pack of packages" class="col-md-4 col-sm-6 pkg-col">
+      <div class="panel panel-default pkg-card" [class.compared-card]="isCompared(pack)">
+        <div class="pkg-banner">
+          <div class="banner-top">
+            <span class="label" [ngClass]="pack.packageType === 'International' ? 'label-warning' : 'label-info'">
+              {{ pack.packageType }}
+            </span>
+            <span class="rating-pill" *ngIf="pack.rating">
+              <i class="fa fa-star"></i> {{ pack.rating }}
+            </span>
+          </div>
+          <h4>{{ pack.packageName }}</h4>
+          <small><i class="fa fa-map-marker"></i> {{ pack.city || pack.destination || pack.placesToVisit }}</small>
+        </div>
+
+        <div class="panel-body pkg-body">
           <div>
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-              <span class="label" [ngClass]="pack.packageType === 'International' ? 'label-warning' : 'label-info'" style="font-size: 12px; padding: 5px 10px;">
-                {{ pack.packageType }}
-              </span>
-              <span style="font-size: 12px; color: #7f8c8d; font-weight: 600;">
-                <i class="fa fa-calendar"></i> {{ pack.numberOfDays }} Days / {{ pack.numberOfNights }} Nights
-              </span>
+            <div class="meta-row">
+              <span><i class="fa fa-calendar"></i> {{ pack.numberOfDays }}D / {{ pack.numberOfNights }}N</span>
+              <span><i class="fa fa-users"></i> {{ pack.minGuests || 1 }}–{{ pack.maxGuests || 10 }} Guests</span>
             </div>
 
-            <p style="color: #555; font-size: 13px; line-height: 1.6; margin-top: 10px;">
-              {{ pack.descriptions }}
-            </p>
+            <p class="pkg-desc">{{ pack.descriptions }}</p>
+
+            <div class="places-line">
+              <i class="fa fa-map-signs text-primary"></i>
+              <strong>Highlights:</strong> {{ pack.placesToVisit }}
+            </div>
           </div>
 
-          <div style="margin-top: 20px; border-top: 1px solid #eee; padding-top: 15px; display: flex; justify-content: space-between; align-items: center;">
-            <div>
-              <small style="color: #95a5a6; display: block; font-size: 11px;">Starting Price</small>
-              <span style="font-size: 22px; font-weight: 700; color: #e74c3c;">
-                ₹ {{ pack.price | number }}
-              </span>
+          <div class="pricing-footer">
+            <div class="price-summary">
+              <small class="text-muted">₹ {{ pack.price | number }} / person</small>
+              <div class="dynamic-total">
+                ₹ {{ getEstimatedTotalWithFees(pack) | number }}
+                <small>est. for {{ guests }} (incl. fees &amp; tax)</small>
+              </div>
             </div>
-            <a class="btn btn-primary" [routerLink]="['/packdetails', pack.packageId]" style="font-weight: 600; padding: 8px 16px; border-radius: 4px;">
-              View Details <i class="fa fa-arrow-right"></i>
-            </a>
+            <div class="card-btn-row">
+              <a
+                class="btn btn-primary"
+                [routerLink]="['/package-details', pack.packageId]"
+                [queryParams]="{ startDate: travelStartDate, endDate: travelEndDate, guests: guests }">
+                View &amp; Book <i class="fa fa-arrow-right"></i>
+              </a>
+              <button
+                type="button"
+                class="btn"
+                [ngClass]="isCompared(pack) ? 'btn-warning' : 'btn-default'"
+                (click)="toggleCompare(pack)"
+                title="Compare up to 3 packages">
+                <i class="fa fa-balance-scale"></i> {{ isCompared(pack) ? 'Added' : 'Compare' }}
+              </button>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </div>
+
+  <!-- PAGINATION -->
+  <div class="pagination-bar" *ngIf="!isLoading && totalPages > 1">
+    <button type="button" class="btn btn-default btn-sm" (click)="goToPage(page - 1)" [disabled]="page <= 1">
+      &laquo; Previous
+    </button>
+    <span>Page {{ page }} of {{ totalPages }}</span>
+    <button type="button" class="btn btn-default btn-sm" (click)="goToPage(page + 1)" [disabled]="page >= totalPages">
+      Next &raquo;
+    </button>
+  </div>
 </div>
+
+<app-compare-bar
+  category="Package"
+  actionLabel="View & Book"
+  (selectItem)="openPackageFromCompare($event)">
+</app-compare-bar>
 
 <app-footer></app-footer>

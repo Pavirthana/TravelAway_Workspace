@@ -1,52 +1,318 @@
 <app-header></app-header>
 
-<div class="container" style="margin-top: 50px; min-height: 70vh;">
-  <div class="jumbotron" style="padding: 35px;">
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
-      <div>
-        <h2 style="font-weight: 700; color: #2c3e50; margin: 0;"><i class="fa fa-building"></i> Partner Hotels</h2>
-        <p style="color: #7f8c8d; margin-top: 5px;">Manage available hotel listings and accommodations</p>
-      </div>
-      <a routerLink="/addHotel" class="btn btn-success btn-lg" style="font-weight: 600;">
+<div class="container hotels-page">
+  <div class="page-header-bar">
+    <div>
+      <h1><i class="fa fa-building text-primary"></i> Hotels &amp; Resorts</h1>
+      <p>Compare verified stays side-by-side and book with live {{ stayNights }}-night totals</p>
+    </div>
+    <div class="header-actions">
+      <span class="badge result-badge" *ngIf="!isLoading">{{ totalCount }} Stays</span>
+      <a *ngIf="isAdmin" routerLink="/addHotel" class="btn btn-success">
         <i class="fa fa-plus-circle"></i> Add Hotel
       </a>
     </div>
+  </div>
 
-    <div *ngIf="errorMsg" class="alert alert-danger">{{ errorMsg }}</div>
+  <!-- MULTI-FILTER PANEL -->
+  <div class="filter-panel">
+    <form (ngSubmit)="searchHotels(true)">
+      <div class="row">
+        <div class="col-md-3 col-sm-6 form-group">
+          <label>Search / Hotel / Amenity</label>
+          <input type="text" name="searchTerm" [(ngModel)]="searchTerm" class="form-control" placeholder="Resort name or amenity">
+        </div>
 
-    <div class="table-responsive" style="background: white; border-radius: 8px;">
-      <table class="table table-hover table-striped">
-        <thead style="background-color: #f1f2f6;">
-          <tr>
-            <th>Hotel ID</th>
-            <th>Hotel Name</th>
-            <th>Rating</th>
-            <th>Price / Night</th>
-            <th>City / Location</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr *ngFor="let h of hotels">
-            <td><strong>#HTL-{{ h.hotelId }}</strong></td>
-            <td>{{ h.hotelName }}</td>
-            <td>
-              <span style="color: #f39c12;">
-                <i class="fa fa-star" *ngFor="let star of [].constructor(h.rating)"></i>
+        <div class="col-md-2 col-sm-6 form-group">
+          <label>City</label>
+          <input type="text" name="city" [(ngModel)]="city" class="form-control" placeholder="e.g. Goa, Zermatt">
+        </div>
+
+        <div class="col-md-2 col-sm-4 form-group">
+          <label>Min Price (₹)</label>
+          <input type="number" name="minPrice" [(ngModel)]="minPrice" min="0" class="form-control" placeholder="0">
+        </div>
+
+        <div class="col-md-2 col-sm-4 form-group">
+          <label>Max Price (₹)</label>
+          <input type="number" name="maxPrice" [(ngModel)]="maxPrice" min="0" class="form-control" placeholder="Any">
+        </div>
+
+        <div class="col-md-3 col-sm-4 form-group">
+          <label>Min Rating</label>
+          <select name="minRating" [(ngModel)]="minRating" class="form-control">
+            <option [ngValue]="null">Any Rating</option>
+            <option [ngValue]="3">3+ Stars</option>
+            <option [ngValue]="4">4+ Stars</option>
+            <option [ngValue]="5">5 Stars Only</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-2 col-sm-6 form-group">
+          <label>Check-in</label>
+          <input type="date" name="checkInDate" [(ngModel)]="checkInDate" class="form-control">
+        </div>
+
+        <div class="col-md-2 col-sm-6 form-group">
+          <label>Check-out</label>
+          <input type="date" name="checkOutDate" [(ngModel)]="checkOutDate" class="form-control">
+        </div>
+
+        <div class="col-md-1 col-sm-3 form-group">
+          <label>Guests</label>
+          <input type="number" name="guests" [(ngModel)]="guests" min="1" max="20" class="form-control">
+        </div>
+
+        <div class="col-md-1 col-sm-3 form-group">
+          <label>Rooms</label>
+          <input type="number" name="rooms" [(ngModel)]="rooms" min="1" max="10" class="form-control">
+        </div>
+
+        <div class="col-md-3 col-sm-6 form-group">
+          <label>Sort By</label>
+          <select name="sortBy" [(ngModel)]="sortBy" (change)="searchHotels(true)" class="form-control">
+            <option value="price_asc">Price: Low to High</option>
+            <option value="price_desc">Price: High to Low</option>
+            <option value="rating_desc">Rating: Highest First</option>
+            <option value="city">City: A to Z</option>
+            <option value="name">Hotel Name</option>
+          </select>
+        </div>
+
+        <div class="col-md-3 col-sm-12 form-group">
+          <label class="hidden-xs">&nbsp;</label>
+          <div class="action-buttons">
+            <button type="submit" class="btn btn-primary" [disabled]="isLoading">
+              <i class="fa fa-search"></i> Search
+            </button>
+            <button type="button" class="btn btn-default" (click)="resetFilters()" [disabled]="isLoading">
+              <i class="fa fa-undo"></i> Reset
+            </button>
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <div *ngIf="validationMsg" class="alert alert-warning" style="margin-bottom: 0; margin-top: 8px;">
+      <i class="fa fa-exclamation-triangle"></i> {{ validationMsg }}
+    </div>
+  </div>
+
+  <div *ngIf="compareNotice" class="alert alert-info">
+    <i class="fa fa-info-circle"></i> {{ compareNotice }}
+  </div>
+
+  <!-- ERROR STATE -->
+  <div *ngIf="!isLoading && errorMsg" class="alert alert-danger error-banner">
+    <div><strong><i class="fa fa-exclamation-circle"></i> Error:</strong> {{ errorMsg }}</div>
+    <button type="button" class="btn btn-danger btn-sm" (click)="searchHotels()">
+      <i class="fa fa-refresh"></i> Retry
+    </button>
+  </div>
+
+  <!-- MAIN 2-COLUMN LAYOUT: LISTINGS + STICKY BOOKING SUMMARY -->
+  <div class="row">
+    <!-- Left Column: Hotel Listings -->
+    <div class="col-md-8">
+      <!-- Loading Skeletons -->
+      <div *ngIf="isLoading">
+        <div *ngFor="let s of skeletonItems" class="skeleton-card">
+          <div class="skeleton-banner"></div>
+          <div class="skeleton-body">
+            <div class="skeleton-line w-80"></div>
+            <div class="skeleton-line w-60"></div>
+            <div class="skeleton-line w-40"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div *ngIf="!isLoading && !errorMsg && hotels.length === 0" class="state-card">
+        <i class="fa fa-bed fa-3x text-muted"></i>
+        <h4>No matching hotels found</h4>
+        <p>Try broadening your city, rating, or price filters.</p>
+        <button type="button" class="btn btn-primary" (click)="resetFilters()">
+          <i class="fa fa-undo"></i> Reset Filters
+        </button>
+      </div>
+
+      <!-- Hotel Cards -->
+      <div *ngIf="!isLoading && !errorMsg && hotels.length > 0">
+        <div
+          class="panel panel-default hotel-card"
+          *ngFor="let h of hotels"
+          [class.selected-card]="selectedHotel?.hotelId === h.hotelId"
+          [class.compared-card]="isCompared(h)">
+          <div class="hotel-top">
+            <div>
+              <h3>{{ h.hotelName }}</h3>
+              <p class="hotel-city">
+                <i class="fa fa-map-marker text-danger"></i> {{ h.city }}
+                <span *ngIf="h.country">, {{ h.country }}</span>
+              </p>
+            </div>
+            <div class="star-badge">
+              <i class="fa fa-star" *ngFor="let s of getStarArray(h.rating)"></i>
+              <span>{{ h.rating }}★</span>
+            </div>
+          </div>
+
+          <div class="panel-body">
+            <p class="hotel-desc" *ngIf="h.description">{{ h.description }}</p>
+
+            <div class="hotel-specs">
+              <span><i class="fa fa-users"></i> Up to {{ h.maxGuestsPerRoom || 2 }} / room</span>
+              <span><i class="fa fa-key"></i> {{ h.availableRooms ?? 10 }} rooms available</span>
+              <span><i class="fa fa-clock-o"></i> In {{ h.checkInTime || '14:00' }} / Out {{ h.checkOutTime || '11:00' }}</span>
+            </div>
+
+            <div class="amenity-tags" *ngIf="getAmenityTags(h.amenities).length > 0">
+              <span class="label label-default amenity-chip" *ngFor="let tag of getAmenityTags(h.amenities)">
+                {{ tag }}
               </span>
-              ({{ h.rating }} Stars)
-            </td>
-            <td><strong>₹ {{ h.price | number }}</strong></td>
-            <td><i class="fa fa-map-marker" style="color: #e74c3c;"></i> {{ h.city }}</td>
-          </tr>
-          <tr *ngIf="!hotels || hotels.length === 0">
-            <td colspan="5" class="text-center" style="padding: 30px; color: #95a5a6;">
-              No hotels registered yet. Click "Add Hotel" above to register your first partner resort!
-            </td>
-          </tr>
-        </tbody>
-      </table>
+            </div>
+
+            <div class="hotel-card-bottom">
+              <div>
+                <small class="text-muted">₹ {{ h.price | number }} / night</small>
+                <div class="card-total">
+                  ₹ {{ getStayTotal(h) | number }}
+                  <small>{{ stayNights }}N &middot; {{ rooms }}R (incl. fees &amp; tax)</small>
+                </div>
+              </div>
+
+              <div class="card-actions">
+                <button
+                  type="button"
+                  class="btn"
+                  [ngClass]="selectedHotel?.hotelId === h.hotelId ? 'btn-success' : 'btn-primary'"
+                  (click)="selectHotelForBooking(h)">
+                  <i class="fa" [ngClass]="selectedHotel?.hotelId === h.hotelId ? 'fa-check' : 'fa-calendar-check-o'"></i>
+                  {{ selectedHotel?.hotelId === h.hotelId ? 'Selected' : 'Select Stay' }}
+                </button>
+                <button
+                  type="button"
+                  class="btn"
+                  [ngClass]="isCompared(h) ? 'btn-warning' : 'btn-default'"
+                  (click)="toggleCompare(h)"
+                  title="Compare up to 3 hotels">
+                  <i class="fa fa-balance-scale"></i> {{ isCompared(h) ? 'Added' : 'Compare' }}
+                </button>
+                <button
+                  *ngIf="isAdmin"
+                  type="button"
+                  class="btn btn-danger btn-sm"
+                  (click)="deleteHotel(h)"
+                  [disabled]="deletingHotelId === h.hotelId">
+                  <i class="fa fa-trash"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination-bar" *ngIf="totalPages > 1">
+          <button type="button" class="btn btn-default btn-sm" (click)="goToPage(page - 1)" [disabled]="page <= 1">&laquo; Prev</button>
+          <span>Page {{ page }} of {{ totalPages }}</span>
+          <button type="button" class="btn btn-default btn-sm" (click)="goToPage(page + 1)" [disabled]="page >= totalPages">Next &raquo;</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Sticky Booking Summary Panel -->
+    <div class="col-md-4">
+      <div class="summary-card sticky-summary">
+        <h3><i class="fa fa-calculator text-primary"></i> Stay Summary</h3>
+
+        <div *ngIf="!selectedHotel" class="text-muted empty-summary">
+          Select a hotel from the list to review itemized nightly rates, fees, taxes, and confirm your booking.
+        </div>
+
+        <div *ngIf="selectedHotel">
+          <div class="selected-banner">
+            <strong>{{ selectedHotel.hotelName }}</strong>
+            <small><i class="fa fa-map-marker"></i> {{ selectedHotel.city }} &middot; {{ selectedHotel.rating }}★</small>
+          </div>
+
+          <div *ngIf="confirmedBooking" class="alert alert-success">
+            <strong><i class="fa fa-check-circle"></i> Stay Confirmed!</strong><br>
+            Ref: <strong>{{ confirmedBooking.bookingReference }}</strong><br>
+            Total Charged: <strong>₹ {{ confirmedBooking.totalPrice | number }}</strong><br>
+            <a routerLink="/my-bookings" class="btn btn-success btn-xs" style="margin-top: 6px;">View My Bookings &rarr;</a>
+          </div>
+
+          <div *ngIf="bookingError" class="alert alert-danger">
+            <i class="fa fa-exclamation-circle"></i> {{ bookingError }}
+          </div>
+
+          <div class="row">
+            <div class="col-xs-6 form-group">
+              <label>Check-in</label>
+              <input type="date" name="sumCheckIn" [(ngModel)]="checkInDate" class="form-control input-sm">
+            </div>
+            <div class="col-xs-6 form-group">
+              <label>Check-out</label>
+              <input type="date" name="sumCheckOut" [(ngModel)]="checkOutDate" class="form-control input-sm">
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-xs-6 form-group">
+              <label>Guests</label>
+              <input type="number" name="sumGuests" [(ngModel)]="guests" min="1" max="20" class="form-control input-sm">
+            </div>
+            <div class="col-xs-6 form-group">
+              <label>Rooms</label>
+              <input type="number" name="sumRooms" [(ngModel)]="rooms" min="1" max="10" class="form-control input-sm">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Special Requests</label>
+            <textarea name="hotelRequests" [(ngModel)]="specialRequests" rows="2" class="form-control input-sm" placeholder="Late check-in, high floor, extra bed..."></textarea>
+          </div>
+
+          <div class="stay-calculator">
+            <div class="calc-row">
+              <span>₹ {{ selectedHotel.price | number }} &times; {{ stayNights }}N &times; {{ rooms }}R</span>
+              <span>₹ {{ getStaySubtotal(selectedHotel) | number }}</span>
+            </div>
+            <div class="calc-row">
+              <span>Service Fee (5%)</span>
+              <span>₹ {{ getStayServiceFee(selectedHotel) | number }}</span>
+            </div>
+            <div class="calc-row">
+              <span>Taxes (12%)</span>
+              <span>₹ {{ getStayTax(selectedHotel) | number }}</span>
+            </div>
+            <div class="calc-row calc-total">
+              <span>Est. Stay Total</span>
+              <span>₹ {{ getStayTotal(selectedHotel) | number }}</span>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            class="btn btn-success btn-lg btn-block"
+            style="font-weight: 700;"
+            (click)="bookSelectedHotel()"
+            [disabled]="isBooking || hasInvalidDates">
+            <i class="fa" [ngClass]="isBooking ? 'fa-spinner fa-spin' : 'fa-check-circle'"></i>
+            {{ isBooking ? 'Confirming Stay...' : (isLoggedInCustomer ? 'Confirm Hotel Booking' : 'Sign In to Book') }}
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 </div>
+
+<app-compare-bar
+  category="Hotel"
+  actionLabel="Select to Book"
+  (selectItem)="selectHotelFromCompare($event)">
+</app-compare-bar>
 
 <app-footer></app-footer>

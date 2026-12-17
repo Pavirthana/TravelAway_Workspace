@@ -6,26 +6,33 @@ import { FooterComponent } from './footer/footer.component';
 import { PackagesComponent } from './packages/packages.component';
 import { LoginComponent } from './login/login.component';
 import { ContactComponent } from './contact/contact.component';
-import { PackageDeailsComponent } from './package-deails/package-deails.component';
+import { PackageDetailsComponent } from './package-details/package-details.component';
 import { HotelComponent } from './hotel/hotel.component';
 import { VehicleComponent } from './vehicle/vehicle.component';
 import { CustomerRegisterComponent } from './customer-register/customer-register.component';
 import { EditProfileComponent } from './edit-profile/edit-profile.component';
 import { ViewHotelComponent } from './view-hotel/view-hotel.component';
 import { ViewVehicleComponent } from './view-vehicle/view-vehicle.component';
+import { MyBookingsComponent } from './my-bookings/my-bookings.component';
+import { CompareBarComponent } from './compare-bar/compare-bar.component';
+import { authGuard } from './core/guards/auth.guard';
+import { adminGuard } from './core/guards/admin.guard';
 
 const routes: Routes = [
   { path: 'home', component: HomeComponent },
   { path: 'packages', component: PackagesComponent },
-  { path: 'editprofile', component: EditProfileComponent },
+  { path: 'editprofile', component: EditProfileComponent, canActivate: [authGuard] },
+  { path: 'edit-profile', component: EditProfileComponent, canActivate: [authGuard] },
+  { path: 'my-bookings', component: MyBookingsComponent, canActivate: [authGuard] },
   { path: 'login', component: LoginComponent },
   { path: 'register', component: CustomerRegisterComponent },
   { path: 'contact', component: ContactComponent },
-  { path: 'packdetails/:id', component: PackageDeailsComponent },
+  { path: 'packdetails/:id', component: PackageDetailsComponent },
+  { path: 'package-details/:id', component: PackageDetailsComponent },
   { path: 'hotel', component: ViewHotelComponent },
-  { path: 'addHotel', component: HotelComponent },
+  { path: 'addHotel', component: HotelComponent, canActivate: [adminGuard] },
   { path: 'vehicle', component: ViewVehicleComponent },
-  { path: 'addVehicle', component: VehicleComponent },
+  { path: 'addVehicle', component: VehicleComponent, canActivate: [adminGuard] },
   // Backward compatibility redirects for old URLs
   { path: 'vechile', redirectTo: 'vehicle', pathMatch: 'full' },
   { path: 'addVechile', redirectTo: 'addVehicle', pathMatch: 'full' },
@@ -45,11 +52,13 @@ export const allRoute = [
   FooterComponent,
   LoginComponent,
   ContactComponent,
-  PackageDeailsComponent,
+  PackageDetailsComponent,
   HotelComponent,
   VehicleComponent,
   CustomerRegisterComponent,
   EditProfileComponent,
   ViewHotelComponent,
   ViewVehicleComponent,
+  MyBookingsComponent,
+  CompareBarComponent,
 ];

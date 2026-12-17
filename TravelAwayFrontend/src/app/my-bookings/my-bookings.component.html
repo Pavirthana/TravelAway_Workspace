@@ -1,0 +1,160 @@
+<app-header></app-header>
+
+<div class="container bookings-page">
+  <div class="page-header-bar">
+    <div>
+      <h1><i class="fa fa-ticket text-primary"></i> My Bookings</h1>
+      <p>Track upcoming trips, review past reservations, and cancel active bookings</p>
+    </div>
+    <div class="header-links">
+      <a routerLink="/packages" class="btn btn-primary btn-sm"><i class="fa fa-suitcase"></i> Packages</a>
+      <a routerLink="/hotel" class="btn btn-default btn-sm"><i class="fa fa-building"></i> Hotels</a>
+      <a routerLink="/vehicle" class="btn btn-default btn-sm"><i class="fa fa-car"></i> Vehicles</a>
+    </div>
+  </div>
+
+  <!-- Upcoming / Past / All Tabs & Type Filter -->
+  <div class="filter-bar">
+    <div class="tabs-row">
+      <ul class="nav nav-pills booking-tabs">
+        <li [class.active]="activeTab === 'upcoming'">
+          <a href="javascript:void(0)" (click)="setTab('upcoming')">
+            <i class="fa fa-calendar-check-o"></i> Upcoming
+            <span class="badge">{{ upcomingBookings.length }}</span>
+          </a>
+        </li>
+        <li [class.active]="activeTab === 'past'">
+          <a href="javascript:void(0)" (click)="setTab('past')">
+            <i class="fa fa-history"></i> Past &amp; Cancelled
+            <span class="badge">{{ pastBookings.length }}</span>
+          </a>
+        </li>
+        <li [class.active]="activeTab === 'all'">
+          <a href="javascript:void(0)" (click)="setTab('all')">
+            All
+            <span class="badge">{{ bookings.length }}</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="type-controls">
+        <select name="itemType" [(ngModel)]="selectedItemType" (change)="loadBookings()" class="form-control input-sm">
+          <option value="">All Categories</option>
+          <option value="Package">Holiday Packages</option>
+          <option value="Hotel">Hotel Stays</option>
+          <option value="Vehicle">Vehicle Rentals</option>
+        </select>
+        <button type="button" class="btn btn-default btn-sm" (click)="loadBookings()" [disabled]="isLoading" title="Refresh">
+          <i class="fa fa-refresh"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="successMsg" class="alert alert-success">
+    <i class="fa fa-check-circle"></i> {{ successMsg }}
+  </div>
+
+  <div *ngIf="errorMsg" class="alert alert-danger error-banner">
+    <div><i class="fa fa-exclamation-circle"></i> {{ errorMsg }}</div>
+    <button type="button" class="btn btn-danger btn-sm" (click)="loadBookings()">Retry</button>
+  </div>
+
+  <!-- Loading Skeletons -->
+  <div *ngIf="isLoading" class="row">
+    <div class="col-md-6" *ngFor="let s of skeletonItems">
+      <div class="skeleton-card">
+        <div class="skeleton-banner"></div>
+        <div class="skeleton-body">
+          <div class="skeleton-line w-80"></div>
+          <div class="skeleton-line w-60"></div>
+          <div class="skeleton-line w-40"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="!isLoading && !errorMsg && displayedBookings.length === 0" class="state-card">
+    <i class="fa fa-calendar-o fa-3x text-muted"></i>
+    <h4>No {{ activeTab === 'all' ? '' : activeTab }} bookings found</h4>
+    <p *ngIf="activeTab === 'upcoming'">You have no upcoming reservations right now. Start planning your next adventure!</p>
+    <p *ngIf="activeTab === 'past'">You don't have any completed or cancelled bookings yet.</p>
+    <p *ngIf="activeTab === 'all'">No bookings match the current category filter.</p>
+    <a routerLink="/packages" class="btn btn-primary">Explore Packages</a>
+  </div>
+
+  <!-- Bookings Cards -->
+  <div class="row" *ngIf="!isLoading && displayedBookings.length > 0">
+    <div class="col-md-6" *ngFor="let b of displayedBookings" style="margin-bottom: 22px;">
+      <div class="panel panel-default booking-card">
+        <div class="booking-header">
+          <div>
+            <span class="label label-info">{{ b.itemType || b.bookingType }}</span>
+            <strong class="ref-code">{{ b.bookingReference }}</strong>
+          </div>
+          <span
+            class="label"
+            [ngClass]="{
+              'label-success': b.status === 'Confirmed',
+              'label-warning': b.status === 'Pending',
+              'label-danger': b.status === 'Cancelled',
+              'label-default': b.status === 'Completed'
+            }">
+            {{ b.status }}
+          </span>
+        </div>
+
+        <div class="panel-body">
+          <h4 class="item-title">
+            {{ b.itemName || b.packageName || b.hotelName || b.vehicleName || ('Item #' + b.itemId) }}
+          </h4>
+
+          <div class="booking-meta">
+            <span><i class="fa fa-calendar"></i> {{ b.startDate | date:'mediumDate' }} &rarr; {{ b.endDate | date:'mediumDate' }}</span>
+            <span><i class="fa fa-users"></i> {{ b.guestCount }} Guest{{ b.guestCount === 1 ? '' : 's' }}</span>
+            <span *ngIf="b.roomsCount"><i class="fa fa-bed"></i> {{ b.roomsCount }} Room(s)</span>
+          </div>
+
+          <div class="price-box">
+            <div class="price-row">
+              <span>Base Subtotal</span>
+              <span>₹ {{ b.unitPrice | number }}</span>
+            </div>
+            <div class="price-row" *ngIf="b.serviceFee > 0">
+              <span>Service Fee (5%)</span>
+              <span>₹ {{ b.serviceFee | number }}</span>
+            </div>
+            <div class="price-row">
+              <span>Taxes (12%)</span>
+              <span>₹ {{ b.taxAmount | number }}</span>
+            </div>
+            <div class="price-row total-row">
+              <span>Total Charged</span>
+              <span>₹ {{ b.totalPrice | number }}</span>
+            </div>
+          </div>
+
+          <p class="notes" *ngIf="b.specialRequests">
+            <i class="fa fa-comment-o"></i> {{ b.specialRequests }}
+          </p>
+
+          <div class="card-footer">
+            <small class="text-muted">Booked {{ b.createdAt | date:'medium' }}</small>
+            <button
+              *ngIf="canCancel(b)"
+              type="button"
+              class="btn btn-danger btn-sm"
+              (click)="cancelBooking(b)"
+              [disabled]="cancellingId === b.bookingId">
+              <i class="fa" [ngClass]="cancellingId === b.bookingId ? 'fa-spinner fa-spin' : 'fa-times-circle'"></i>
+              {{ cancellingId === b.bookingId ? 'Cancelling...' : 'Cancel Booking' }}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-footer></app-footer>

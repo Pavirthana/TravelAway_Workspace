@@ -1,76 +1,173 @@
 <app-header></app-header>
 
-<!-- HERO CONTACT SECTION -->
-<div style="background-color: #2c3e50; color: white; padding: 60px 0; margin-top: -20px;">
+<div class="contact-hero">
   <div class="container text-center">
-    <h1 style="font-weight: 700;">Get in Touch</h1>
-    <p style="color: #bdc3c7; font-size: 16px;">We are here to assist you with tour planning, hotel reservations, and custom itineraries.</p>
+    <h1>Get in Touch</h1>
+    <p>We are here 24/7 to help with custom itineraries, hotel reservations, and fleet bookings.</p>
   </div>
 </div>
 
-<section style="padding: 50px 0;">
+<section class="contact-section">
   <div class="container">
     <div class="row">
-      <!-- Contact Info Cards -->
       <div class="col-md-4 col-sm-4 text-center">
-        <div style="background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); margin-bottom: 20px;">
-          <i class="fa fa-map-marker fa-3x" style="color: #3498db; margin-bottom: 15px;"></i>
+        <div class="info-card">
+          <i class="fa fa-map-marker fa-3x text-primary"></i>
           <h4>Our Headquarters</h4>
-          <p style="color: #7f8c8d; font-size: 13px;">Hebbal Industrial Estate, Mysuru, Karnataka 570027</p>
+          <p>Hebbal Industrial Estate, Mysuru, Karnataka 570027</p>
         </div>
       </div>
 
       <div class="col-md-4 col-sm-4 text-center">
-        <div style="background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); margin-bottom: 20px;">
-          <i class="fa fa-phone fa-3x" style="color: #2ecc71; margin-bottom: 15px;"></i>
+        <div class="info-card">
+          <i class="fa fa-phone fa-3x text-success"></i>
           <h4>24/7 Helpline</h4>
-          <p style="color: #7f8c8d; font-size: 13px;">+91 (800) 123-4567<br>Mon-Sun: Open 24 Hours</p>
+          <p>+91 (800) 123-4567<br>Mon&ndash;Sun: Open 24 Hours</p>
         </div>
       </div>
 
       <div class="col-md-4 col-sm-4 text-center">
-        <div style="background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); margin-bottom: 20px;">
-          <i class="fa fa-envelope fa-3x" style="color: #e74c3c; margin-bottom: 15px;"></i>
+        <div class="info-card">
+          <i class="fa fa-envelope fa-3x text-danger"></i>
           <h4>Email Support</h4>
-          <p style="color: #7f8c8d; font-size: 13px;">support@travelaway.com<br>bookings@travelaway.com</p>
+          <p>support&#64;travelaway.com<br>bookings&#64;travelaway.com</p>
         </div>
       </div>
     </div>
 
-    <!-- Contact Form & Map -->
-    <div class="row" style="margin-top: 40px;">
+    <div class="row form-map-row">
       <div class="col-md-6">
-        <div class="jumbotron" style="padding: 30px;">
-          <h3 style="margin-top: 0; font-weight: 600; color: #2c3e50;">Send Us a Message</h3>
-          <p style="color: #7f8c8d; font-size: 13px; margin-bottom: 20px;">Fill out the form below and our travel desk will reply within 24 hours.</p>
+        <div class="jumbotron contact-card">
+          <h3>Send Us an Inquiry</h3>
+          <p class="subtitle">Our travel specialists respond within 24 hours.</p>
 
-          <form (ngSubmit)="submitContact()">
-            <div class="form-group">
-              <label>Your Name</label>
-              <input type="text" class="form-control" required placeholder="John Doe">
+          <div *ngIf="errorMsg" class="alert alert-danger" role="alert">
+            <i class="fa fa-exclamation-circle"></i> {{ errorMsg }}
+          </div>
+
+          <div *ngIf="submittedTicket" class="alert alert-success" role="alert">
+            <strong><i class="fa fa-check-circle"></i> Inquiry Received!</strong>
+            Ticket <strong>#INQ-{{ submittedTicket.contactId }}</strong> has been logged. Our desk will reply to
+            <strong>{{ submittedTicket.email }}</strong> shortly.
+          </div>
+
+          <form #contactForm="ngForm" (ngSubmit)="submitContact(contactForm)" novalidate>
+            <div class="row">
+              <div class="col-sm-6 form-group" [class.has-error]="nameR.invalid && (nameR.dirty || nameR.touched)">
+                <label for="contact-name">Your Name *</label>
+                <input
+                  id="contact-name"
+                  type="text"
+                  name="name"
+                  [(ngModel)]="name"
+                  #nameR="ngModel"
+                  class="form-control"
+                  required
+                  minlength="2"
+                  maxlength="150"
+                  [disabled]="isSubmitting"
+                  placeholder="John Doe">
+                <div *ngIf="nameR.errors && (nameR.dirty || nameR.touched)" class="field-error">
+                  <span *ngIf="nameR.errors['required']">Name is required.</span>
+                  <span *ngIf="nameR.errors['minlength']">Enter at least 2 characters.</span>
+                </div>
+              </div>
+
+              <div class="col-sm-6 form-group" [class.has-error]="emailR.invalid && (emailR.dirty || emailR.touched)">
+                <label for="contact-email">Email Address *</label>
+                <input
+                  id="contact-email"
+                  type="email"
+                  name="email"
+                  [(ngModel)]="email"
+                  #emailR="ngModel"
+                  class="form-control"
+                  required
+                  [pattern]="emailPattern"
+                  [disabled]="isSubmitting"
+                  placeholder="john.doe@example.com">
+                <div *ngIf="emailR.errors && (emailR.dirty || emailR.touched)" class="field-error">
+                  <span *ngIf="emailR.errors['required']">Email address is required.</span>
+                  <span *ngIf="emailR.errors['pattern']">Enter a valid email address.</span>
+                </div>
+              </div>
             </div>
 
-            <div class="form-group">
-              <label>Email Address</label>
-              <input type="email" class="form-control" required placeholder="john.doe@example.com">
+            <div class="row">
+              <div class="col-sm-6 form-group">
+                <label for="contact-phone">Phone Number (Optional)</label>
+                <input
+                  id="contact-phone"
+                  type="tel"
+                  name="phoneNumber"
+                  [(ngModel)]="phoneNumber"
+                  maxlength="30"
+                  class="form-control"
+                  [disabled]="isSubmitting"
+                  placeholder="+91 98765 43210">
+              </div>
+
+              <div class="col-sm-6 form-group" [class.has-error]="subjectR.invalid && (subjectR.dirty || subjectR.touched)">
+                <label for="contact-subject">Subject *</label>
+                <input
+                  id="contact-subject"
+                  type="text"
+                  name="subject"
+                  [(ngModel)]="subject"
+                  #subjectR="ngModel"
+                  class="form-control"
+                  required
+                  minlength="3"
+                  maxlength="200"
+                  [disabled]="isSubmitting"
+                  placeholder="Custom tour / hotel booking">
+                <div *ngIf="subjectR.errors && (subjectR.dirty || subjectR.touched)" class="field-error">
+                  <span *ngIf="subjectR.errors['required']">Subject is required.</span>
+                  <span *ngIf="subjectR.errors['minlength']">Enter at least 3 characters.</span>
+                </div>
+              </div>
             </div>
 
-            <div class="form-group">
-              <label>Your Message / Inquiry</label>
-              <textarea class="form-control" rows="4" required placeholder="Tell us about your preferred travel dates, destinations, or vehicle requirements..."></textarea>
+            <div class="form-group" [class.has-error]="msgR.invalid && (msgR.dirty || msgR.touched)">
+              <label for="contact-message">Your Message *</label>
+              <textarea
+                id="contact-message"
+                name="message"
+                [(ngModel)]="message"
+                #msgR="ngModel"
+                class="form-control"
+                rows="4"
+                required
+                minlength="10"
+                maxlength="4000"
+                [disabled]="isSubmitting"
+                placeholder="Share your travel dates, destination, group size, or special requests..."></textarea>
+              <div *ngIf="msgR.errors && (msgR.dirty || msgR.touched)" class="field-error">
+                <span *ngIf="msgR.errors['required']">Message is required.</span>
+                <span *ngIf="msgR.errors['minlength']">Please provide at least 10 characters.</span>
+              </div>
             </div>
 
-            <button type="submit" class="btn btn-primary btn-block btn-lg" style="font-weight: 600;">
-              Send Inquiry
+            <button
+              type="submit"
+              [disabled]="!contactForm.form.valid || isSubmitting"
+              class="btn btn-primary btn-block btn-lg submit-btn">
+              <i class="fa" [ngClass]="isSubmitting ? 'fa-spinner fa-spin' : 'fa-paper-plane'"></i>
+              {{ isSubmitting ? 'Sending Inquiry...' : 'Send Inquiry' }}
             </button>
           </form>
         </div>
       </div>
 
       <div class="col-md-6">
-        <div style="border-radius: 8px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1); height: 420px;">
-          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3897.666914569527!2d76.59419131481546!3d12.362429191258814!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3baf7a3341b24b0d%3A0xc5e3c1228efb7b23!2sInfosys%20Limited%2C%20Mysore!5e0!3m2!1sen!2sin!4v1661514242534!5m2!1sen!2sin"
-                  width="100%" height="420" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        <div class="map-frame">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3897.666914569527!2d76.59419131481546!3d12.362429191258814!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3baf7a3341b24b0d%3A0xc5e3c1228efb7b23!2sInfosys%20Limited%2C%20Mysore!5e0!3m2!1sen!2sin!4v1661514242534!5m2!1sen!2sin"
+            width="100%"
+            height="460"
+            style="border:0;"
+            allowfullscreen=""
+            loading="lazy"></iframe>
         </div>
       </div>
     </div>

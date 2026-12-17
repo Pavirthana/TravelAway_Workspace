@@ -1,29 +1,81 @@
-<nav class="navbar navbar-inverse navbar-fixed-top" style="background-color: #1a252f; border: none; box-shadow: 0 2px 8px rgba(0,0,0,0.2);">
+<nav class="navbar navbar-inverse navbar-fixed-top travel-navbar">
   <div class="container">
     <div class="navbar-header">
-      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar-collapse-main">
+      <button
+        type="button"
+        class="navbar-toggle"
+        [class.collapsed]="!isMenuOpen"
+        (click)="toggleMenu()"
+        aria-label="Toggle navigation">
         <span class="icon-bar"></span>
         <span class="icon-bar"></span>
         <span class="icon-bar"></span>
       </button>
-      <a class="navbar-brand" routerLink="/home" style="color: #3498db; font-weight: 700; font-size: 22px; display: flex; align-items: center; gap: 8px;">
-        <i class="fa fa-plane"></i> Travel<span style="color: #f39c12;">Away</span>
+      <a class="navbar-brand brand-logo" routerLink="/home">
+        <i class="fa fa-plane"></i> Travel<span>Away</span>
       </a>
     </div>
 
-    <div class="collapse navbar-collapse" id="navbar-collapse-main">
+    <div class="navbar-collapse" [ngClass]="isMenuOpen ? 'in' : 'collapse'" id="navbar-collapse-main">
+      <!-- Primary Travel Navigation (Accessible to All Visitors) -->
+      <ul class="nav navbar-nav">
+        <li routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+          <a routerLink="/home"><i class="fa fa-home"></i> Home</a>
+        </li>
+        <li routerLinkActive="active">
+          <a routerLink="/packages"><i class="fa fa-suitcase"></i> Packages</a>
+        </li>
+        <li routerLinkActive="active">
+          <a routerLink="/hotel"><i class="fa fa-building"></i> Hotels</a>
+        </li>
+        <li routerLinkActive="active">
+          <a routerLink="/vehicle"><i class="fa fa-car"></i> Vehicles</a>
+        </li>
+        <li routerLinkActive="active">
+          <a routerLink="/contact"><i class="fa fa-envelope"></i> Contact</a>
+        </li>
+      </ul>
+
+      <!-- Session / Role-Aware Actions -->
       <ul class="nav navbar-nav navbar-right">
-        <li><a routerLink="/home"><i class="fa fa-home"></i> Home</a></li>
-        <li *ngIf="customer"><a routerLink="/packages"><i class="fa fa-suitcase"></i> Tour Packages</a></li>
-        <li *ngIf="admin"><a routerLink="/hotel"><i class="fa fa-building"></i> Hotels</a></li>
-        <li *ngIf="admin"><a routerLink="/vehicle"><i class="fa fa-car"></i> Vehicles</a></li>
-        <li><a routerLink="/contact"><i class="fa fa-envelope"></i> Contact Us</a></li>
+        <!-- Admin Quick Management -->
+        <li *ngIf="admin" routerLinkActive="active">
+          <a routerLink="/addHotel"><i class="fa fa-plus-circle"></i> Add Hotel</a>
+        </li>
+        <li *ngIf="admin" routerLinkActive="active">
+          <a routerLink="/addVehicle"><i class="fa fa-plus-circle"></i> Add Vehicle</a>
+        </li>
 
-        <li *ngIf="normal"><a routerLink="/login"><i class="fa fa-sign-in"></i> Login</a></li>
-        <li *ngIf="normal"><a routerLink="/register"><i class="fa fa-user-plus"></i> Register</a></li>
+        <!-- Authenticated User Badge -->
+        <li *ngIf="customer || admin" class="navbar-text session-pill">
+          <span class="label" [ngClass]="admin ? 'label-warning' : 'label-info'">
+            {{ admin ? 'Admin' : 'Customer' }}
+          </span>
+          <span class="user-name">{{ userDisplayName }}</span>
+        </li>
 
-        <li *ngIf="customer"><a routerLink="/editprofile"><i class="fa fa-user"></i> My Profile</a></li>
-        <li *ngIf="customer || admin"><a href="javascript:void(0)" (click)="logout()"><i class="fa fa-sign-out"></i> Logout</a></li>
+        <!-- Customer Profile & Bookings -->
+        <li *ngIf="customer" routerLinkActive="active">
+          <a routerLink="/my-bookings"><i class="fa fa-ticket"></i> My Bookings</a>
+        </li>
+        <li *ngIf="customer" routerLinkActive="active">
+          <a routerLink="/editprofile"><i class="fa fa-user"></i> My Profile</a>
+        </li>
+
+        <!-- Guest Links -->
+        <li *ngIf="normal" routerLinkActive="active">
+          <a routerLink="/login"><i class="fa fa-sign-in"></i> Sign In</a>
+        </li>
+        <li *ngIf="normal" routerLinkActive="active">
+          <a routerLink="/register" class="register-cta"><i class="fa fa-user-plus"></i> Register</a>
+        </li>
+
+        <!-- Logout -->
+        <li *ngIf="customer || admin">
+          <a href="javascript:void(0)" (click)="logout()" class="logout-link">
+            <i class="fa fa-sign-out"></i> Logout
+          </a>
+        </li>
       </ul>
     </div>
   </div>

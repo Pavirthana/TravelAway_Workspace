@@ -1,6 +1,14 @@
 import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { AuthService } from '../travelaway-services/auth-service/auth.service';
 import { AdminServiceService } from '../travelaway-services/admin-service/admin-service.service';
-import { IVehicle } from '../travelaway-interfaces/customer-interface/vehicle';
+import { BookingService } from '../travelaway-services/booking-service/booking.service';
+import { CompareService, ICompareItem } from '../travelaway-services/compare-service/compare.service';
+import { CustomerService } from '../travelaway-services/customer-service/customer.service';
+import { IVehicle, IVehicleFilter } from '../travelaway-interfaces/customer-interface/vehicle';
+import { IBooking } from '../travelaway-interfaces/customer-interface/booking';
+
+type RentalBillingMode = 'daily' | 'usage';
 
 @Component({
   selector: 'app-view-vehicle',
@@ -9,24 +17,325 @@ import { IVehicle } from '../travelaway-interfaces/customer-interface/vehicle';
   styleUrls: ['./view-vehicle.component.css']
 })
 export class ViewVehicleComponent implements OnInit {
-  vehicles: IVehicle[] = [];
-  errorMsg: string = '';
+  // Multi-filter controls
+  searchTerm: string = '';
+  vehicleType: string = '';
+  city: string = '';
+  minSeats: number | null = null;
+  minPrice: number | null = null;
+  maxPrice: number | null = null;
+  driverFilter: string = '';
+  fuelType: string = '';
+  pickupDate: string = '';
+  returnDate: string = '';
+  sortBy: string = 'price_asc';
 
-  constructor(private _adminService: AdminServiceService) { }
+  // Dynamic rental estimator controls
+  billingMode: RentalBillingMode = 'daily';
+  estimatedHours: number = 8;
+  estimatedKm: number = 100;
+
+  // Pagination & UI state
+  page: number = 1;
+  pageSize: number = 10;
+  totalPages: number = 1;
+  vehicles: IVehicle[] = [];
+  totalCount: number = 0;
+  isLoading: boolean = false;
+  errorMsg: string = '';
+  validationMsg: string = '';
+  compareNotice: string = '';
+
+  // Sticky booking summary state
+  selectedVehicle: IVehicle | null = null;
+  specialRequests: string = '';
+  isBooking: boolean = false;
+  bookingError: string = '';
+  confirmedBooking: IBooking | null = null;
+  deletingVehicleId: number | null = null;
+
+  readonly skeletonItems = [1, 2, 3, 4];
+
+  constructor(
+    private authService: AuthService,
+    private adminService: AdminServiceService,
+    private bookingService: BookingService,
+    private compareService: CompareService,
+    private customerService: CustomerService,
+    private route: ActivatedRoute,
+    private router: Router
+  ) { }
 
   ngOnInit(): void {
-    this.getVehicles();
+    const today = new Date();
+    const defaultPickup = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 2);
+    const defaultReturn = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 5);
+
+    this.route.queryParamMap.subscribe(params => {
+      this.searchTerm = params.get('searchTerm') || params.get('search') || '';
+      this.vehicleType = params.get('vehicleType') || '';
+      this.city = params.get('city') || '';
+      this.pickupDate = params.get('startDate') || params.get('pickupDate') || this.formatDate(defaultPickup);
+      this.returnDate = params.get('endDate') || params.get('returnDate') || this.formatDate(defaultReturn);
+
+      const guestsParam = Number(params.get('guests'));
+      if (!isNaN(guestsParam) && guestsParam >= 1) {
+        this.minSeats = guestsParam;
+      }
+
+      this.page = 1;
+      this.searchVehicles();
+    });
   }
 
-  getVehicles() {
-    this._adminService.GetVehicles().subscribe({
-      next: (responseData) => {
-        this.vehicles = responseData;
+  get isAdmin(): boolean {
+    return this.authService.isAdmin();
+  }
+
+  get isLoggedInCustomer(): boolean {
+    return this.authService.isCustomer() && !!this.authService.getCustomerId();
+  }
+
+  get rentalDays(): number {
+    if (!this.pickupDate || !this.returnDate) {
+      return 1;
+    }
+    const start = new Date(this.pickupDate + 'T00:00:00');
+    const end = new Date(this.returnDate + 'T00:00:00');
+    const diffDays = Math.ceil((end.getTime() - start.getTime()) / (1000 * 60 * 60 * 24));
+    return diffDays > 0 ? diffDays : 1;
+  }
+
+  get hasInvalidDates(): boolean {
+    return !!(this.pickupDate && this.returnDate && this.returnDate <= this.pickupDate);
+  }
+
+  searchVehicles(resetPage: boolean = false): void {
+    this.validationMsg = '';
+    this.errorMsg = '';
+
+    if (resetPage) {
+      this.page = 1;
+    }
+
+    if (this.minPrice !== null && this.maxPrice !== null && this.minPrice > this.maxPrice) {
+      this.validationMsg = 'Minimum daily price cannot be greater than maximum daily price.';
+      return;
+    }
+
+    if (this.hasInvalidDates) {
+      this.validationMsg = 'Return date must be after pickup date.';
+      return;
+    }
+
+    const filter: IVehicleFilter = {
+      search: this.searchTerm.trim() || undefined,
+      vehicleType: this.vehicleType || undefined,
+      city: this.city.trim() || undefined,
+      minSeats: this.minSeats !== null && this.minSeats > 0 ? this.minSeats : undefined,
+      minPrice: this.minPrice !== null && this.minPrice >= 0 ? this.minPrice : undefined,
+      maxPrice: this.maxPrice !== null && this.maxPrice >= 0 ? this.maxPrice : undefined,
+      driverIncluded: this.driverFilter === '' ? undefined : this.driverFilter === 'true',
+      fuelType: this.fuelType || undefined,
+      pickupDate: this.pickupDate || undefined,
+      returnDate: this.returnDate || undefined,
+      onlyAvailable: this.isAdmin ? undefined : true,
+      sortBy: this.sortBy,
+      page: this.page,
+      pageSize: this.pageSize
+    };
+
+    this.isLoading = true;
+    const request$ = this.isAdmin
+      ? this.adminService.searchVehicles(filter)
+      : this.customerService.searchVehicles(filter);
+
+    request$.subscribe({
+      next: (paged) => {
+        this.vehicles = paged.items || [];
+        this.totalCount = paged.totalCount ?? this.vehicles.length;
+        this.totalPages = Math.max(1, paged.totalPages || 1);
+        if (!this.selectedVehicle || !this.vehicles.some(v => v.vehicleId === this.selectedVehicle?.vehicleId)) {
+          this.selectedVehicle = this.vehicles.length > 0 ? this.vehicles[0] : null;
+        }
+        this.isLoading = false;
       },
-      error: (responseError) => {
+      error: (err: Error) => {
         this.vehicles = [];
-        this.errorMsg = "Unable to fetch vehicle records from the backend API.";
+        this.totalCount = 0;
+        this.totalPages = 1;
+        this.selectedVehicle = null;
+        this.errorMsg = err.message || 'Unable to fetch vehicle fleet from the backend API.';
+        this.isLoading = false;
       }
     });
+  }
+
+  resetFilters(): void {
+    this.searchTerm = '';
+    this.vehicleType = '';
+    this.city = '';
+    this.minSeats = null;
+    this.minPrice = null;
+    this.maxPrice = null;
+    this.driverFilter = '';
+    this.fuelType = '';
+    this.sortBy = 'price_asc';
+    this.page = 1;
+    this.billingMode = 'daily';
+    this.estimatedHours = 8;
+    this.estimatedKm = 100;
+    this.validationMsg = '';
+    this.searchVehicles();
+  }
+
+  goToPage(nextPage: number): void {
+    if (nextPage < 1 || nextPage > this.totalPages || nextPage === this.page) {
+      return;
+    }
+    this.page = nextPage;
+    this.searchVehicles();
+  }
+
+  selectVehicleForBooking(vehicle: IVehicle): void {
+    this.selectedVehicle = vehicle;
+    this.bookingError = '';
+    this.confirmedBooking = null;
+  }
+
+  getDailyRate(vehicle: IVehicle): number {
+    return vehicle.pricePerDay && vehicle.pricePerDay > 0
+      ? vehicle.pricePerDay
+      : (vehicle.ratePerHour || 0) * 8;
+  }
+
+  getRentalSubtotal(vehicle: IVehicle): number {
+    if (this.billingMode === 'daily') {
+      return this.getDailyRate(vehicle) * this.rentalDays;
+    }
+    const hrs = Math.max(1, this.estimatedHours || 1);
+    const km = Math.max(0, this.estimatedKm || 0);
+    return (vehicle.ratePerHour || 0) * hrs + (vehicle.ratePerKm || 0) * km;
+  }
+
+  getRentalServiceFee(vehicle: IVehicle): number {
+    return Math.round(this.getRentalSubtotal(vehicle) * 0.05);
+  }
+
+  getRentalTax(vehicle: IVehicle): number {
+    const subtotal = this.getRentalSubtotal(vehicle);
+    const fee = this.getRentalServiceFee(vehicle);
+    return Math.round((subtotal + fee) * 0.12);
+  }
+
+  getRentalTotal(vehicle: IVehicle): number {
+    return this.getRentalSubtotal(vehicle) + this.getRentalServiceFee(vehicle) + this.getRentalTax(vehicle);
+  }
+
+  isCompared(vehicle: IVehicle): boolean {
+    return this.compareService.isSelected('Vehicle', vehicle.vehicleId);
+  }
+
+  toggleCompare(vehicle: IVehicle): void {
+    this.compareNotice = '';
+    const item: ICompareItem = {
+      id: vehicle.vehicleId,
+      category: 'Vehicle',
+      name: vehicle.vehicleName,
+      location: vehicle.city || 'Multiple Cities',
+      price: this.getDailyRate(vehicle),
+      priceLabel: '/ day',
+      estimatedTotal: this.getRentalTotal(vehicle),
+      rating: vehicle.rating || 4.5,
+      badge: vehicle.vehicleType,
+      features: [
+        { label: 'Seating Capacity', value: `${vehicle.seatingCapacity || 4} seats` },
+        { label: 'Hourly / Per Km', value: `₹ ${vehicle.ratePerHour}/hr · ₹ ${vehicle.ratePerKm}/km` },
+        { label: 'Driver Option', value: vehicle.driverIncluded !== false ? 'With Driver' : 'Self-Drive' },
+        { label: 'Fuel / Transmission', value: `${vehicle.fuelType || 'Standard'} / ${vehicle.transmission || 'Manual'}` }
+      ],
+      raw: vehicle
+    };
+
+    const notice = this.compareService.toggle(item);
+    if (notice) {
+      this.compareNotice = notice;
+    }
+  }
+
+  selectVehicleFromCompare(item: ICompareItem): void {
+    const found = this.vehicles.find(v => v.vehicleId === item.id) || (item.raw as IVehicle);
+    if (found) {
+      this.selectVehicleForBooking(found);
+    }
+  }
+
+  bookSelectedVehicle(): void {
+    this.bookingError = '';
+    this.confirmedBooking = null;
+
+    if (!this.selectedVehicle) {
+      return;
+    }
+
+    if (this.hasInvalidDates) {
+      this.bookingError = 'Return date must be after pickup date.';
+      return;
+    }
+
+    if (!this.isLoggedInCustomer) {
+      this.router.navigate(['/login'], { queryParams: { returnUrl: this.router.url } });
+      return;
+    }
+
+    const seatsNeeded = Math.min(this.selectedVehicle.seatingCapacity || 4, Math.max(1, this.minSeats || 1));
+
+    this.isBooking = true;
+    this.bookingService.createBooking({
+      itemType: 'Vehicle',
+      itemId: this.selectedVehicle.vehicleId,
+      vehicleId: this.selectedVehicle.vehicleId,
+      startDate: this.pickupDate,
+      endDate: this.returnDate,
+      adults: seatsNeeded,
+      children: 0,
+      guestCount: seatsNeeded,
+      specialRequests: this.specialRequests.trim() || undefined
+    }).subscribe({
+      next: (booking) => {
+        this.confirmedBooking = booking;
+        this.specialRequests = '';
+        this.isBooking = false;
+      },
+      error: (err: Error) => {
+        this.bookingError = err.message || 'Unable to reserve this vehicle right now.';
+        this.isBooking = false;
+      }
+    });
+  }
+
+  deleteVehicle(vehicle: IVehicle): void {
+    if (!confirm(`Delete "${vehicle.vehicleName}" from the rental fleet?`)) {
+      return;
+    }
+
+    this.deletingVehicleId = vehicle.vehicleId;
+    this.adminService.deleteVehicle(vehicle.vehicleId).subscribe({
+      next: () => {
+        this.deletingVehicleId = null;
+        this.searchVehicles();
+      },
+      error: (err: Error) => {
+        this.deletingVehicleId = null;
+        this.errorMsg = err.message || 'Failed to delete vehicle.';
+      }
+    });
+  }
+
+  private formatDate(date: Date): string {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
   }
 }

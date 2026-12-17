@@ -1,4 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using TravelAway.API.Models;
 
 namespace TravelAway.API.Data
@@ -9,15 +9,96 @@ namespace TravelAway.API.Data
         {
         }
 
-        public DbSet<Customer> Customers { get; set; }
-        public DbSet<Package> Packages { get; set; }
-        public DbSet<Hotel> Hotels { get; set; }
-        public DbSet<Vehicle> Vehicles { get; set; }
+        public DbSet<Customer> Customers => Set<Customer>();
+        public DbSet<Package> Packages => Set<Package>();
+        public DbSet<Hotel> Hotels => Set<Hotel>();
+        public DbSet<Vehicle> Vehicles => Set<Vehicle>();
+        public DbSet<Booking> Bookings => Set<Booking>();
+        public DbSet<Contact> Contacts => Set<Contact>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
-            modelBuilder.Entity<Customer>().HasIndex(c => c.EmailId).IsUnique();
+
+            modelBuilder.Entity<Customer>(entity =>
+            {
+                entity.HasIndex(c => c.EmailId).IsUnique();
+                entity.Property(c => c.FirstName).IsRequired().HasMaxLength(100);
+                entity.Property(c => c.LastName).IsRequired().HasMaxLength(100);
+                entity.Property(c => c.EmailId).IsRequired().HasMaxLength(150);
+                entity.Property(c => c.Role).HasDefaultValue("Customer");
+            });
+
+            modelBuilder.Entity<Package>(entity =>
+            {
+                entity.Property(p => p.Price).HasPrecision(18, 2);
+                entity.Property(p => p.Rating).HasPrecision(3, 2);
+                entity.HasIndex(p => p.PackageType);
+                entity.HasIndex(p => p.Destination);
+                entity.HasIndex(p => p.City);
+                entity.HasIndex(p => p.Price);
+            });
+
+            modelBuilder.Entity<Hotel>(entity =>
+            {
+                entity.Property(h => h.Price).HasPrecision(18, 2);
+                entity.HasIndex(h => h.City);
+                entity.HasIndex(h => h.Rating);
+                entity.HasIndex(h => h.Price);
+            });
+
+            modelBuilder.Entity<Vehicle>(entity =>
+            {
+                entity.Property(v => v.RatePerHour).HasPrecision(18, 2);
+                entity.Property(v => v.RatePerKm).HasPrecision(18, 2);
+                entity.Property(v => v.PricePerDay).HasPrecision(18, 2);
+                entity.Property(v => v.Rating).HasPrecision(3, 2);
+                entity.HasIndex(v => v.VehicleType);
+                entity.HasIndex(v => v.City);
+                entity.HasIndex(v => v.IsAvailable);
+            });
+
+            modelBuilder.Entity<Booking>(entity =>
+            {
+                entity.HasIndex(b => b.BookingReference).IsUnique();
+                entity.HasIndex(b => b.CustomerId);
+                entity.HasIndex(b => new { b.ItemType, b.ItemId });
+                entity.HasIndex(b => new { b.StartDate, b.EndDate });
+                entity.HasIndex(b => b.Status);
+
+                entity.Property(b => b.ItemType).IsRequired().HasMaxLength(30);
+                entity.Property(b => b.UnitPrice).HasPrecision(18, 2);
+                entity.Property(b => b.ServiceFee).HasPrecision(18, 2);
+                entity.Property(b => b.TaxAmount).HasPrecision(18, 2);
+                entity.Property(b => b.DiscountAmount).HasPrecision(18, 2);
+                entity.Property(b => b.TotalPrice).HasPrecision(18, 2);
+
+                entity.HasOne(b => b.Customer)
+                      .WithMany(c => c.Bookings)
+                      .HasForeignKey(b => b.CustomerId)
+                      .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(b => b.Package)
+                      .WithMany(p => p.Bookings)
+                      .HasForeignKey(b => b.PackageId)
+                      .OnDelete(DeleteBehavior.SetNull);
+
+                entity.HasOne(b => b.Hotel)
+                      .WithMany(h => h.Bookings)
+                      .HasForeignKey(b => b.HotelId)
+                      .OnDelete(DeleteBehavior.SetNull);
+
+                entity.HasOne(b => b.Vehicle)
+                      .WithMany(v => v.Bookings)
+                      .HasForeignKey(b => b.VehicleId)
+                      .OnDelete(DeleteBehavior.SetNull);
+            });
+
+            modelBuilder.Entity<Contact>(entity =>
+            {
+                entity.HasIndex(c => c.Status);
+                entity.HasIndex(c => c.SubmittedAt);
+            });
         }
     }
 }
