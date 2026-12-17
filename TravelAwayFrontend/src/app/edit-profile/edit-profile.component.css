@@ -1,15 +1,116 @@
-input.ng-invalid.ng-touched {
-  border-left: 5px solid red;
+.profile-page {
+  margin-top: 40px;
+  margin-bottom: 50px;
+  min-height: 70vh;
 }
 
-input.ng-valid {
-  border-left: 5px solid green;
+.unauth-card {
+  padding: 50px 30px;
+  max-width: 520px;
+  margin: 40px auto;
 }
 
-textarea.ng-invalid.ng-touched {
-  border-left: 5px solid red;
+.profile-card,
+.bookings-card {
+  padding: 30px;
+  border-radius: 12px;
 }
 
-textarea.ng-valid {
-  border-left: 5px solid green;
+.card-header-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+.profile-card h2,
+.bookings-card h3 {
+  font-weight: 700;
+  color: #2c3e50;
+  margin-top: 0;
+}
+
+.subtitle {
+  color: #7f8c8d;
+  font-size: 13px;
+  margin-bottom: 18px;
+}
+
+.id-pill {
+  font-size: 12px;
+  padding: 6px 10px;
+}
+
+.profile-card label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #5d6d7e;
+}
+
+.gender-options {
+  margin-top: 6px;
+}
+
+.gender-options .radio-inline {
+  font-weight: 400;
+  font-size: 14px;
+  color: #2c3e50;
+}
+
+.password-section {
+  background: #f8f9fa;
+  border-radius: 8px;
+  padding: 16px 16px 6px;
+  margin: 18px 0 20px;
+}
+
+.password-section h4 {
+  margin-top: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: #2c3e50;
+}
+
+.field-error {
+  color: #e74c3c;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.save-btn {
+  font-weight: 600;
+}
+
+.state-mini {
+  padding: 25px 15px;
+  color: #7f8c8d;
+}
+
+.booking-item {
+  background: #f8f9fa;
+  border: 1px solid #e5e8ec;
+  border-radius: 8px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+
+.booking-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.booking-title {
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 6px;
+}
+
+.booking-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #5d6d7e;
+  margin-bottom: 8px;
 }

@@ -1,0 +1,91 @@
+<!-- Floating Bottom Compare Bar -->
+<div class="compare-tray" *ngIf="items.length > 0">
+  <div class="container tray-inner">
+    <div class="tray-chips">
+      <span class="tray-title">
+        <i class="fa fa-balance-scale"></i> Compare {{ category }}s ({{ items.length }}/3):
+      </span>
+      <span class="compare-chip" *ngFor="let item of items">
+        {{ item.name }}
+        <button type="button" class="chip-close" (click)="removeItem(item.id)" title="Remove">&times;</button>
+      </span>
+    </div>
+
+    <div class="tray-actions">
+      <button
+        type="button"
+        class="btn btn-warning btn-sm compare-open-btn"
+        [disabled]="items.length < 2"
+        (click)="openModal()">
+        <i class="fa fa-columns"></i>
+        {{ items.length < 2 ? 'Select 1 more to compare' : 'Compare Side-by-Side (' + items.length + ')' }}
+      </button>
+      <button type="button" class="btn btn-default btn-sm" (click)="clearAll()">Clear</button>
+    </div>
+  </div>
+</div>
+
+<!-- Side-by-Side Comparison Modal -->
+<div class="compare-backdrop" *ngIf="isModalOpen" (click)="closeModal()">
+  <div class="compare-modal" (click)="$event.stopPropagation()">
+    <div class="modal-top">
+      <div>
+        <h3><i class="fa fa-balance-scale text-warning"></i> Side-by-Side {{ category }} Comparison</h3>
+        <p>Comparing {{ items.length }} selected options on price, rating, and key features</p>
+      </div>
+      <button type="button" class="close-btn" (click)="closeModal()" aria-label="Close">&times;</button>
+    </div>
+
+    <div class="table-responsive modal-table-wrap">
+      <table class="table table-bordered compare-table">
+        <thead>
+          <tr>
+            <th class="feature-col">Feature</th>
+            <th *ngFor="let item of items" class="item-col">
+              <div class="col-header">
+                <span class="label label-info">{{ item.badge }}</span>
+                <button type="button" class="btn btn-xs btn-link text-danger" (click)="removeItem(item.id)">Remove</button>
+              </div>
+              <div class="item-name">{{ item.name }}</div>
+              <small class="text-muted"><i class="fa fa-map-marker"></i> {{ item.location }}</small>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>Base Rate</th>
+            <td *ngFor="let item of items" [class.best-cell]="lowestPrice !== null && item.price === lowestPrice">
+              <strong>₹ {{ item.price | number }}</strong> <small>{{ item.priceLabel }}</small>
+              <span *ngIf="lowestPrice !== null && item.price === lowestPrice" class="label label-success best-tag">Best Price</span>
+            </td>
+          </tr>
+          <tr>
+            <th>Est. Total (incl. fees &amp; tax)</th>
+            <td *ngFor="let item of items">
+              <strong class="total-highlight">₹ {{ item.estimatedTotal | number }}</strong>
+            </td>
+          </tr>
+          <tr>
+            <th>Rating</th>
+            <td *ngFor="let item of items" [class.best-cell]="highestRating !== null && item.rating === highestRating">
+              <span class="rating-val"><i class="fa fa-star"></i> {{ item.rating }} / 5</span>
+              <span *ngIf="highestRating !== null && item.rating === highestRating" class="label label-warning best-tag">Top Rated</span>
+            </td>
+          </tr>
+          <tr *ngFor="let label of featureLabels">
+            <th>{{ label }}</th>
+            <td *ngFor="let item of items">{{ getFeatureValue(item, label) }}</td>
+          </tr>
+          <tr>
+            <th>Action</th>
+            <td *ngFor="let item of items">
+              <button type="button" class="btn btn-primary btn-sm btn-block" (click)="onAction(item)">
+                {{ actionLabel }}
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

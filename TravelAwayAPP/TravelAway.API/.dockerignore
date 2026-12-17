@@ -1,0 +1,10 @@
+**/bin/
+**/obj/
+**/TestResults/
+.vs/
+.git/
+*.user
+*.suo
+*.log
+TravelAway.API.Tests/
+TravelAway.API/appsettings.Development.json

@@ -1,7 +1,59 @@
-input.ng-invalid.ng-touched {
-  border-left: 5px solid red;
+.login-page {
+  margin-top: 45px;
+  margin-bottom: 50px;
+  min-height: 70vh;
 }
 
-input.ng-valid {
-  border-left: 5px solid green;
+.login-card {
+  padding: 36px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.login-header {
+  margin-bottom: 24px;
+}
+
+.login-header h2 {
+  font-weight: 700;
+  color: #2c3e50;
+  margin-top: 0;
+}
+
+.login-header p {
+  color: #7f8c8d;
+  font-size: 14px;
+  margin-bottom: 0;
+}
+
+.role-selector {
+  margin-bottom: 20px;
+}
+
+.login-card label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #5d6d7e;
+  text-transform: uppercase;
+}
+
+.field-error {
+  color: #e74c3c;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.submit-btn {
+  font-weight: 600;
+  margin-top: 22px;
+}
+
+.register-link {
+  margin-top: 22px;
+  font-size: 13px;
+  color: #7f8c8d;
+}
+
+.register-link a {
+  font-weight: 600;
 }

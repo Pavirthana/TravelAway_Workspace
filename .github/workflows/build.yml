@@ -1,0 +1,65 @@
+name: TravelAway Build CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  backend-build:
+    name: .NET API Build & Test
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: TravelAwayAPP/TravelAway.API
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET SDKs (8.0 runtime + 10.0 .slnx support)
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+
+      - name: Restore NuGet packages
+        run: dotnet restore TravelAway.API.slnx
+
+      - name: Build TravelAway.API solution
+        run: dotnet build TravelAway.API.slnx --configuration Release --no-restore
+
+      - name: Run TravelAway.API unit tests
+        run: dotnet test TravelAway.API.slnx --configuration Release --no-build --verbosity normal
+
+  frontend-build:
+    name: Angular Frontend Build & Test
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: TravelAwayFrontend
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: TravelAwayFrontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run Angular unit tests (CI headless)
+        run: npx ng test --watch=false
+
+      - name: Build Angular application
+        run: npx ng build --configuration production
+
+      - name: TypeScript typecheck
+        run: |
+          npx tsc --noEmit -p tsconfig.app.json
+          npx tsc --noEmit -p tsconfig.spec.json

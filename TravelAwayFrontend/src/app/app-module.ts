@@ -1,25 +1,30 @@
 import { BrowserModule } from '@angular/platform-browser';
 import { NgModule } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { DatePipe } from '@angular/common';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
 
 import { AppRoutingModule, allRoute } from './app-routing.module';
 import { AppComponent } from './app.component';
-import { FormsModule } from '@angular/forms';
 import { CustomerService } from './travelaway-services/customer-service/customer.service';
-import { HttpClientModule } from '@angular/common/http';
-import { DatePipe } from '@angular/common';
+import { authInterceptor } from './core/interceptors/auth.interceptor';
+import { errorInterceptor } from './core/interceptors/error.interceptor';
 
 @NgModule({
   declarations: [
     AppComponent,
-    ...allRoute, // <--- ADDED THE 3 DOTS HERE!
+    ...allRoute,
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
-    FormsModule,
-    HttpClientModule
+    FormsModule
   ],
-  providers: [CustomerService, DatePipe],
+  providers: [
+    CustomerService,
+    DatePipe,
+    provideHttpClient(withInterceptors([authInterceptor, errorInterceptor]))
+  ],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

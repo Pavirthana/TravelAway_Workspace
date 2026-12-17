@@ -9,7 +9,7 @@ body {
 .jumbotron {
   background: white;
   border-radius: 10px;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
   padding: 30px;
 }
 
@@ -18,9 +18,9 @@ body {
   border-color: #2980b9;
 }
 
-  .btn-primary:hover {
-    background-color: #2980b9;
-  }
+.btn-primary:hover {
+  background-color: #2980b9;
+}
 
 .btn-success {
   background-color: #2ecc71;
@@ -29,10 +29,54 @@ body {
 
 .panel {
   border-radius: 8px;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
   transition: transform 0.2s ease;
 }
 
-  .panel:hover {
-    transform: translateY(-4px);
-  }
+.panel:hover {
+  transform: translateY(-3px);
+}
+
+/* Shared Wego-style Loading Skeleton Shimmer */
+@keyframes travelShimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+.skeleton-card {
+  background: #fff;
+  border-radius: 10px;
+  border: 1px solid #e6e9ec;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+.skeleton-banner {
+  height: 115px;
+  background: linear-gradient(90deg, #e9edf1 25%, #f4f6f8 50%, #e9edf1 75%);
+  background-size: 800px 100%;
+  animation: travelShimmer 1.4s infinite linear;
+}
+
+.skeleton-body {
+  padding: 18px 20px;
+}
+
+.skeleton-line {
+  height: 14px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  background: linear-gradient(90deg, #e9edf1 25%, #f4f6f8 50%, #e9edf1 75%);
+  background-size: 800px 100%;
+  animation: travelShimmer 1.4s infinite linear;
+}
+
+.skeleton-line.w-80 { width: 80%; }
+.skeleton-line.w-60 { width: 60%; }
+.skeleton-line.w-40 { width: 40%; }
+
+/* Sticky booking summary panel on desktop */
+.sticky-summary {
+  position: sticky;
+  top: 72px;
+}

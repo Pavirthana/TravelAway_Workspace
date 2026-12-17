@@ -1,0 +1,153 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
+using Microsoft.EntityFrameworkCore;
+using TravelAway.API.Data;
+using TravelAway.API.DTOs;
+using TravelAway.API.Models;
+
+namespace TravelAway.API.Repositories
+{
+    public class VehicleRepository : Repository<Vehicle>, IVehicleRepository
+    {
+        public VehicleRepository(TravelAwayDbContext context) : base(context) { }
+
+        public async Task<IReadOnlyList<Vehicle>> GetAvailableAsync(CancellationToken cancellationToken = default)
+        {
+            return await _context.Vehicles
+                .AsNoTracking()
+                .Where(v => v.IsAvailable)
+                .OrderBy(v => v.VehicleName)
+                .ToListAsync(cancellationToken);
+        }
+
+        public async Task<PagedResultDto<Vehicle>> SearchAsync(VehicleFilterDto filter, CancellationToken cancellationToken = default)
+        {
+            var query = _context.Vehicles.AsNoTracking();
+
+            if (filter.OnlyAvailable == true)
+            {
+                query = query.Where(v => v.IsAvailable);
+            }
+
+            var rawSearch = !string.IsNullOrWhiteSpace(filter.Search) ? filter.Search : filter.SearchTerm;
+            if (!string.IsNullOrWhiteSpace(rawSearch))
+            {
+                var term = rawSearch.Trim().ToLower();
+                query = query.Where(v =>
+                    v.VehicleName.ToLower().Contains(term) ||
+                    v.VehicleType.ToLower().Contains(term) ||
+                    (v.City != null && v.City.ToLower().Contains(term)) ||
+                    (v.FuelType != null && v.FuelType.ToLower().Contains(term)));
+            }
+
+            if (!string.IsNullOrWhiteSpace(filter.VehicleType))
+            {
+                var type = filter.VehicleType.Trim().ToLower();
+                query = query.Where(v => v.VehicleType.ToLower() == type);
+            }
+
+            if (!string.IsNullOrWhiteSpace(filter.City))
+            {
+                var city = filter.City.Trim().ToLower();
+                query = query.Where(v => v.City != null && v.City.ToLower().Contains(city));
+            }
+
+            if (filter.MinSeats.HasValue)
+            {
+                query = query.Where(v => v.SeatingCapacity >= filter.MinSeats.Value);
+            }
+
+            if (filter.MinPrice.HasValue)
+            {
+                var minPrice = filter.MinPrice.Value;
+                query = query.Where(v => (v.PricePerDay > 0 ? v.PricePerDay : v.RatePerHour * 8m) >= minPrice);
+            }
+
+            var effectiveMaxPrice = filter.MaxPrice ?? filter.MaxPricePerDay;
+            if (effectiveMaxPrice.HasValue)
+            {
+                var maxPrice = effectiveMaxPrice.Value;
+                query = query.Where(v => (v.PricePerDay > 0 ? v.PricePerDay : v.RatePerHour * 8m) <= maxPrice);
+            }
+
+            if (filter.MaxRatePerHour.HasValue)
+            {
+                query = query.Where(v => v.RatePerHour <= filter.MaxRatePerHour.Value);
+            }
+
+            if (filter.MaxRatePerKm.HasValue)
+            {
+                query = query.Where(v => v.RatePerKm <= filter.MaxRatePerKm.Value);
+            }
+
+            if (filter.MinRating.HasValue)
+            {
+                query = query.Where(v => v.Rating >= filter.MinRating.Value);
+            }
+
+            if (filter.DriverIncluded.HasValue)
+            {
+                query = query.Where(v => v.DriverIncluded == filter.DriverIncluded.Value);
+            }
+
+            if (!string.IsNullOrWhiteSpace(filter.FuelType))
+            {
+                var fuel = filter.FuelType.Trim().ToLower();
+                query = query.Where(v => v.FuelType != null && v.FuelType.ToLower() == fuel);
+            }
+
+            if (!string.IsNullOrWhiteSpace(filter.Transmission))
+            {
+                var transmission = filter.Transmission.Trim().ToLower();
+                query = query.Where(v => v.Transmission != null && v.Transmission.ToLower() == transmission);
+            }
+
+            if (filter.PickupDate.HasValue && filter.ReturnDate.HasValue && filter.ReturnDate.Value > filter.PickupDate.Value)
+            {
+                var pickup = filter.PickupDate.Value;
+                var returnDate = filter.ReturnDate.Value;
+
+                query = query.Where(v => !v.Bookings.Any(b =>
+                    b.Status != "Cancelled" &&
+                    b.StartDate < returnDate &&
+                    b.EndDate > pickup));
+            }
+
+            var totalCount = await query.CountAsync(cancellationToken);
+
+            query = (filter.SortBy?.Trim().ToLowerInvariant()) switch
+            {
+                "price_asc" => query.OrderBy(v => v.PricePerDay > 0 ? v.PricePerDay : v.RatePerHour * 8m),
+                "price_desc" => query.OrderByDescending(v => v.PricePerDay > 0 ? v.PricePerDay : v.RatePerHour * 8m),
+                "price" or "priceperday" => filter.SortDescending
+                    ? query.OrderByDescending(v => v.PricePerDay > 0 ? v.PricePerDay : v.RatePerHour * 8m)
+                    : query.OrderBy(v => v.PricePerDay > 0 ? v.PricePerDay : v.RatePerHour * 8m),
+                "rateperhour" => filter.SortDescending ? query.OrderByDescending(v => v.RatePerHour) : query.OrderBy(v => v.RatePerHour),
+                "rateperkm" => filter.SortDescending ? query.OrderByDescending(v => v.RatePerKm) : query.OrderBy(v => v.RatePerKm),
+                "rating_desc" => query.OrderByDescending(v => v.Rating),
+                "rating_asc" => query.OrderBy(v => v.Rating),
+                "rating" => filter.SortDescending ? query.OrderByDescending(v => v.Rating) : query.OrderBy(v => v.Rating),
+                "seats" => filter.SortDescending ? query.OrderByDescending(v => v.SeatingCapacity) : query.OrderBy(v => v.SeatingCapacity),
+                _ => filter.SortDescending ? query.OrderByDescending(v => v.VehicleName) : query.OrderBy(v => v.VehicleName)
+            };
+
+            var page = Math.Max(1, filter.Page);
+            var pageSize = Math.Clamp(filter.PageSize, 1, 100);
+            var items = await query
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .ToListAsync(cancellationToken);
+
+            return new PagedResultDto<Vehicle>
+            {
+                Items = items,
+                TotalCount = totalCount,
+                Page = page,
+                PageSize = pageSize
+            };
+        }
+    }
+}

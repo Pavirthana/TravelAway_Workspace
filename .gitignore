@@ -1,7 +1,34 @@
-**/node_modules/
-**/.angular/
-**/dist/
-**/bin/
-**/obj/
+# Workspace environment / home directory files (non-project)
+/.android/
+/.bash_logout
+/.bashrc
+/.cache/
+/.config/
+/.dotnet/
+/.gemini/
+/.gradle/
+/.local/
+/.npm/
+/.nuget/
+/.profile
+/upload/
+
+# Build and dependency folders
+bin/
+obj/
+node_modules/
+dist/
+.angular/
+out-tsc/
+
+# IDE and OS files
 .vs/
+.vscode/
+.idea/
+*.suo
 *.user
+*.userosscache
+*.sln.docstates
+.DS_Store
+Thumbs.db
+*.log
