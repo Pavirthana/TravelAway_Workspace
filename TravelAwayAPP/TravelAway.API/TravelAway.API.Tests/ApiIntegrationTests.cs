@@ -75,6 +75,7 @@ namespace TravelAway.API.Tests
 
         [Theory]
         [InlineData("/api/bookings/me")]
+        [InlineData("/api/wishlist/me")]
         [InlineData("/api/Customer/1")]
         [InlineData("/api/Admin/hotels")]
         [InlineData("/api/Admin/customers")]

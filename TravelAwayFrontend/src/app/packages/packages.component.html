@@ -183,6 +183,15 @@
                 title="Compare up to 3 packages">
                 <i class="fa fa-balance-scale"></i> {{ isCompared(pack) ? 'Added' : 'Compare' }}
               </button>
+              <button
+                type="button"
+                class="wishlist-heart-btn"
+                [class.saved]="isSaved(pack)"
+                (click)="toggleWishlist(pack)"
+                [title]="isSaved(pack) ? 'Remove from Saved Trips' : 'Save to Wishlist'"
+                [attr.aria-label]="isSaved(pack) ? 'Remove from Saved Trips' : 'Save to Wishlist'">
+                <i class="fa" [ngClass]="isSaved(pack) ? 'fa-heart' : 'fa-heart-o'"></i>
+              </button>
             </div>
           </div>
         </div>

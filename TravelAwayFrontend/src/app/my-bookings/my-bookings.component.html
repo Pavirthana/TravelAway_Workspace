@@ -130,6 +130,16 @@
             <small class="text-muted">Booked {{ b.createdAt | date:'medium' }}</small>
             <div class="card-footer-actions">
               <button
+                *ngIf="canReview(b) && !hasReviewed(b)"
+                type="button"
+                class="btn btn-warning btn-sm"
+                (click)="openReviewModal(b)">
+                <i class="fa fa-star"></i> Write a Review
+              </button>
+              <span *ngIf="hasReviewed(b)" class="label label-success" style="padding: 6px 8px;">
+                <i class="fa fa-check"></i> Reviewed
+              </span>
+              <button
                 type="button"
                 class="btn btn-default btn-sm"
                 (click)="printItinerary(b)"
@@ -201,6 +211,84 @@
         {{ cancellingId !== null ? 'Cancelling...' : 'Yes, Cancel Booking' }}
       </button>
     </div>
+  </div>
+</div>
+
+<!-- Completed Trip Review Modal -->
+<div class="cancel-modal-backdrop" *ngIf="bookingToReview" (click)="closeReviewModal()" role="dialog" aria-modal="true" aria-labelledby="review-modal-title">
+  <div class="cancel-modal-card" (click)="$event.stopPropagation()">
+    <div class="cancel-modal-header">
+      <div class="cancel-modal-title-wrap">
+        <span class="cancel-icon-circle review-icon-circle"><i class="fa fa-star"></i></span>
+        <div>
+          <h4 id="review-modal-title">Review Your Trip</h4>
+          <small>{{ getBookingTitle(bookingToReview) }} &middot; {{ bookingToReview.itemType || bookingToReview.bookingType }}</small>
+        </div>
+      </div>
+      <button
+        type="button"
+        class="modal-close-btn"
+        (click)="closeReviewModal()"
+        [disabled]="isSubmittingReview"
+        aria-label="Close review modal">
+        &times;
+      </button>
+    </div>
+
+    <form (ngSubmit)="submitBookingReview()">
+      <div class="cancel-modal-body">
+        <div class="form-group">
+          <label>Your Rating</label>
+          <div class="modal-star-picker" (mouseleave)="reviewHoverRating = 0">
+            <button
+              type="button"
+              class="modal-star-btn"
+              *ngFor="let s of starScale"
+              (mouseenter)="reviewHoverRating = s"
+              (click)="reviewRating = s"
+              [attr.aria-label]="'Rate ' + s + ' out of 5'">
+              <i class="fa" [ngClass]="s <= (reviewHoverRating || reviewRating) ? 'fa-star' : 'fa-star-o'"></i>
+            </button>
+            <span class="modal-star-label">{{ reviewRating }} / 5</span>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 8px;">
+          <label for="bookingReviewComment">Your Review</label>
+          <textarea
+            id="bookingReviewComment"
+            name="reviewComment"
+            [(ngModel)]="reviewComment"
+            rows="3"
+            maxlength="1000"
+            class="form-control"
+            placeholder="Share highlights from your stay, package, or ride to help fellow travelers..."
+            [disabled]="isSubmittingReview"
+            required></textarea>
+        </div>
+
+        <div *ngIf="reviewError" class="alert alert-danger" style="padding: 8px 12px; margin-bottom: 0; font-size: 13px;">
+          <i class="fa fa-exclamation-circle"></i> {{ reviewError }}
+        </div>
+      </div>
+
+      <div class="cancel-modal-footer">
+        <button
+          type="button"
+          class="btn btn-default"
+          (click)="closeReviewModal()"
+          [disabled]="isSubmittingReview">
+          Cancel
+        </button>
+        <button
+          type="submit"
+          class="btn btn-primary"
+          [disabled]="isSubmittingReview">
+          <i class="fa" [ngClass]="isSubmittingReview ? 'fa-spinner fa-spin' : 'fa-paper-plane'"></i>
+          {{ isSubmittingReview ? 'Submitting...' : 'Submit Review' }}
+        </button>
+      </div>
+    </form>
   </div>
 </div>
 

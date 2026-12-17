@@ -7,6 +7,7 @@ import { CompareService, ICompareItem } from '../travelaway-services/compare-ser
 import { CustomerService } from '../travelaway-services/customer-service/customer.service';
 import { ItineraryPrintService } from '../travelaway-services/itinerary-print-service/itinerary-print.service';
 import { ToastService } from '../travelaway-services/toast-service/toast.service';
+import { WishlistService } from '../travelaway-services/wishlist-service/wishlist.service';
 import { IHotel, IHotelFilter } from '../travelaway-interfaces/customer-interface/hotel';
 import { IBooking } from '../travelaway-interfaces/customer-interface/booking';
 import {
@@ -67,6 +68,7 @@ export class ViewHotelComponent implements OnInit {
     private customerService: CustomerService,
     private itineraryPrintService: ItineraryPrintService,
     private toastService: ToastService,
+    private wishlistService: WishlistService,
     private route: ActivatedRoute,
     private router: Router
   ) { }
@@ -398,6 +400,20 @@ export class ViewHotelComponent implements OnInit {
         this.toastService.error(this.errorMsg, 'Delete Failed');
       }
     });
+  }
+
+  isSaved(hotel: IHotel): boolean {
+    return this.wishlistService.isSaved('Hotel', hotel.hotelId);
+  }
+
+  toggleWishlist(hotel: IHotel): void {
+    this.wishlistService.toggle('Hotel', hotel.hotelId, hotel.hotelName).subscribe();
+  }
+
+  onHotelRatingUpdated(event: { averageRating: number; reviewCount: number }): void {
+    if (this.selectedHotel && event.reviewCount > 0) {
+      this.selectedHotel.rating = Math.max(1, Math.min(5, Math.round(event.averageRating)));
+    }
   }
 
   private buildReturnUrl(): string {

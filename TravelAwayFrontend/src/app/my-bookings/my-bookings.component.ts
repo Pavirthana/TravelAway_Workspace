@@ -1,8 +1,10 @@
 import { Component, HostListener, OnInit } from '@angular/core';
 import { BookingService } from '../travelaway-services/booking-service/booking.service';
 import { ItineraryPrintService } from '../travelaway-services/itinerary-print-service/itinerary-print.service';
+import { ReviewService } from '../travelaway-services/review-service/review.service';
 import { ToastService } from '../travelaway-services/toast-service/toast.service';
 import { IBooking } from '../travelaway-interfaces/customer-interface/booking';
+import { ReviewItemType } from '../travelaway-interfaces/customer-interface/review';
 
 type BookingTab = 'upcoming' | 'past' | 'cancelled';
 
@@ -22,11 +24,22 @@ export class MyBookingsComponent implements OnInit {
   cancellingId: number | null = null;
   bookingToCancel: IBooking | null = null;
 
+  // Completed trip review modal state
+  bookingToReview: IBooking | null = null;
+  reviewRating: number = 5;
+  reviewHoverRating: number = 0;
+  reviewComment: string = '';
+  isSubmittingReview: boolean = false;
+  reviewError: string = '';
+  reviewedBookingIds = new Set<number>();
+
+  readonly starScale = [1, 2, 3, 4, 5];
   readonly skeletonItems = [1, 2];
 
   constructor(
     private bookingService: BookingService,
     private itineraryPrintService: ItineraryPrintService,
+    private reviewService: ReviewService,
     private toastService: ToastService
   ) { }
 
@@ -38,6 +51,8 @@ export class MyBookingsComponent implements OnInit {
   onEscapeKey(): void {
     if (this.bookingToCancel && this.cancellingId === null) {
       this.closeCancelModal();
+    } else if (this.bookingToReview && !this.isSubmittingReview) {
+      this.closeReviewModal();
     }
   }
 
@@ -138,8 +153,99 @@ export class MyBookingsComponent implements OnInit {
     this.itineraryPrintService.printItinerary(booking);
   }
 
+  canReview(booking: IBooking): boolean {
+    if (this.isCancelled(booking)) {
+      return false;
+    }
+    const status = (booking.status || '').toLowerCase();
+    return status === 'completed' || !this.isUpcoming(booking);
+  }
+
+  hasReviewed(booking: IBooking): boolean {
+    return this.reviewedBookingIds.has(booking.bookingId);
+  }
+
+  openReviewModal(booking: IBooking): void {
+    this.bookingToReview = booking;
+    this.reviewRating = 5;
+    this.reviewHoverRating = 0;
+    this.reviewComment = '';
+    this.reviewError = '';
+  }
+
+  closeReviewModal(): void {
+    if (this.isSubmittingReview) {
+      return;
+    }
+    this.bookingToReview = null;
+    this.reviewError = '';
+  }
+
+  submitBookingReview(): void {
+    if (!this.bookingToReview || this.isSubmittingReview) {
+      return;
+    }
+
+    const trimmed = this.reviewComment.trim();
+    if (!trimmed) {
+      this.reviewError = 'Please write a short comment about your experience.';
+      return;
+    }
+
+    const itemType = this.resolveReviewItemType(this.bookingToReview);
+    const itemId = this.resolveItemId(this.bookingToReview);
+    if (!itemType || !itemId) {
+      this.reviewError = 'Unable to determine the booked item to review.';
+      return;
+    }
+
+    const target = this.bookingToReview;
+    this.isSubmittingReview = true;
+    this.reviewError = '';
+
+    this.reviewService.submitReview({
+      itemType,
+      itemId,
+      rating: this.reviewRating,
+      comment: trimmed
+    }).subscribe({
+      next: () => {
+        this.isSubmittingReview = false;
+        this.reviewedBookingIds.add(target.bookingId);
+        this.bookingToReview = null;
+        this.toastService.success(
+          `Thank you for reviewing ${this.getBookingTitle(target)}!`,
+          'Review Submitted'
+        );
+      },
+      error: (err: Error) => {
+        this.isSubmittingReview = false;
+        this.reviewError = err.message || 'Unable to submit your review right now.';
+        this.toastService.error(this.reviewError, 'Review Failed');
+      }
+    });
+  }
+
   getBookingTitle(booking: IBooking): string {
     return booking.itemName || booking.packageName || booking.hotelName || booking.vehicleName || `Item #${booking.itemId}`;
+  }
+
+  private resolveReviewItemType(booking: IBooking): ReviewItemType | null {
+    const raw = (booking.itemType || booking.bookingType || '').trim().toLowerCase();
+    if (raw === 'hotel') {
+      return 'Hotel';
+    }
+    if (raw === 'package') {
+      return 'Package';
+    }
+    if (raw === 'vehicle') {
+      return 'Vehicle';
+    }
+    return null;
+  }
+
+  private resolveItemId(booking: IBooking): number {
+    return booking.itemId || booking.packageId || booking.hotelId || booking.vehicleId || 0;
   }
 
   private isCancelled(booking: IBooking): boolean {

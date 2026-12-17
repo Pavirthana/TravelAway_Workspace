@@ -458,6 +458,47 @@ namespace TravelAway.API.Migrations
                     b.ToTable("Packages");
                 });
 
+            modelBuilder.Entity("TravelAway.API.Models.Review", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Comment")
+                        .IsRequired()
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("CustomerId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ItemId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ItemType")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<int>("Rating")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CreatedAt");
+
+                    b.HasIndex("CustomerId");
+
+                    b.HasIndex("ItemType", "ItemId");
+
+                    b.ToTable("Reviews");
+                });
+
             modelBuilder.Entity("TravelAway.API.Models.Vehicle", b =>
                 {
                     b.Property<int>("VehicleId")
@@ -536,6 +577,38 @@ namespace TravelAway.API.Migrations
                     b.ToTable("Vehicles");
                 });
 
+            modelBuilder.Entity("TravelAway.API.Models.WishlistItem", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("CustomerId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ItemId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ItemType")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CustomerId");
+
+                    b.HasIndex("CustomerId", "ItemType", "ItemId")
+                        .IsUnique();
+
+                    b.ToTable("WishlistItems");
+                });
+
             modelBuilder.Entity("TravelAway.API.Models.Booking", b =>
                 {
                     b.HasOne("TravelAway.API.Models.Customer", "Customer")
@@ -566,6 +639,28 @@ namespace TravelAway.API.Migrations
                     b.Navigation("Package");
 
                     b.Navigation("Vehicle");
+                });
+
+            modelBuilder.Entity("TravelAway.API.Models.Review", b =>
+                {
+                    b.HasOne("TravelAway.API.Models.Customer", "Customer")
+                        .WithMany()
+                        .HasForeignKey("CustomerId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Customer");
+                });
+
+            modelBuilder.Entity("TravelAway.API.Models.WishlistItem", b =>
+                {
+                    b.HasOne("TravelAway.API.Models.Customer", "Customer")
+                        .WithMany()
+                        .HasForeignKey("CustomerId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Customer");
                 });
 
             modelBuilder.Entity("TravelAway.API.Models.Customer", b =>

@@ -202,6 +202,15 @@
                   <i class="fa fa-balance-scale"></i> {{ isCompared(v) ? 'Added' : 'Compare' }}
                 </button>
                 <button
+                  type="button"
+                  class="wishlist-heart-btn"
+                  [class.saved]="isSaved(v)"
+                  (click)="toggleWishlist(v)"
+                  [title]="isSaved(v) ? 'Remove from Saved Trips' : 'Save to Wishlist'"
+                  [attr.aria-label]="isSaved(v) ? 'Remove from Saved Trips' : 'Save to Wishlist'">
+                  <i class="fa" [ngClass]="isSaved(v) ? 'fa-heart' : 'fa-heart-o'"></i>
+                </button>
+                <button
                   *ngIf="isAdmin"
                   type="button"
                   class="btn btn-danger btn-sm"
@@ -220,6 +229,15 @@
           <span>Page {{ page }} of {{ totalPages }}</span>
           <button type="button" class="btn btn-default btn-sm" (click)="goToPage(page + 1)" [disabled]="page >= totalPages">Next &raquo;</button>
         </div>
+
+        <!-- Reviews & Ratings for Selected Vehicle -->
+        <app-reviews-section
+          *ngIf="selectedVehicle"
+          itemType="Vehicle"
+          [itemId]="selectedVehicle.vehicleId"
+          [itemName]="selectedVehicle.vehicleName"
+          (ratingUpdated)="onVehicleRatingUpdated($event)">
+        </app-reviews-section>
       </div>
     </div>
 
@@ -233,9 +251,19 @@
         </div>
 
         <div *ngIf="selectedVehicle">
-          <div class="selected-banner">
-            <strong>{{ selectedVehicle.vehicleName }}</strong>
-            <small>{{ selectedVehicle.vehicleType }} &middot; {{ selectedVehicle.seatingCapacity || 4 }} Seats &middot; {{ selectedVehicle.rating || 4.5 }}★</small>
+          <div class="selected-banner" style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+            <div>
+              <strong>{{ selectedVehicle.vehicleName }}</strong>
+              <small style="display: block;">{{ selectedVehicle.vehicleType }} &middot; {{ selectedVehicle.seatingCapacity || 4 }} Seats &middot; {{ selectedVehicle.rating || 4.5 }}★</small>
+            </div>
+            <button
+              type="button"
+              class="wishlist-heart-btn"
+              [class.saved]="isSaved(selectedVehicle)"
+              (click)="toggleWishlist(selectedVehicle)"
+              [title]="isSaved(selectedVehicle) ? 'Saved' : 'Save Vehicle'">
+              <i class="fa" [ngClass]="isSaved(selectedVehicle) ? 'fa-heart' : 'fa-heart-o'"></i>
+            </button>
           </div>
 
           <div *ngIf="confirmedBooking" class="alert alert-success">

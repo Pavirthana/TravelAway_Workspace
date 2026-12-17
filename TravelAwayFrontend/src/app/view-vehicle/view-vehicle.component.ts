@@ -7,6 +7,7 @@ import { CompareService, ICompareItem } from '../travelaway-services/compare-ser
 import { CustomerService } from '../travelaway-services/customer-service/customer.service';
 import { ItineraryPrintService } from '../travelaway-services/itinerary-print-service/itinerary-print.service';
 import { ToastService } from '../travelaway-services/toast-service/toast.service';
+import { WishlistService } from '../travelaway-services/wishlist-service/wishlist.service';
 import { IVehicle, IVehicleFilter } from '../travelaway-interfaces/customer-interface/vehicle';
 import { IBooking } from '../travelaway-interfaces/customer-interface/booking';
 import {
@@ -74,6 +75,7 @@ export class ViewVehicleComponent implements OnInit {
     private customerService: CustomerService,
     private itineraryPrintService: ItineraryPrintService,
     private toastService: ToastService,
+    private wishlistService: WishlistService,
     private route: ActivatedRoute,
     private router: Router
   ) { }
@@ -420,6 +422,20 @@ export class ViewVehicleComponent implements OnInit {
         this.toastService.error(this.errorMsg, 'Delete Failed');
       }
     });
+  }
+
+  isSaved(vehicle: IVehicle): boolean {
+    return this.wishlistService.isSaved('Vehicle', vehicle.vehicleId);
+  }
+
+  toggleWishlist(vehicle: IVehicle): void {
+    this.wishlistService.toggle('Vehicle', vehicle.vehicleId, vehicle.vehicleName).subscribe();
+  }
+
+  onVehicleRatingUpdated(event: { averageRating: number; reviewCount: number }): void {
+    if (this.selectedVehicle && event.reviewCount > 0) {
+      this.selectedVehicle.rating = event.averageRating;
+    }
   }
 
   private buildReturnUrl(): string {

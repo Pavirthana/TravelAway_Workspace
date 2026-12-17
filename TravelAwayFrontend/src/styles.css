@@ -80,3 +80,68 @@ body {
   position: sticky;
   top: 72px;
 }
+
+/* Shared Wishlist Heart Toggle Button */
+.wishlist-heart-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border-radius: 20px;
+  border: 1px solid #d5dbdb;
+  background: #ffffff;
+  color: #5d6d7e;
+  padding: 5px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.wishlist-heart-btn:hover {
+  border-color: #e74c3c;
+  color: #e74c3c;
+  transform: translateY(-1px);
+}
+
+.wishlist-heart-btn.saved {
+  background: #fdedec;
+  border-color: #e74c3c;
+  color: #c0392b;
+}
+
+.wishlist-heart-btn.saved i {
+  color: #e74c3c;
+}
+
+/* Shared Review Modal Star Picker */
+.review-icon-circle {
+  background: #fef5e7 !important;
+  color: #f39c12 !important;
+}
+
+.modal-star-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.modal-star-btn {
+  border: none;
+  background: transparent;
+  padding: 2px;
+  font-size: 24px;
+  color: #f39c12;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.modal-star-btn:hover {
+  transform: scale(1.1);
+}
+
+.modal-star-label {
+  margin-left: 6px;
+  font-weight: 700;
+  color: #2c3e50;
+}

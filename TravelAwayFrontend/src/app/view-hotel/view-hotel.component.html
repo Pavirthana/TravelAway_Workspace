@@ -202,6 +202,15 @@
                   <i class="fa fa-balance-scale"></i> {{ isCompared(h) ? 'Added' : 'Compare' }}
                 </button>
                 <button
+                  type="button"
+                  class="wishlist-heart-btn"
+                  [class.saved]="isSaved(h)"
+                  (click)="toggleWishlist(h)"
+                  [title]="isSaved(h) ? 'Remove from Saved Trips' : 'Save to Wishlist'"
+                  [attr.aria-label]="isSaved(h) ? 'Remove from Saved Trips' : 'Save to Wishlist'">
+                  <i class="fa" [ngClass]="isSaved(h) ? 'fa-heart' : 'fa-heart-o'"></i>
+                </button>
+                <button
                   *ngIf="isAdmin"
                   type="button"
                   class="btn btn-danger btn-sm"
@@ -220,6 +229,15 @@
           <span>Page {{ page }} of {{ totalPages }}</span>
           <button type="button" class="btn btn-default btn-sm" (click)="goToPage(page + 1)" [disabled]="page >= totalPages">Next &raquo;</button>
         </div>
+
+        <!-- Reviews & Ratings for Selected Hotel -->
+        <app-reviews-section
+          *ngIf="selectedHotel"
+          itemType="Hotel"
+          [itemId]="selectedHotel.hotelId"
+          [itemName]="selectedHotel.hotelName"
+          (ratingUpdated)="onHotelRatingUpdated($event)">
+        </app-reviews-section>
       </div>
     </div>
 
@@ -233,9 +251,19 @@
         </div>
 
         <div *ngIf="selectedHotel">
-          <div class="selected-banner">
-            <strong>{{ selectedHotel.hotelName }}</strong>
-            <small><i class="fa fa-map-marker"></i> {{ selectedHotel.city }} &middot; {{ selectedHotel.rating }}★</small>
+          <div class="selected-banner" style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+            <div>
+              <strong>{{ selectedHotel.hotelName }}</strong>
+              <small style="display: block;"><i class="fa fa-map-marker"></i> {{ selectedHotel.city }} &middot; {{ selectedHotel.rating }}★</small>
+            </div>
+            <button
+              type="button"
+              class="wishlist-heart-btn"
+              [class.saved]="isSaved(selectedHotel)"
+              (click)="toggleWishlist(selectedHotel)"
+              [title]="isSaved(selectedHotel) ? 'Saved' : 'Save Hotel'">
+              <i class="fa" [ngClass]="isSaved(selectedHotel) ? 'fa-heart' : 'fa-heart-o'"></i>
+            </button>
           </div>
 
           <div *ngIf="confirmedBooking" class="alert alert-success">

@@ -3,6 +3,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { CustomerService } from '../travelaway-services/customer-service/customer.service';
 import { CompareService, ICompareItem } from '../travelaway-services/compare-service/compare.service';
 import { ToastService } from '../travelaway-services/toast-service/toast.service';
+import { WishlistService } from '../travelaway-services/wishlist-service/wishlist.service';
 import { IPackageFilter, IPackages } from '../travelaway-interfaces/customer-interface/packages';
 import {
   addDaysIsoDate,
@@ -48,6 +49,7 @@ export class PackagesComponent implements OnInit {
     private customerService: CustomerService,
     private compareService: CompareService,
     private toastService: ToastService,
+    private wishlistService: WishlistService,
     private route: ActivatedRoute,
     private router: Router
   ) { }
@@ -221,6 +223,14 @@ export class PackagesComponent implements OnInit {
     } else {
       this.toastService.success(`Added "${pack.packageName}" to side-by-side compare.`, 'Compare Added', 2600);
     }
+  }
+
+  isSaved(pack: IPackages): boolean {
+    return this.wishlistService.isSaved('Package', pack.packageId);
+  }
+
+  toggleWishlist(pack: IPackages): void {
+    this.wishlistService.toggle('Package', pack.packageId, pack.packageName).subscribe();
   }
 
   openPackageFromCompare(item: ICompareItem): void {

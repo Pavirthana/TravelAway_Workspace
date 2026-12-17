@@ -9,6 +9,7 @@ import {
   ICurrencyOption
 } from '../travelaway-services/currency-service/currency.service';
 import { ToastService } from '../travelaway-services/toast-service/toast.service';
+import { WishlistService } from '../travelaway-services/wishlist-service/wishlist.service';
 import { IAuthSession } from '../travelaway-interfaces/customer-interface/customer';
 
 @Component({
@@ -23,6 +24,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
   normal: boolean = true;
   userDisplayName: string = '';
   isMenuOpen: boolean = false;
+  savedCount: number = 0;
 
   selectedCurrency: CurrencyCode = 'INR';
   readonly currencies: readonly ICurrencyOption[];
@@ -33,6 +35,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
     private authService: AuthService,
     private currencyService: CurrencyService,
     private toastService: ToastService,
+    private wishlistService: WishlistService,
     private router: Router
   ) {
     this.currencies = this.currencyService.currencies;
@@ -47,6 +50,12 @@ export class HeaderComponent implements OnInit, OnDestroy {
     this.subscriptions.add(
       this.currencyService.currency$.subscribe(option => {
         this.selectedCurrency = option.code;
+      })
+    );
+
+    this.subscriptions.add(
+      this.wishlistService.count$.subscribe(count => {
+        this.savedCount = count;
       })
     );
 

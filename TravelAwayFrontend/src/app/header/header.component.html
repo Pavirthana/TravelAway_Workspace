@@ -71,7 +71,13 @@
           <span class="user-name">{{ userDisplayName }}</span>
         </li>
 
-        <!-- Customer Profile & Bookings -->
+        <!-- Customer Saved, Bookings & Profile -->
+        <li *ngIf="customer" routerLinkActive="active">
+          <a routerLink="/saved">
+            <i class="fa fa-heart text-danger"></i> Saved
+            <span class="badge" *ngIf="savedCount > 0" style="background-color: #e74c3c; margin-left: 3px;">{{ savedCount }}</span>
+          </a>
+        </li>
         <li *ngIf="customer" routerLinkActive="active">
           <a routerLink="/my-bookings"><i class="fa fa-ticket"></i> My Bookings</a>
         </li>

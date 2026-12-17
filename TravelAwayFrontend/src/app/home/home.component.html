@@ -225,9 +225,19 @@
       <div class="col-md-4 col-sm-6" *ngFor="let pack of featuredPackages" style="margin-bottom: 25px;">
         <div class="panel panel-default pkg-card">
           <div class="pkg-banner">
-            <span class="label" [ngClass]="pack.packageType === 'International' ? 'label-warning' : 'label-info'">
-              {{ pack.packageType }}
-            </span>
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px;">
+              <span class="label" [ngClass]="pack.packageType === 'International' ? 'label-warning' : 'label-info'">
+                {{ pack.packageType }}
+              </span>
+              <button
+                type="button"
+                class="wishlist-heart-btn"
+                [class.saved]="isPackageSaved(pack.packageId)"
+                (click)="toggleSavePackage(pack, $event)"
+                [attr.aria-label]="isPackageSaved(pack.packageId) ? 'Remove from saved trips' : 'Save package'">
+                <i class="fa" [ngClass]="isPackageSaved(pack.packageId) ? 'fa-heart' : 'fa-heart-o'"></i>
+              </button>
+            </div>
             <h4>{{ pack.packageName }}</h4>
             <small><i class="fa fa-map-marker"></i> {{ pack.destination || pack.placesToVisit }}</small>
           </div>

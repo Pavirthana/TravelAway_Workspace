@@ -5,6 +5,7 @@ import { BookingService } from '../travelaway-services/booking-service/booking.s
 import { CustomerService } from '../travelaway-services/customer-service/customer.service';
 import { ItineraryPrintService } from '../travelaway-services/itinerary-print-service/itinerary-print.service';
 import { ToastService } from '../travelaway-services/toast-service/toast.service';
+import { WishlistService } from '../travelaway-services/wishlist-service/wishlist.service';
 import { IPackages } from '../travelaway-interfaces/customer-interface/packages';
 import { IBooking } from '../travelaway-interfaces/customer-interface/booking';
 import {
@@ -47,6 +48,7 @@ export class PackageDetailsComponent implements OnInit {
     private customerService: CustomerService,
     private itineraryPrintService: ItineraryPrintService,
     private toastService: ToastService,
+    private wishlistService: WishlistService,
     private router: Router
   ) { }
 
@@ -251,6 +253,23 @@ export class PackageDetailsComponent implements OnInit {
       3500
     );
     this.router.navigate(['/login'], { queryParams: { returnUrl } });
+  }
+
+  isSaved(): boolean {
+    return this.package ? this.wishlistService.isSaved('Package', this.package.packageId) : false;
+  }
+
+  toggleWishlist(): void {
+    if (!this.package) {
+      return;
+    }
+    this.wishlistService.toggle('Package', this.package.packageId, this.package.packageName).subscribe();
+  }
+
+  onRatingUpdated(event: { averageRating: number; reviewCount: number }): void {
+    if (this.package && event.reviewCount > 0) {
+      this.package.rating = event.averageRating;
+    }
   }
 
   private buildReturnUrl(): string {

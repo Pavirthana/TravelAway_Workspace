@@ -7,6 +7,7 @@ import {
   RecentSearchTab
 } from '../travelaway-services/recent-search-service/recent-search.service';
 import { ToastService } from '../travelaway-services/toast-service/toast.service';
+import { WishlistService } from '../travelaway-services/wishlist-service/wishlist.service';
 import { IPackages } from '../travelaway-interfaces/customer-interface/packages';
 import {
   addDaysIsoDate,
@@ -47,6 +48,7 @@ export class HomeComponent implements OnInit {
     private customerService: CustomerService,
     private recentSearchService: RecentSearchService,
     private toastService: ToastService,
+    private wishlistService: WishlistService,
     private router: Router
   ) { }
 
@@ -188,6 +190,17 @@ export class HomeComponent implements OnInit {
 
   getEstimatedTotal(pack: IPackages): number {
     return (pack.price || 0) * Math.max(1, this.guests || 1);
+  }
+
+  isPackageSaved(packageId: number): boolean {
+    return this.wishlistService.isSaved('Package', packageId);
+  }
+
+  toggleSavePackage(pack: IPackages, event: Event): void {
+    event.stopPropagation();
+    this.wishlistService.toggle('Package', pack.packageId, pack.packageName).subscribe({
+      error: () => { /* toast handled in service */ }
+    });
   }
 
   private navigateWithSearch(

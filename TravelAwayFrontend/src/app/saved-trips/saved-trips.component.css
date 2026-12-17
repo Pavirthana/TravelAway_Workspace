@@ -1,0 +1,124 @@
+.saved-page {
+  margin-top: 35px;
+  margin-bottom: 50px;
+  min-height: 72vh;
+}
+
+.page-header-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.page-header-bar h1 {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 700;
+  color: #2c3e50;
+}
+
+.page-header-bar p {
+  margin: 4px 0 0;
+  color: #7f8c8d;
+}
+
+.header-links {
+  display: flex;
+  gap: 8px;
+}
+
+.filter-bar {
+  background: #fff;
+  padding: 14px 18px;
+  border-radius: 10px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+  margin-bottom: 24px;
+}
+
+.saved-tabs > li > a {
+  font-weight: 600;
+  color: #34495e;
+  border-radius: 6px;
+}
+
+.saved-tabs > li.active > a {
+  background-color: #2c3e50;
+  color: #fff;
+}
+
+.state-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 45px 25px;
+  text-align: center;
+  color: #7f8c8d;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.error-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.saved-card {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #e2e6ea;
+}
+
+.saved-banner {
+  background: linear-gradient(135deg, #1a252f, #34495e);
+  color: #fff;
+  padding: 18px;
+  border-bottom: 3px solid #e74c3c;
+}
+
+.banner-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.rating-pill {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  padding: 2px 9px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #f9e79f;
+}
+
+.saved-banner h4 {
+  margin: 10px 0 4px;
+  font-weight: 700;
+}
+
+.saved-price {
+  font-size: 20px;
+  color: #e74c3c;
+  margin-bottom: 4px;
+}
+
+.saved-price small {
+  font-size: 12px;
+  margin-left: 4px;
+}
+
+.saved-date {
+  display: block;
+  margin-bottom: 14px;
+}
+
+.saved-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid #eef1f4;
+}
