@@ -1,6 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { Subscription } from 'rxjs';
+import { finalize } from 'rxjs/operators';
 import { CustomerService } from '../travelaway-services/customer-service/customer.service';
+import { PwaService } from '../travelaway-services/pwa-service/pwa.service';
 import {
   IRecentSearch,
   RecentSearchService,
@@ -22,7 +25,7 @@ import {
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.css']
 })
-export class HomeComponent implements OnInit {
+export class HomeComponent implements OnInit, OnDestroy {
   activeTab: RecentSearchTab = 'packages';
 
   // Unified real-life travel search inputs
@@ -42,10 +45,12 @@ export class HomeComponent implements OnInit {
   isLoadingFeatured: boolean = false;
   featuredError: string = '';
 
-  readonly quickDestinations: string[] = ['Goa', 'Swiss Alps', 'Paris', 'Kerala'];
+  readonly quickDestinations: string[] = ['Phu Quoc', 'Cebu', 'Seoul', 'Hosur', 'Goa', 'Swiss Alps'];
+  private readonly sub = new Subscription();
 
   constructor(
     private customerService: CustomerService,
+    private pwaService: PwaService,
     private recentSearchService: RecentSearchService,
     private toastService: ToastService,
     private wishlistService: WishlistService,
@@ -57,6 +62,11 @@ export class HomeComponent implements OnInit {
     this.endDate = addDaysIsoDate(this.minDate, 11);
     this.recentSearches = this.recentSearchService.getAll();
     this.loadFeaturedPackages();
+    this.sub.add(this.pwaService.retryLiveRequested$.subscribe(() => this.loadFeaturedPackages()));
+  }
+
+  ngOnDestroy(): void {
+    this.sub.unsubscribe();
   }
 
   get minEndDate(): string {
@@ -175,17 +185,17 @@ export class HomeComponent implements OnInit {
     this.isLoadingFeatured = true;
     this.featuredError = '';
 
-    this.customerService.searchPackages({ page: 1, pageSize: 3, sortBy: 'rating', sortDescending: true }).subscribe({
-      next: (paged) => {
-        this.featuredPackages = paged.items || [];
-        this.isLoadingFeatured = false;
-      },
-      error: (err: Error) => {
-        this.featuredPackages = [];
-        this.featuredError = err.message || 'Unable to load featured packages right now.';
-        this.isLoadingFeatured = false;
-      }
-    });
+    this.customerService.searchPackages({ page: 1, pageSize: 3, sortBy: 'rating', sortDescending: true })
+      .pipe(finalize(() => (this.isLoadingFeatured = false)))
+      .subscribe({
+        next: (paged) => {
+          this.featuredPackages = paged.items || [];
+        },
+        error: (err: Error) => {
+          this.featuredPackages = [];
+          this.featuredError = err.message || 'Unable to load featured packages right now.';
+        }
+      });
   }
 
   getEstimatedTotal(pack: IPackages): number {

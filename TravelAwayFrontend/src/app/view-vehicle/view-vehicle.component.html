@@ -3,13 +3,13 @@
 <div class="container vehicles-page">
   <div class="page-header-bar">
     <div>
-      <h1><i class="fa fa-car text-primary"></i> Rental Fleet &amp; Transit</h1>
-      <p>Compare up to 3 vehicles side-by-side and calculate instant {{ rentalDays }}-day or usage-based rentals</p>
+      <h1><i class="fa fa-plane text-primary"></i> All Transport &mdash; Plane to Cycle</h1>
+      <p>Flights, High-Speed Trains, Buses, Ferries, Private SUVs, Vans, Airport Taxis, Scooters, E-Bikes &amp; Bicycles</p>
     </div>
     <div class="header-actions">
-      <span class="badge result-badge" *ngIf="!isLoading">{{ totalCount }} Vehicles</span>
+      <span class="badge result-badge" *ngIf="!isLoading">{{ totalCount }} Options</span>
       <a *ngIf="isAdmin" routerLink="/addVehicle" class="btn btn-success">
-        <i class="fa fa-plus-circle"></i> Add Vehicle
+        <i class="fa fa-plus-circle"></i> Add Transport
       </a>
     </div>
   </div>
@@ -19,45 +19,37 @@
     <form (ngSubmit)="searchVehicles(true)">
       <div class="row">
         <div class="col-md-3 col-sm-6 form-group">
-          <label>Search / Model</label>
-          <input type="text" name="searchTerm" [(ngModel)]="searchTerm" class="form-control" placeholder="e.g. Innova, Himalayan">
+          <label>Search / Route / Carrier</label>
+          <input type="text" name="searchTerm" [(ngModel)]="searchTerm" class="form-control" placeholder="ICN, PQC, KTX, OceanJet, E-Bike...">
         </div>
 
-        <div class="col-md-2 col-sm-6 form-group">
-          <label>Category</label>
-          <select name="vehicleType" [(ngModel)]="vehicleType" class="form-control">
-            <option value="">All Types</option>
-            <option value="Two-Wheeler">Two-Wheeler</option>
-            <option value="Four-Wheeler">Four-Wheeler</option>
-            <option value="SUV">SUV</option>
-            <option value="Mini-Bus">Mini-Bus</option>
+        <div class="col-md-3 col-sm-6 form-group">
+          <label>Transport Mode</label>
+          <select name="vehicleType" [(ngModel)]="vehicleType" (change)="searchVehicles(true)" class="form-control">
+            <option value="">All 10 Modes (Plane &rarr; Cycle)</option>
+            <option *ngFor="let t of transportTypes" [value]="t">{{ t }}</option>
           </select>
         </div>
 
         <div class="col-md-2 col-sm-6 form-group">
-          <label>City</label>
-          <input type="text" name="city" [(ngModel)]="city" class="form-control" placeholder="Any city">
+          <label>City / Hub</label>
+          <input type="text" name="city" [(ngModel)]="city" class="form-control" placeholder="Seoul, Cebu, Goa">
         </div>
 
         <div class="col-md-2 col-sm-6 form-group">
-          <label>Min Daily (₹)</label>
-          <input type="number" name="minPrice" [(ngModel)]="minPrice" min="0" class="form-control" placeholder="0">
-        </div>
-
-        <div class="col-md-2 col-sm-6 form-group">
-          <label>Max Daily (₹)</label>
+          <label>Max Price (₹)</label>
           <input type="number" name="maxPrice" [(ngModel)]="maxPrice" min="0" class="form-control" placeholder="Any">
         </div>
 
-        <div class="col-md-1 col-sm-6 form-group">
-          <label>Seats</label>
-          <input type="number" name="minSeats" [(ngModel)]="minSeats" min="1" max="60" class="form-control" placeholder="1">
+        <div class="col-md-2 col-sm-6 form-group">
+          <label>Min Seats</label>
+          <input type="number" name="minSeats" [(ngModel)]="minSeats" min="1" max="200" class="form-control" placeholder="1">
         </div>
       </div>
 
       <div class="row">
         <div class="col-md-2 col-sm-6 form-group">
-          <label>Pickup Date</label>
+          <label>Departure / Pickup</label>
           <input
             type="date"
             name="pickupDate"
@@ -79,22 +71,22 @@
         </div>
 
         <div class="col-md-2 col-sm-6 form-group">
-          <label>Driver</label>
+          <label>Operator / Drive</label>
           <select name="driverFilter" [(ngModel)]="driverFilter" class="form-control">
             <option value="">Any</option>
-            <option value="true">With Driver</option>
-            <option value="false">Self-Drive</option>
+            <option value="true">Operated / With Driver</option>
+            <option value="false">Self-Drive / Self-Ride</option>
           </select>
         </div>
 
         <div class="col-md-3 col-sm-6 form-group">
           <label>Sort By</label>
           <select name="sortBy" [(ngModel)]="sortBy" (change)="searchVehicles(true)" class="form-control">
-            <option value="price_asc">Daily Rate: Low to High</option>
-            <option value="price_desc">Daily Rate: High to Low</option>
+            <option value="price_asc">Price: Low to High</option>
+            <option value="price_desc">Price: High to Low</option>
             <option value="rating_desc">Rating: Highest First</option>
             <option value="seats_desc">Seating Capacity: Most First</option>
-            <option value="name">Model Name</option>
+            <option value="name">Name</option>
           </select>
         </div>
 
@@ -109,6 +101,11 @@
             </button>
           </div>
         </div>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:12px; padding-top:4px; font-size:12px;">
+        <label class="checkbox-inline"><input type="checkbox" name="directOnly" [(ngModel)]="directOnly" (change)="searchVehicles(true)"> Non-Stop / Direct Only</label>
+        <label class="checkbox-inline"><input type="checkbox" name="gearOnly" [(ngModel)]="gearIncludedOnly" (change)="searchVehicles(true)"> Helmet / Gear Included</label>
       </div>
     </form>
 
@@ -135,15 +132,15 @@
 
       <!-- Empty State -->
       <div *ngIf="!isLoading && !errorMsg && vehicles.length === 0" class="state-card">
-        <i class="fa fa-car fa-3x text-muted"></i>
-        <h4>No matching vehicles available</h4>
-        <p>Try adjusting dates, seating requirements, or vehicle category filters.</p>
+        <i class="fa fa-plane fa-3x text-muted"></i>
+        <h4>No matching transport options available</h4>
+        <p>Try adjusting dates, seating requirements, or transport mode filters.</p>
         <button type="button" class="btn btn-primary" (click)="resetFilters()">
           <i class="fa fa-undo"></i> Reset Filters
         </button>
       </div>
 
-      <!-- Vehicle Cards -->
+      <!-- Transport Cards -->
       <div *ngIf="!isLoading && !errorMsg && vehicles.length > 0">
         <div
           class="panel panel-default vehicle-card"
@@ -155,11 +152,18 @@
               <div class="top-badges">
                 <span class="label label-info">{{ v.vehicleType }}</span>
                 <span class="label" [ngClass]="v.driverIncluded !== false ? 'label-success' : 'label-default'">
-                  {{ v.driverIncluded !== false ? 'With Driver' : 'Self-Drive' }}
+                  {{ v.driverIncluded !== false ? 'Operated / Driver' : 'Self-Ride / Drive' }}
                 </span>
+                <span class="label label-warning" *ngIf="v.seatClass">{{ v.seatClass }}</span>
+                <span class="label label-primary" *ngIf="v.gearIncluded">Gear Included</span>
               </div>
               <h3>{{ v.vehicleName }}</h3>
-              <small *ngIf="v.city"><i class="fa fa-map-marker"></i> {{ v.city }}</small>
+              <small *ngIf="v.origin && v.destination">
+                <i class="fa fa-exchange"></i> {{ v.origin }} &rarr; {{ v.destination }}
+                <span *ngIf="v.durationMinutes"> &middot; <i class="fa fa-clock-o"></i> {{ formatDuration(v.durationMinutes) }}</span>
+                <span *ngIf="v.stops !== undefined"> &middot; {{ v.stops === 0 ? 'Direct' : (v.stops + ' stop(s)') }}</span>
+              </small>
+              <small *ngIf="!(v.origin && v.destination) && v.city"><i class="fa fa-map-marker"></i> {{ v.city }}</small>
             </div>
             <div class="rating-pill">
               <i class="fa fa-star"></i> {{ v.rating || 4.5 }}
@@ -169,15 +173,14 @@
           <div class="panel-body">
             <div class="vehicle-specs">
               <span><i class="fa fa-users"></i> {{ v.seatingCapacity || 4 }} Seats</span>
+              <span *ngIf="v.baggageAllowance"><i class="fa fa-briefcase"></i> {{ v.baggageAllowance }}</span>
               <span *ngIf="v.fuelType"><i class="fa fa-tint"></i> {{ v.fuelType }}</span>
-              <span *ngIf="v.transmission"><i class="fa fa-cog"></i> {{ v.transmission }}</span>
-              <span><i class="fa fa-clock-o"></i> {{ v.ratePerHour | travelPrice }}/hr</span>
-              <span><i class="fa fa-road"></i> {{ v.ratePerKm | travelPrice }}/km</span>
+              <span *ngIf="v.instantConfirmation !== false" class="text-success"><i class="fa fa-bolt"></i> Instant Confirm</span>
             </div>
 
             <div class="vehicle-card-bottom">
               <div>
-                <small class="text-muted">{{ getDailyRate(v) | travelPrice }} / day</small>
+                <small class="text-muted">{{ getDailyRate(v) | travelPrice }} {{ v.pricingUnit || '/ day' }}</small>
                 <div class="card-total">
                   {{ getRentalTotal(v) | travelPrice }}
                   <small>{{ billingMode === 'daily' ? (rentalDays + 'd') : (estimatedHours + 'h + ' + estimatedKm + 'km') }} (incl. fees &amp; tax)</small>
@@ -190,16 +193,23 @@
                   class="btn"
                   [ngClass]="selectedVehicle?.vehicleId === v.vehicleId ? 'btn-success' : 'btn-primary'"
                   (click)="selectVehicleForBooking(v)">
-                  <i class="fa" [ngClass]="selectedVehicle?.vehicleId === v.vehicleId ? 'fa-check' : 'fa-key'"></i>
-                  {{ selectedVehicle?.vehicleId === v.vehicleId ? 'Selected' : 'Select Vehicle' }}
+                  <i class="fa" [ngClass]="selectedVehicle?.vehicleId === v.vehicleId ? 'fa-check' : 'fa-ticket'"></i>
+                  {{ selectedVehicle?.vehicleId === v.vehicleId ? 'Selected' : 'Select' }}
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-default"
+                  (click)="addToTripCart(v)"
+                  title="Add transport leg to Unified Trip Cart">
+                  <i class="fa fa-cart-plus"></i>
                 </button>
                 <button
                   type="button"
                   class="btn"
                   [ngClass]="isCompared(v) ? 'btn-warning' : 'btn-default'"
                   (click)="toggleCompare(v)"
-                  title="Compare up to 3 vehicles">
-                  <i class="fa fa-balance-scale"></i> {{ isCompared(v) ? 'Added' : 'Compare' }}
+                  title="Compare up to 3 transport options">
+                  <i class="fa fa-balance-scale"></i>
                 </button>
                 <button
                   type="button"

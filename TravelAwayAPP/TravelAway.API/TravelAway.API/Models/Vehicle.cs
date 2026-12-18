@@ -59,6 +59,32 @@ namespace TravelAway.API.Models
 
         public bool DriverIncluded { get; set; } = true;
 
+        [MaxLength(150)]
+        public string? Origin { get; set; }
+
+        [MaxLength(150)]
+        public string? Destination { get; set; }
+
+        [Range(0, 20000)]
+        public int? DurationMinutes { get; set; }
+
+        [Range(0, 10)]
+        public int Stops { get; set; }
+
+        [MaxLength(150)]
+        public string? BaggageAllowance { get; set; }
+
+        [MaxLength(60)]
+        public string? SeatClass { get; set; }
+
+        [Required]
+        [MaxLength(30)]
+        public string PricingUnit { get; set; } = "per day";
+
+        public bool GearIncluded { get; set; }
+
+        public bool InstantConfirmation { get; set; } = true;
+
         [MaxLength(500)]
         public string? ImageUrl { get; set; }
 

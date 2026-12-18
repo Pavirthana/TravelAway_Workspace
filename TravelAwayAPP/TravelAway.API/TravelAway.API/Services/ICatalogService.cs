@@ -62,5 +62,17 @@ namespace TravelAway.API.Services
         Task<ServiceResult<VehicleDto>> GetVehicleByIdAsync(
             int id,
             CancellationToken cancellationToken = default);
+
+        Task<ServiceResult<PagedResultDto<UnifiedCatalogItemDto>>> SearchUnifiedCatalogAsync(
+            UnifiedCatalogSearchFilterDto filter,
+            CancellationToken cancellationToken = default);
+
+        Task<ServiceResult<UnifiedCatalogItemDto>> GetUnifiedItemByIdAsync(
+            string vertical,
+            int id,
+            CancellationToken cancellationToken = default);
+
+        Task<CatalogFacetsDto> GetCatalogFacetsAsync(
+            CancellationToken cancellationToken = default);
     }
 }

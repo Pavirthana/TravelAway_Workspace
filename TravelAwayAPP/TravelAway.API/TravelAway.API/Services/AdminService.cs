@@ -69,6 +69,17 @@ namespace TravelAway.API.Services
                 ImageUrl = dto.ImageUrl?.Trim(),
                 MaxGuestsPerRoom = dto.MaxGuestsPerRoom,
                 AvailableRooms = dto.AvailableRooms,
+                PropertyType = string.IsNullOrWhiteSpace(dto.PropertyType) ? "Hotel" : dto.PropertyType.Trim(),
+                GuestReviewScore = dto.GuestReviewScore,
+                FreeCancellation = dto.FreeCancellation,
+                PayAtProperty = dto.PayAtProperty,
+                BreakfastIncluded = dto.BreakfastIncluded,
+                HasWifi = dto.HasWifi,
+                HasPool = dto.HasPool,
+                BeachAccess = dto.BeachAccess,
+                FamilyRooms = dto.FamilyRooms,
+                PetFriendly = dto.PetFriendly,
+                RoomOptions = dto.RoomOptions?.Trim(),
                 IsAvailable = dto.IsAvailable,
                 CreatedAt = DateTime.UtcNow
             };
@@ -108,6 +119,17 @@ namespace TravelAway.API.Services
             existing.ImageUrl = dto.ImageUrl?.Trim();
             existing.MaxGuestsPerRoom = dto.MaxGuestsPerRoom;
             existing.AvailableRooms = dto.AvailableRooms;
+            existing.PropertyType = string.IsNullOrWhiteSpace(dto.PropertyType) ? "Hotel" : dto.PropertyType.Trim();
+            existing.GuestReviewScore = dto.GuestReviewScore;
+            existing.FreeCancellation = dto.FreeCancellation;
+            existing.PayAtProperty = dto.PayAtProperty;
+            existing.BreakfastIncluded = dto.BreakfastIncluded;
+            existing.HasWifi = dto.HasWifi;
+            existing.HasPool = dto.HasPool;
+            existing.BeachAccess = dto.BeachAccess;
+            existing.FamilyRooms = dto.FamilyRooms;
+            existing.PetFriendly = dto.PetFriendly;
+            existing.RoomOptions = dto.RoomOptions?.Trim();
             existing.IsAvailable = dto.IsAvailable;
 
             _hotelRepository.Update(existing);
@@ -159,6 +181,15 @@ namespace TravelAway.API.Services
                 FuelType = dto.FuelType?.Trim(),
                 Transmission = dto.Transmission?.Trim(),
                 DriverIncluded = dto.DriverIncluded,
+                Origin = dto.Origin?.Trim(),
+                Destination = dto.Destination?.Trim(),
+                DurationMinutes = dto.DurationMinutes,
+                Stops = dto.Stops,
+                BaggageAllowance = dto.BaggageAllowance?.Trim(),
+                SeatClass = dto.SeatClass?.Trim(),
+                PricingUnit = string.IsNullOrWhiteSpace(dto.PricingUnit) ? "per day" : dto.PricingUnit.Trim(),
+                GearIncluded = dto.GearIncluded,
+                InstantConfirmation = dto.InstantConfirmation,
                 ImageUrl = dto.ImageUrl?.Trim(),
                 IsAvailable = dto.IsAvailable,
                 CreatedAt = DateTime.UtcNow
@@ -198,6 +229,15 @@ namespace TravelAway.API.Services
             existing.FuelType = dto.FuelType?.Trim();
             existing.Transmission = dto.Transmission?.Trim();
             existing.DriverIncluded = dto.DriverIncluded;
+            existing.Origin = dto.Origin?.Trim();
+            existing.Destination = dto.Destination?.Trim();
+            existing.DurationMinutes = dto.DurationMinutes;
+            existing.Stops = dto.Stops;
+            existing.BaggageAllowance = dto.BaggageAllowance?.Trim();
+            existing.SeatClass = dto.SeatClass?.Trim();
+            existing.PricingUnit = string.IsNullOrWhiteSpace(dto.PricingUnit) ? "per day" : dto.PricingUnit.Trim();
+            existing.GearIncluded = dto.GearIncluded;
+            existing.InstantConfirmation = dto.InstantConfirmation;
             existing.ImageUrl = dto.ImageUrl?.Trim();
             existing.IsAvailable = dto.IsAvailable;
 
@@ -268,6 +308,9 @@ namespace TravelAway.API.Services
                 MaxGuests = dto.MaxGuests,
                 AvailableSeats = dto.AvailableSeats,
                 Rating = dto.Rating,
+                Tags = dto.Tags?.Trim(),
+                Tier = string.IsNullOrWhiteSpace(dto.Tier) ? "Mid-Range" : dto.Tier.Trim(),
+                ItineraryLegs = dto.ItineraryLegs?.Trim(),
                 IsFeatured = dto.IsFeatured,
                 IsAvailable = dto.IsAvailable,
                 IsActive = true,
@@ -326,6 +369,9 @@ namespace TravelAway.API.Services
             existing.MaxGuests = dto.MaxGuests;
             existing.AvailableSeats = dto.AvailableSeats;
             existing.Rating = dto.Rating;
+            existing.Tags = dto.Tags?.Trim();
+            existing.Tier = string.IsNullOrWhiteSpace(dto.Tier) ? "Mid-Range" : dto.Tier.Trim();
+            existing.ItineraryLegs = dto.ItineraryLegs?.Trim();
             existing.IsFeatured = dto.IsFeatured;
             existing.IsAvailable = dto.IsAvailable;
 

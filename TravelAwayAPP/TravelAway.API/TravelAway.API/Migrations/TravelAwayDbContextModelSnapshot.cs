@@ -261,6 +261,123 @@ namespace TravelAway.API.Migrations
                     b.ToTable("Customers");
                 });
 
+            modelBuilder.Entity("TravelAway.API.Models.DestinationGuide", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ArrivalCardNotes")
+                        .IsRequired()
+                        .HasMaxLength(800)
+                        .HasColumnType("nvarchar(800)");
+
+                    b.Property<string>("AttractionsJson")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("BestSeasons")
+                        .IsRequired()
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<string>("BudgetTemplateJson")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Country")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("CustomsRules")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<string>("DestinationName")
+                        .IsRequired()
+                        .HasMaxLength(160)
+                        .HasColumnType("nvarchar(160)");
+
+                    b.Property<string>("DressCode")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("EmergencyNumbersJson")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("HeroSubtitle")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("HotelCheckInGuideJson")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("LocalCurrency")
+                        .IsRequired()
+                        .HasMaxLength(40)
+                        .HasColumnType("nvarchar(40)");
+
+                    b.Property<string>("MatchKeywords")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("OfficialPortalsJson")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("PassportValidityRule")
+                        .IsRequired()
+                        .HasMaxLength(400)
+                        .HasColumnType("nvarchar(400)");
+
+                    b.Property<string>("Region")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("Slug")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("nvarchar(120)");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("VisaByNationalityJson")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("VisaSummary")
+                        .IsRequired()
+                        .HasMaxLength(1500)
+                        .HasColumnType("nvarchar(1500)");
+
+                    b.Property<string>("WeatherProfile")
+                        .IsRequired()
+                        .HasMaxLength(600)
+                        .HasColumnType("nvarchar(600)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Country");
+
+                    b.HasIndex("DestinationName");
+
+                    b.HasIndex("Slug")
+                        .IsUnique();
+
+                    b.ToTable("DestinationGuides");
+                });
+
             modelBuilder.Entity("TravelAway.API.Models.Hotel", b =>
                 {
                     b.Property<int>("HotelId")
@@ -279,6 +396,12 @@ namespace TravelAway.API.Migrations
 
                     b.Property<int>("AvailableRooms")
                         .HasColumnType("int");
+
+                    b.Property<bool>("BeachAccess")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("BreakfastIncluded")
+                        .HasColumnType("bit");
 
                     b.Property<string>("CheckInTime")
                         .IsRequired()
@@ -314,6 +437,22 @@ namespace TravelAway.API.Migrations
                     b.Property<string>("Description")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<bool>("FamilyRooms")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("FreeCancellation")
+                        .HasColumnType("bit");
+
+                    b.Property<decimal>("GuestReviewScore")
+                        .HasPrecision(3, 1)
+                        .HasColumnType("decimal(3,1)");
+
+                    b.Property<bool>("HasPool")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("HasWifi")
+                        .HasColumnType("bit");
+
                     b.Property<string>("HotelName")
                         .IsRequired()
                         .HasMaxLength(150)
@@ -329,12 +468,29 @@ namespace TravelAway.API.Migrations
                     b.Property<int>("MaxGuestsPerRoom")
                         .HasColumnType("int");
 
+                    b.Property<bool>("PayAtProperty")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("PetFriendly")
+                        .HasColumnType("bit");
+
                     b.Property<decimal>("Price")
                         .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
+                    b.Property<string>("PropertyType")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(60)
+                        .HasColumnType("nvarchar(60)")
+                        .HasDefaultValue("Hotel");
+
                     b.Property<int>("Rating")
                         .HasColumnType("int");
+
+                    b.Property<string>("RoomOptions")
+                        .HasMaxLength(400)
+                        .HasColumnType("nvarchar(400)");
 
                     b.HasKey("HotelId");
 
@@ -342,9 +498,133 @@ namespace TravelAway.API.Migrations
 
                     b.HasIndex("Price");
 
+                    b.HasIndex("PropertyType");
+
                     b.HasIndex("Rating");
 
                     b.ToTable("Hotels");
+                });
+
+            modelBuilder.Entity("TravelAway.API.Models.HubProcedure", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("BaggageNotes")
+                        .IsRequired()
+                        .HasMaxLength(800)
+                        .HasColumnType("nvarchar(800)");
+
+                    b.Property<string>("CheckInWindow")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<int>("DestinationGuideId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ExitAndSimNotes")
+                        .IsRequired()
+                        .HasMaxLength(800)
+                        .HasColumnType("nvarchar(800)");
+
+                    b.Property<string>("FlowType")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("HubCode")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<string>("HubName")
+                        .IsRequired()
+                        .HasMaxLength(160)
+                        .HasColumnType("nvarchar(160)");
+
+                    b.Property<string>("HubType")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("ImmigrationCustomsNotes")
+                        .IsRequired()
+                        .HasMaxLength(800)
+                        .HasColumnType("nvarchar(800)");
+
+                    b.Property<int?>("MinimumConnectionMinutes")
+                        .HasColumnType("int");
+
+                    b.Property<string>("StepsJson")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("TransportMode")
+                        .IsRequired()
+                        .HasMaxLength(40)
+                        .HasColumnType("nvarchar(40)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DestinationGuideId", "TransportMode", "FlowType");
+
+                    b.ToTable("HubProcedures");
+                });
+
+            modelBuilder.Entity("TravelAway.API.Models.LocalFood", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<int>("DestinationGuideId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("DietaryTags")
+                        .IsRequired()
+                        .HasMaxLength(250)
+                        .HasColumnType("nvarchar(250)");
+
+                    b.Property<string>("DishName")
+                        .IsRequired()
+                        .HasMaxLength(160)
+                        .HasColumnType("nvarchar(160)");
+
+                    b.Property<string>("SafeEatingTip")
+                        .IsRequired()
+                        .HasMaxLength(400)
+                        .HasColumnType("nvarchar(400)");
+
+                    b.Property<decimal>("TypicalPriceInr")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("WhereToTry")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DestinationGuideId");
+
+                    b.ToTable("LocalFoods");
                 });
 
             modelBuilder.Entity("TravelAway.API.Models.Package", b =>
@@ -410,6 +690,9 @@ namespace TravelAway.API.Migrations
                     b.Property<bool>("IsFeatured")
                         .HasColumnType("bit");
 
+                    b.Property<string>("ItineraryLegs")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<int>("MaxGuests")
                         .HasColumnType("int");
 
@@ -445,9 +728,22 @@ namespace TravelAway.API.Migrations
                         .HasPrecision(3, 2)
                         .HasColumnType("decimal(3,2)");
 
+                    b.Property<string>("Tags")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("Tier")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(40)
+                        .HasColumnType("nvarchar(40)")
+                        .HasDefaultValue("Mid-Range");
+
                     b.HasKey("PackageId");
 
                     b.HasIndex("City");
+
+                    b.HasIndex("Country");
 
                     b.HasIndex("Destination");
 
@@ -455,7 +751,168 @@ namespace TravelAway.API.Migrations
 
                     b.HasIndex("Price");
 
+                    b.HasIndex("Tier");
+
                     b.ToTable("Packages");
+                });
+
+            modelBuilder.Entity("TravelAway.API.Models.PackingItem", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Category")
+                        .IsRequired()
+                        .HasMaxLength(80)
+                        .HasColumnType("nvarchar(80)");
+
+                    b.Property<int>("DestinationGuideId")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsEssential")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("ItemName")
+                        .IsRequired()
+                        .HasMaxLength(160)
+                        .HasColumnType("nvarchar(160)");
+
+                    b.Property<string>("Reason")
+                        .IsRequired()
+                        .HasMaxLength(400)
+                        .HasColumnType("nvarchar(400)");
+
+                    b.Property<string>("Scope")
+                        .IsRequired()
+                        .HasMaxLength(40)
+                        .HasColumnType("nvarchar(40)");
+
+                    b.Property<string>("WeatherCondition")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("nvarchar(120)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DestinationGuideId", "Scope");
+
+                    b.ToTable("PackingItems");
+                });
+
+            modelBuilder.Entity("TravelAway.API.Models.PhotoSpot", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("AngleTip")
+                        .IsRequired()
+                        .HasMaxLength(400)
+                        .HasColumnType("nvarchar(400)");
+
+                    b.Property<string>("Area")
+                        .IsRequired()
+                        .HasMaxLength(140)
+                        .HasColumnType("nvarchar(140)");
+
+                    b.Property<string>("BestTimeOfDay")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("nvarchar(120)");
+
+                    b.Property<string>("Coordinates")
+                        .IsRequired()
+                        .HasMaxLength(80)
+                        .HasColumnType("nvarchar(80)");
+
+                    b.Property<string>("CrowdAvoidanceWindow")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<int>("DestinationGuideId")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsInstagramWorthy")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("LightingNote")
+                        .IsRequired()
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(180)
+                        .HasColumnType("nvarchar(180)");
+
+                    b.Property<string>("Tags")
+                        .IsRequired()
+                        .HasMaxLength(250)
+                        .HasColumnType("nvarchar(250)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DestinationGuideId");
+
+                    b.ToTable("PhotoSpots");
+                });
+
+            modelBuilder.Entity("TravelAway.API.Models.Restaurant", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Area")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("nvarchar(120)");
+
+                    b.Property<int>("DestinationGuideId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("DietaryTags")
+                        .IsRequired()
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<string>("MapLink")
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<string>("MustTryDishes")
+                        .IsRequired()
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(160)
+                        .HasColumnType("nvarchar(160)");
+
+                    b.Property<string>("PriceRangeInr")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("SafeEatingTip")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DestinationGuideId");
+
+                    b.ToTable("Restaurants");
                 });
 
             modelBuilder.Entity("TravelAway.API.Models.Review", b =>
@@ -499,6 +956,175 @@ namespace TravelAway.API.Migrations
                     b.ToTable("Reviews");
                 });
 
+            modelBuilder.Entity("TravelAway.API.Models.ScamAlert", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("DestinationGuideId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("HowItWorks")
+                        .IsRequired()
+                        .HasMaxLength(600)
+                        .HasColumnType("nvarchar(600)");
+
+                    b.Property<string>("HowToAvoid")
+                        .IsRequired()
+                        .HasMaxLength(600)
+                        .HasColumnType("nvarchar(600)");
+
+                    b.Property<string>("RiskArea")
+                        .IsRequired()
+                        .HasMaxLength(140)
+                        .HasColumnType("nvarchar(140)");
+
+                    b.Property<string>("Severity")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(180)
+                        .HasColumnType("nvarchar(180)");
+
+                    b.Property<string>("WhatToSay")
+                        .IsRequired()
+                        .HasMaxLength(400)
+                        .HasColumnType("nvarchar(400)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DestinationGuideId");
+
+                    b.ToTable("ScamAlerts");
+                });
+
+            modelBuilder.Entity("TravelAway.API.Models.ShoppingItem", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("BargainingTip")
+                        .IsRequired()
+                        .HasMaxLength(400)
+                        .HasColumnType("nvarchar(400)");
+
+                    b.Property<string>("Category")
+                        .IsRequired()
+                        .HasMaxLength(80)
+                        .HasColumnType("nvarchar(80)");
+
+                    b.Property<int>("DestinationGuideId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ItemName")
+                        .IsRequired()
+                        .HasMaxLength(160)
+                        .HasColumnType("nvarchar(160)");
+
+                    b.Property<decimal>("PriceBenchmarkInr")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("TaxRefundNote")
+                        .IsRequired()
+                        .HasMaxLength(400)
+                        .HasColumnType("nvarchar(400)");
+
+                    b.Property<string>("WhereToBuy")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DestinationGuideId");
+
+                    b.ToTable("ShoppingItems");
+                });
+
+            modelBuilder.Entity("TravelAway.API.Models.TransitLeg", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("BoardingOrRentalPoint")
+                        .IsRequired()
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<string>("BookingUrl")
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<int>("DestinationGuideId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("DurationMinutes")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("EstimatedCostInr")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("FromHub")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("nvarchar(120)");
+
+                    b.Property<string>("LuggageFriendliness")
+                        .IsRequired()
+                        .HasMaxLength(80)
+                        .HasColumnType("nvarchar(80)");
+
+                    b.Property<string>("Mode")
+                        .IsRequired()
+                        .HasMaxLength(60)
+                        .HasColumnType("nvarchar(60)");
+
+                    b.Property<string>("Notes")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("OperatorCategory")
+                        .IsRequired()
+                        .HasMaxLength(40)
+                        .HasColumnType("nvarchar(40)");
+
+                    b.Property<string>("ProviderName")
+                        .IsRequired()
+                        .HasMaxLength(140)
+                        .HasColumnType("nvarchar(140)");
+
+                    b.Property<string>("RouteName")
+                        .IsRequired()
+                        .HasMaxLength(180)
+                        .HasColumnType("nvarchar(180)");
+
+                    b.Property<string>("ToArea")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("nvarchar(120)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DestinationGuideId", "Mode", "OperatorCategory");
+
+                    b.ToTable("TransitLegs");
+                });
+
             modelBuilder.Entity("TravelAway.API.Models.Vehicle", b =>
                 {
                     b.Property<int>("VehicleId")
@@ -506,6 +1132,10 @@ namespace TravelAway.API.Migrations
                         .HasColumnType("int");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("VehicleId"));
+
+                    b.Property<string>("BaggageAllowance")
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
 
                     b.Property<string>("City")
                         .HasMaxLength(100)
@@ -519,23 +1149,47 @@ namespace TravelAway.API.Migrations
                         .HasMaxLength(10)
                         .HasColumnType("nvarchar(10)");
 
+                    b.Property<string>("Destination")
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
                     b.Property<bool>("DriverIncluded")
                         .HasColumnType("bit");
+
+                    b.Property<int?>("DurationMinutes")
+                        .HasColumnType("int");
 
                     b.Property<string>("FuelType")
                         .HasMaxLength(30)
                         .HasColumnType("nvarchar(30)");
 
+                    b.Property<bool>("GearIncluded")
+                        .HasColumnType("bit");
+
                     b.Property<string>("ImageUrl")
                         .HasMaxLength(500)
                         .HasColumnType("nvarchar(500)");
 
+                    b.Property<bool>("InstantConfirmation")
+                        .HasColumnType("bit");
+
                     b.Property<bool>("IsAvailable")
                         .HasColumnType("bit");
+
+                    b.Property<string>("Origin")
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
 
                     b.Property<decimal>("PricePerDay")
                         .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("PricingUnit")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)")
+                        .HasDefaultValue("per day");
 
                     b.Property<decimal>("RatePerHour")
                         .HasPrecision(18, 2)
@@ -549,7 +1203,14 @@ namespace TravelAway.API.Migrations
                         .HasPrecision(3, 2)
                         .HasColumnType("decimal(3,2)");
 
+                    b.Property<string>("SeatClass")
+                        .HasMaxLength(60)
+                        .HasColumnType("nvarchar(60)");
+
                     b.Property<int>("SeatingCapacity")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Stops")
                         .HasColumnType("int");
 
                     b.Property<string>("Transmission")
@@ -570,7 +1231,11 @@ namespace TravelAway.API.Migrations
 
                     b.HasIndex("City");
 
+                    b.HasIndex("Destination");
+
                     b.HasIndex("IsAvailable");
+
+                    b.HasIndex("Origin");
 
                     b.HasIndex("VehicleType");
 
@@ -641,6 +1306,61 @@ namespace TravelAway.API.Migrations
                     b.Navigation("Vehicle");
                 });
 
+            modelBuilder.Entity("TravelAway.API.Models.HubProcedure", b =>
+                {
+                    b.HasOne("TravelAway.API.Models.DestinationGuide", "DestinationGuide")
+                        .WithMany("HubProcedures")
+                        .HasForeignKey("DestinationGuideId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("DestinationGuide");
+                });
+
+            modelBuilder.Entity("TravelAway.API.Models.LocalFood", b =>
+                {
+                    b.HasOne("TravelAway.API.Models.DestinationGuide", "DestinationGuide")
+                        .WithMany("LocalFoods")
+                        .HasForeignKey("DestinationGuideId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("DestinationGuide");
+                });
+
+            modelBuilder.Entity("TravelAway.API.Models.PackingItem", b =>
+                {
+                    b.HasOne("TravelAway.API.Models.DestinationGuide", "DestinationGuide")
+                        .WithMany("PackingItems")
+                        .HasForeignKey("DestinationGuideId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("DestinationGuide");
+                });
+
+            modelBuilder.Entity("TravelAway.API.Models.PhotoSpot", b =>
+                {
+                    b.HasOne("TravelAway.API.Models.DestinationGuide", "DestinationGuide")
+                        .WithMany("PhotoSpots")
+                        .HasForeignKey("DestinationGuideId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("DestinationGuide");
+                });
+
+            modelBuilder.Entity("TravelAway.API.Models.Restaurant", b =>
+                {
+                    b.HasOne("TravelAway.API.Models.DestinationGuide", "DestinationGuide")
+                        .WithMany("Restaurants")
+                        .HasForeignKey("DestinationGuideId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("DestinationGuide");
+                });
+
             modelBuilder.Entity("TravelAway.API.Models.Review", b =>
                 {
                     b.HasOne("TravelAway.API.Models.Customer", "Customer")
@@ -650,6 +1370,39 @@ namespace TravelAway.API.Migrations
                         .IsRequired();
 
                     b.Navigation("Customer");
+                });
+
+            modelBuilder.Entity("TravelAway.API.Models.ScamAlert", b =>
+                {
+                    b.HasOne("TravelAway.API.Models.DestinationGuide", "DestinationGuide")
+                        .WithMany("ScamAlerts")
+                        .HasForeignKey("DestinationGuideId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("DestinationGuide");
+                });
+
+            modelBuilder.Entity("TravelAway.API.Models.ShoppingItem", b =>
+                {
+                    b.HasOne("TravelAway.API.Models.DestinationGuide", "DestinationGuide")
+                        .WithMany("ShoppingItems")
+                        .HasForeignKey("DestinationGuideId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("DestinationGuide");
+                });
+
+            modelBuilder.Entity("TravelAway.API.Models.TransitLeg", b =>
+                {
+                    b.HasOne("TravelAway.API.Models.DestinationGuide", "DestinationGuide")
+                        .WithMany("TransitLegs")
+                        .HasForeignKey("DestinationGuideId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("DestinationGuide");
                 });
 
             modelBuilder.Entity("TravelAway.API.Models.WishlistItem", b =>
@@ -666,6 +1419,25 @@ namespace TravelAway.API.Migrations
             modelBuilder.Entity("TravelAway.API.Models.Customer", b =>
                 {
                     b.Navigation("Bookings");
+                });
+
+            modelBuilder.Entity("TravelAway.API.Models.DestinationGuide", b =>
+                {
+                    b.Navigation("HubProcedures");
+
+                    b.Navigation("LocalFoods");
+
+                    b.Navigation("PackingItems");
+
+                    b.Navigation("PhotoSpots");
+
+                    b.Navigation("Restaurants");
+
+                    b.Navigation("ScamAlerts");
+
+                    b.Navigation("ShoppingItems");
+
+                    b.Navigation("TransitLegs");
                 });
 
             modelBuilder.Entity("TravelAway.API.Models.Hotel", b =>

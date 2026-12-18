@@ -1,6 +1,8 @@
 import { Component, HostListener, OnInit } from '@angular/core';
+import { finalize } from 'rxjs/operators';
 import { BookingService } from '../travelaway-services/booking-service/booking.service';
 import { ItineraryPrintService } from '../travelaway-services/itinerary-print-service/itinerary-print.service';
+import { OfflineItineraryService } from '../travelaway-services/offline-itinerary-service/offline-itinerary.service';
 import { ReviewService } from '../travelaway-services/review-service/review.service';
 import { ToastService } from '../travelaway-services/toast-service/toast.service';
 import { IBooking } from '../travelaway-interfaces/customer-interface/booking';
@@ -39,6 +41,7 @@ export class MyBookingsComponent implements OnInit {
   constructor(
     private bookingService: BookingService,
     private itineraryPrintService: ItineraryPrintService,
+    private offlineItineraryService: OfflineItineraryService,
     private reviewService: ReviewService,
     private toastService: ToastService
   ) { }
@@ -86,18 +89,19 @@ export class MyBookingsComponent implements OnInit {
     this.isLoading = true;
     this.errorMsg = '';
 
-    this.bookingService.getMyBookings(undefined, this.selectedItemType).subscribe({
-      next: (list) => {
-        this.bookings = list || [];
-        this.isLoading = false;
-      },
-      error: (err: Error) => {
-        this.bookings = [];
-        this.errorMsg = err.message || 'Unable to load your bookings right now.';
-        this.toastService.error(this.errorMsg, 'Bookings Unavailable');
-        this.isLoading = false;
-      }
-    });
+    this.bookingService.getMyBookings(undefined, this.selectedItemType)
+      .pipe(finalize(() => (this.isLoading = false)))
+      .subscribe({
+        next: (list) => {
+          this.bookings = list || [];
+          this.offlineItineraryService.syncBookings(this.bookings);
+        },
+        error: (err: Error) => {
+          this.bookings = [];
+          this.errorMsg = err.message || 'Unable to load your bookings right now.';
+          this.toastService.error(this.errorMsg, 'Bookings Unavailable');
+        }
+      });
   }
 
   resetFilters(): void {

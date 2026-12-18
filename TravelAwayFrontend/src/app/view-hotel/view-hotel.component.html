@@ -3,13 +3,13 @@
 <div class="container hotels-page">
   <div class="page-header-bar">
     <div>
-      <h1><i class="fa fa-building text-primary"></i> Hotels &amp; Resorts</h1>
-      <p>Compare verified stays side-by-side and book with live {{ stayNights }}-night totals</p>
+      <h1><i class="fa fa-bed text-primary"></i> All Stays &amp; Accommodations</h1>
+      <p>Hotels, Resorts, Villas, Homestays, Apartments, Hostels, Eco-Lodges, Glamping, Cabins &amp; Capsule Hotels</p>
     </div>
     <div class="header-actions">
       <span class="badge result-badge" *ngIf="!isLoading">{{ totalCount }} Stays</span>
       <a *ngIf="isAdmin" routerLink="/addHotel" class="btn btn-success">
-        <i class="fa fa-plus-circle"></i> Add Hotel
+        <i class="fa fa-plus-circle"></i> Add Stay
       </a>
     </div>
   </div>
@@ -19,27 +19,30 @@
     <form (ngSubmit)="searchHotels(true)">
       <div class="row">
         <div class="col-md-3 col-sm-6 form-group">
-          <label>Search / Hotel / Amenity</label>
-          <input type="text" name="searchTerm" [(ngModel)]="searchTerm" class="form-control" placeholder="Resort name or amenity">
+          <label>Search / Property / Amenity</label>
+          <input type="text" name="searchTerm" [(ngModel)]="searchTerm" class="form-control" placeholder="Phu Quoc, Hanok, Pool, Capsule...">
         </div>
 
         <div class="col-md-2 col-sm-6 form-group">
+          <label>Property Type</label>
+          <select name="propertyType" [(ngModel)]="propertyType" (change)="searchHotels(true)" class="form-control">
+            <option value="">All 11 Stay Types</option>
+            <option *ngFor="let pt of propertyTypes" [value]="pt">{{ pt }}</option>
+          </select>
+        </div>
+
+        <div class="col-md-2 col-sm-4 form-group">
           <label>City</label>
-          <input type="text" name="city" [(ngModel)]="city" class="form-control" placeholder="e.g. Goa, Zermatt">
+          <input type="text" name="city" [(ngModel)]="city" class="form-control" placeholder="e.g. Seoul, Bohol">
         </div>
 
         <div class="col-md-2 col-sm-4 form-group">
-          <label>Min Price (₹)</label>
-          <input type="number" name="minPrice" [(ngModel)]="minPrice" min="0" class="form-control" placeholder="0">
-        </div>
-
-        <div class="col-md-2 col-sm-4 form-group">
-          <label>Max Price (₹)</label>
+          <label>Max Nightly (₹)</label>
           <input type="number" name="maxPrice" [(ngModel)]="maxPrice" min="0" class="form-control" placeholder="Any">
         </div>
 
         <div class="col-md-3 col-sm-4 form-group">
-          <label>Min Rating</label>
+          <label>Min Star Rating</label>
           <select name="minRating" [(ngModel)]="minRating" class="form-control">
             <option [ngValue]="null">Any Rating</option>
             <option [ngValue]="3">3+ Stars</option>
@@ -89,7 +92,7 @@
             <option value="price_desc">Price: High to Low</option>
             <option value="rating_desc">Rating: Highest First</option>
             <option value="city">City: A to Z</option>
-            <option value="name">Hotel Name</option>
+            <option value="name">Stay Name</option>
           </select>
         </div>
 
@@ -104,6 +107,15 @@
             </button>
           </div>
         </div>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:12px; padding-top:4px; font-size:12px;">
+        <label class="checkbox-inline"><input type="checkbox" name="freeCancel" [(ngModel)]="freeCancellation" (change)="searchHotels(true)"> Free Cancellation</label>
+        <label class="checkbox-inline"><input type="checkbox" name="payAtProp" [(ngModel)]="payAtProperty" (change)="searchHotels(true)"> Pay at Property</label>
+        <label class="checkbox-inline"><input type="checkbox" name="breakfast" [(ngModel)]="breakfastIncluded" (change)="searchHotels(true)"> Breakfast Included</label>
+        <label class="checkbox-inline"><input type="checkbox" name="pool" [(ngModel)]="hasPool" (change)="searchHotels(true)"> Pool</label>
+        <label class="checkbox-inline"><input type="checkbox" name="beach" [(ngModel)]="beachAccess" (change)="searchHotels(true)"> Beach Access</label>
+        <label class="checkbox-inline"><input type="checkbox" name="pets" [(ngModel)]="petFriendly" (change)="searchHotels(true)"> Pet-Friendly</label>
       </div>
     </form>
 
@@ -122,7 +134,7 @@
 
   <!-- MAIN 2-COLUMN LAYOUT: LISTINGS + STICKY BOOKING SUMMARY -->
   <div class="row">
-    <!-- Left Column: Hotel Listings -->
+    <!-- Left Column: Stay Listings -->
     <div class="col-md-8">
       <!-- Loading Skeletons -->
       <div *ngIf="isLoading">
@@ -132,14 +144,14 @@
       <!-- Empty State -->
       <div *ngIf="!isLoading && !errorMsg && hotels.length === 0" class="state-card">
         <i class="fa fa-bed fa-3x text-muted"></i>
-        <h4>No matching hotels found</h4>
-        <p>Try broadening your city, rating, or price filters.</p>
+        <h4>No matching stays found</h4>
+        <p>Try broadening your property type, city, policy, or price filters.</p>
         <button type="button" class="btn btn-primary" (click)="resetFilters()">
           <i class="fa fa-undo"></i> Reset Filters
         </button>
       </div>
 
-      <!-- Hotel Cards -->
+      <!-- Stay Cards -->
       <div *ngIf="!isLoading && !errorMsg && hotels.length > 0">
         <div
           class="panel panel-default hotel-card"
@@ -148,6 +160,7 @@
           [class.compared-card]="isCompared(h)">
           <div class="hotel-top">
             <div>
+              <span class="label label-info" style="margin-bottom:4px; display:inline-block;">{{ h.propertyType || 'Hotel' }}</span>
               <h3>{{ h.hotelName }}</h3>
               <p class="hotel-city">
                 <i class="fa fa-map-marker text-danger"></i> {{ h.city }}
@@ -157,6 +170,7 @@
             <div class="star-badge">
               <i class="fa fa-star" *ngFor="let s of getStarArray(h.rating)"></i>
               <span>{{ h.rating }}★</span>
+              <span *ngIf="h.guestReviewScore" class="label label-success" style="margin-left:6px;">{{ h.guestReviewScore }}/10</span>
             </div>
           </div>
 
@@ -167,6 +181,9 @@
               <span><i class="fa fa-users"></i> Up to {{ h.maxGuestsPerRoom || 2 }} / room</span>
               <span><i class="fa fa-key"></i> {{ h.availableRooms ?? 10 }} rooms available</span>
               <span><i class="fa fa-clock-o"></i> In {{ h.checkInTime || '14:00' }} / Out {{ h.checkOutTime || '11:00' }}</span>
+              <span *ngIf="h.freeCancellation" class="text-success"><i class="fa fa-check"></i> Free Cancellation</span>
+              <span *ngIf="h.breakfastIncluded" class="text-success"><i class="fa fa-coffee"></i> Breakfast</span>
+              <span *ngIf="h.petFriendly"><i class="fa fa-paw"></i> Pet-Friendly</span>
             </div>
 
             <div class="amenity-tags" *ngIf="getAmenityTags(h.amenities).length > 0">
@@ -195,11 +212,18 @@
                 </button>
                 <button
                   type="button"
+                  class="btn btn-default"
+                  (click)="addToTripCart(h)"
+                  title="Add stay to Unified Trip Cart">
+                  <i class="fa fa-cart-plus"></i>
+                </button>
+                <button
+                  type="button"
                   class="btn"
                   [ngClass]="isCompared(h) ? 'btn-warning' : 'btn-default'"
                   (click)="toggleCompare(h)"
-                  title="Compare up to 3 hotels">
-                  <i class="fa fa-balance-scale"></i> {{ isCompared(h) ? 'Added' : 'Compare' }}
+                  title="Compare up to 3 stays">
+                  <i class="fa fa-balance-scale"></i>
                 </button>
                 <button
                   type="button"

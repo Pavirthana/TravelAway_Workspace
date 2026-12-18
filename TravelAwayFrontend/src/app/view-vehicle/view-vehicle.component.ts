@@ -1,15 +1,20 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { Subscription } from 'rxjs';
+import { finalize } from 'rxjs/operators';
 import { AuthService } from '../travelaway-services/auth-service/auth.service';
 import { AdminServiceService } from '../travelaway-services/admin-service/admin-service.service';
 import { BookingService } from '../travelaway-services/booking-service/booking.service';
 import { CompareService, ICompareItem } from '../travelaway-services/compare-service/compare.service';
 import { CustomerService } from '../travelaway-services/customer-service/customer.service';
 import { ItineraryPrintService } from '../travelaway-services/itinerary-print-service/itinerary-print.service';
+import { PwaService } from '../travelaway-services/pwa-service/pwa.service';
 import { ToastService } from '../travelaway-services/toast-service/toast.service';
+import { TripCartService } from '../travelaway-services/trip-cart-service/trip-cart.service';
 import { WishlistService } from '../travelaway-services/wishlist-service/wishlist.service';
 import { IVehicle, IVehicleFilter } from '../travelaway-interfaces/customer-interface/vehicle';
 import { IBooking } from '../travelaway-interfaces/customer-interface/booking';
+import { TRANSPORT_VEHICLE_TYPES } from '../travelaway-interfaces/customer-interface/catalog';
 import {
   addDaysIsoDate,
   getMinEndIsoDate,
@@ -25,8 +30,8 @@ type RentalBillingMode = 'daily' | 'usage';
   templateUrl: './view-vehicle.component.html',
   styleUrls: ['./view-vehicle.component.css']
 })
-export class ViewVehicleComponent implements OnInit {
-  // Multi-filter controls
+export class ViewVehicleComponent implements OnInit, OnDestroy {
+  // Multi-filter controls (all 10 transport modes from Plane to Bicycle/Cycle)
   searchTerm: string = '';
   vehicleType: string = '';
   city: string = '';
@@ -35,11 +40,14 @@ export class ViewVehicleComponent implements OnInit {
   maxPrice: number | null = null;
   driverFilter: string = '';
   fuelType: string = '';
+  directOnly: boolean = false;
+  gearIncludedOnly: boolean = false;
   pickupDate: string = '';
   returnDate: string = '';
   sortBy: string = 'price_asc';
 
   readonly minDate: string = getTodayIsoDate();
+  readonly transportTypes = TRANSPORT_VEHICLE_TYPES;
 
   // Dynamic rental estimator controls
   billingMode: RentalBillingMode = 'daily';
@@ -67,6 +75,7 @@ export class ViewVehicleComponent implements OnInit {
   deletingVehicleId: number | null = null;
 
   readonly skeletonItems = [1, 2, 3, 4];
+  private readonly sub = new Subscription();
 
   constructor(
     private authService: AuthService,
@@ -75,7 +84,9 @@ export class ViewVehicleComponent implements OnInit {
     private compareService: CompareService,
     private customerService: CustomerService,
     private itineraryPrintService: ItineraryPrintService,
+    private pwaService: PwaService,
     private toastService: ToastService,
+    private tripCartService: TripCartService,
     private wishlistService: WishlistService,
     private route: ActivatedRoute,
     private router: Router
@@ -85,49 +96,57 @@ export class ViewVehicleComponent implements OnInit {
     const defaultPickup = addDaysIsoDate(this.minDate, 2);
     const defaultReturn = addDaysIsoDate(this.minDate, 5);
 
-    this.route.queryParamMap.subscribe(params => {
-      this.searchTerm = params.get('searchTerm') || params.get('search') || '';
-      this.vehicleType = params.get('vehicleType') || '';
-      this.city = params.get('city') || '';
+    this.sub.add(
+      this.route.queryParamMap.subscribe(params => {
+        this.searchTerm = params.get('searchTerm') || params.get('search') || '';
+        this.vehicleType = params.get('vehicleType') || params.get('type') || '';
+        this.city = params.get('city') || '';
 
-      const rawPickup = params.get('startDate') || params.get('pickupDate') || defaultPickup;
-      const rawReturn = params.get('endDate') || params.get('returnDate') || defaultReturn;
-      const normalized = normalizeCoupledDates(rawPickup, rawReturn, 3);
-      this.pickupDate = normalized.startDate;
-      this.returnDate = normalized.endDate;
+        const rawPickup = params.get('startDate') || params.get('pickupDate') || defaultPickup;
+        const rawReturn = params.get('endDate') || params.get('returnDate') || defaultReturn;
+        const normalized = normalizeCoupledDates(rawPickup, rawReturn, 3);
+        this.pickupDate = normalized.startDate;
+        this.returnDate = normalized.endDate;
 
-      const guestsParam = Number(params.get('guests') || params.get('minSeats'));
-      if (!isNaN(guestsParam) && guestsParam >= 1) {
-        this.minSeats = guestsParam;
-        this.passengers = guestsParam;
-      }
+        const guestsParam = Number(params.get('guests') || params.get('minSeats'));
+        if (!isNaN(guestsParam) && guestsParam >= 1) {
+          this.minSeats = guestsParam;
+          this.passengers = guestsParam;
+        }
 
-      const vehicleIdParam = Number(params.get('vehicleId'));
-      this.requestedVehicleId = !isNaN(vehicleIdParam) && vehicleIdParam > 0 ? vehicleIdParam : null;
+        const vehicleIdParam = Number(params.get('vehicleId'));
+        this.requestedVehicleId = !isNaN(vehicleIdParam) && vehicleIdParam > 0 ? vehicleIdParam : null;
 
-      const modeParam = params.get('billingMode');
-      if (modeParam === 'daily' || modeParam === 'usage') {
-        this.billingMode = modeParam;
-      }
+        const modeParam = params.get('billingMode');
+        if (modeParam === 'daily' || modeParam === 'usage') {
+          this.billingMode = modeParam;
+        }
 
-      const hoursParam = Number(params.get('estimatedHours'));
-      if (!isNaN(hoursParam) && hoursParam >= 1) {
-        this.estimatedHours = hoursParam;
-      }
+        const hoursParam = Number(params.get('estimatedHours'));
+        if (!isNaN(hoursParam) && hoursParam >= 1) {
+          this.estimatedHours = hoursParam;
+        }
 
-      const kmParam = Number(params.get('estimatedKm'));
-      if (!isNaN(kmParam) && kmParam >= 0 && params.has('estimatedKm')) {
-        this.estimatedKm = kmParam;
-      }
+        const kmParam = Number(params.get('estimatedKm'));
+        if (!isNaN(kmParam) && kmParam >= 0 && params.has('estimatedKm')) {
+          this.estimatedKm = kmParam;
+        }
 
-      const requestsParam = params.get('specialRequests');
-      if (requestsParam !== null) {
-        this.specialRequests = requestsParam;
-      }
+        const requestsParam = params.get('specialRequests');
+        if (requestsParam !== null) {
+          this.specialRequests = requestsParam;
+        }
 
-      this.page = 1;
-      this.searchVehicles();
-    });
+        this.page = 1;
+        this.searchVehicles();
+      })
+    );
+
+    this.sub.add(this.pwaService.retryLiveRequested$.subscribe(() => this.searchVehicles()));
+  }
+
+  ngOnDestroy(): void {
+    this.sub.unsubscribe();
   }
 
   get isAdmin(): boolean {
@@ -192,7 +211,7 @@ export class ViewVehicleComponent implements OnInit {
     }
 
     if (this.minPrice !== null && this.maxPrice !== null && this.minPrice > this.maxPrice) {
-      this.validationMsg = 'Minimum daily price cannot be greater than maximum daily price.';
+      this.validationMsg = 'Minimum price cannot be greater than maximum price.';
       this.toastService.warning(this.validationMsg, 'Filter Validation');
       return;
     }
@@ -211,6 +230,8 @@ export class ViewVehicleComponent implements OnInit {
       minPrice: this.minPrice !== null && this.minPrice >= 0 ? this.minPrice : undefined,
       maxPrice: this.maxPrice !== null && this.maxPrice >= 0 ? this.maxPrice : undefined,
       driverIncluded: this.driverFilter === '' ? undefined : this.driverFilter === 'true',
+      maxStops: this.directOnly ? 0 : undefined,
+      gearIncluded: this.gearIncludedOnly || undefined,
       fuelType: this.fuelType || undefined,
       pickupDate: this.pickupDate || undefined,
       returnDate: this.returnDate || undefined,
@@ -225,35 +246,35 @@ export class ViewVehicleComponent implements OnInit {
       ? this.adminService.searchVehicles(filter)
       : this.customerService.searchVehicles(filter);
 
-    request$.subscribe({
-      next: (paged) => {
-        this.vehicles = paged.items || [];
-        this.totalCount = paged.totalCount ?? this.vehicles.length;
-        this.totalPages = Math.max(1, paged.totalPages || 1);
+    request$
+      .pipe(finalize(() => (this.isLoading = false)))
+      .subscribe({
+        next: (paged) => {
+          this.vehicles = paged.items || [];
+          this.totalCount = paged.totalCount ?? this.vehicles.length;
+          this.totalPages = Math.max(1, paged.totalPages || 1);
 
-        if (this.requestedVehicleId) {
-          const restored = this.vehicles.find(v => v.vehicleId === this.requestedVehicleId);
-          if (restored) {
-            this.selectedVehicle = restored;
-            this.requestedVehicleId = null;
+          if (this.requestedVehicleId) {
+            const restored = this.vehicles.find(v => v.vehicleId === this.requestedVehicleId);
+            if (restored) {
+              this.selectedVehicle = restored;
+              this.requestedVehicleId = null;
+            }
           }
-        }
 
-        if (!this.selectedVehicle || !this.vehicles.some(v => v.vehicleId === this.selectedVehicle?.vehicleId)) {
-          this.selectedVehicle = this.vehicles.length > 0 ? this.vehicles[0] : null;
+          if (!this.selectedVehicle || !this.vehicles.some(v => v.vehicleId === this.selectedVehicle?.vehicleId)) {
+            this.selectedVehicle = this.vehicles.length > 0 ? this.vehicles[0] : null;
+          }
+        },
+        error: (err: Error) => {
+          this.vehicles = [];
+          this.totalCount = 0;
+          this.totalPages = 1;
+          this.selectedVehicle = null;
+          this.errorMsg = err.message || 'Unable to fetch transport options from the backend API.';
+          this.toastService.error(this.errorMsg, 'Transport Unavailable');
         }
-        this.isLoading = false;
-      },
-      error: (err: Error) => {
-        this.vehicles = [];
-        this.totalCount = 0;
-        this.totalPages = 1;
-        this.selectedVehicle = null;
-        this.errorMsg = err.message || 'Unable to fetch vehicle fleet from the backend API.';
-        this.toastService.error(this.errorMsg, 'Fleet Unavailable');
-        this.isLoading = false;
-      }
-    });
+      });
   }
 
   resetFilters(): void {
@@ -265,6 +286,8 @@ export class ViewVehicleComponent implements OnInit {
     this.maxPrice = null;
     this.driverFilter = '';
     this.fuelType = '';
+    this.directOnly = false;
+    this.gearIncludedOnly = false;
     this.sortBy = 'price_asc';
     this.page = 1;
     this.billingMode = 'daily';
@@ -272,6 +295,29 @@ export class ViewVehicleComponent implements OnInit {
     this.estimatedKm = 100;
     this.validationMsg = '';
     this.searchVehicles();
+  }
+
+  formatDuration(minutes?: number): string {
+    if (!minutes || minutes <= 0) return '';
+    const hrs = Math.floor(minutes / 60);
+    const mins = minutes % 60;
+    return hrs > 0 ? `${hrs}h ${mins}m` : `${mins}m`;
+  }
+
+  addToTripCart(vehicle: IVehicle): void {
+    this.tripCartService.addItem({
+      vertical: 'transport',
+      itemId: vehicle.vehicleId,
+      title: vehicle.vehicleName,
+      city: vehicle.city || vehicle.origin || 'Multi-city',
+      typeLabel: vehicle.vehicleType,
+      unitPriceInr: this.getDailyRate(vehicle),
+      pricingUnit: vehicle.pricingUnit || 'per day',
+      quantity: vehicle.pricingUnit === 'per trip' ? Math.max(1, this.passengers || 1) : this.rentalDays,
+      startDate: this.pickupDate,
+      endDate: this.returnDate
+    });
+    this.toastService.success(`Added "${vehicle.vehicleName}" to your Trip Cart.`, 'Added to Trip');
   }
 
   goToPage(nextPage: number): void {

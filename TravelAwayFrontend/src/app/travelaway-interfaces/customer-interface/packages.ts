@@ -24,6 +24,9 @@ export interface IPackages {
   maxGuests?: number;
   availableSeats?: number;
   rating?: number;
+  tags?: string;
+  tier?: string;
+  itineraryLegs?: string;
   isFeatured?: boolean;
   isAvailable?: boolean;
   isActive?: boolean;
@@ -52,6 +55,9 @@ export interface ICreatePackageRequest {
   maxGuests?: number;
   availableSeats?: number;
   rating?: number;
+  tags?: string;
+  tier?: string;
+  itineraryLegs?: string;
   isFeatured?: boolean;
   isAvailable?: boolean;
 }
@@ -61,7 +67,10 @@ export interface IPackageFilter extends IPaginationQuery {
   searchTerm?: string;
   packageType?: string;
   city?: string;
+  country?: string;
   destination?: string;
+  tag?: string;
+  tier?: string;
   categoryId?: number;
   minPrice?: number;
   maxPrice?: number;

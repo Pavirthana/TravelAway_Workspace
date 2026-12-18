@@ -45,6 +45,7 @@ namespace TravelAway.API.Repositories
                 var term = rawSearch.Trim().ToLower();
                 query = query.Where(h =>
                     h.HotelName.ToLower().Contains(term) ||
+                    h.PropertyType.ToLower().Contains(term) ||
                     h.City.ToLower().Contains(term) ||
                     (h.Country != null && h.Country.ToLower().Contains(term)) ||
                     (h.Description != null && h.Description.ToLower().Contains(term)) ||
@@ -63,9 +64,20 @@ namespace TravelAway.API.Repositories
                 query = query.Where(h => h.Country != null && h.Country.ToLower().Contains(country));
             }
 
+            if (!string.IsNullOrWhiteSpace(filter.PropertyType))
+            {
+                var propertyType = filter.PropertyType.Trim().ToLower();
+                query = query.Where(h => h.PropertyType.ToLower().Contains(propertyType));
+            }
+
             if (filter.MinRating.HasValue)
             {
                 query = query.Where(h => h.Rating >= filter.MinRating.Value);
+            }
+
+            if (filter.MinReviewScore.HasValue)
+            {
+                query = query.Where(h => h.GuestReviewScore >= filter.MinReviewScore.Value);
             }
 
             if (filter.MinPrice.HasValue)
@@ -94,6 +106,15 @@ namespace TravelAway.API.Repositories
                 var amenity = filter.Amenity.Trim().ToLower();
                 query = query.Where(h => h.Amenities != null && h.Amenities.ToLower().Contains(amenity));
             }
+
+            if (filter.FreeCancellation == true) query = query.Where(h => h.FreeCancellation);
+            if (filter.PayAtProperty == true) query = query.Where(h => h.PayAtProperty);
+            if (filter.BreakfastIncluded == true) query = query.Where(h => h.BreakfastIncluded);
+            if (filter.HasWifi == true) query = query.Where(h => h.HasWifi);
+            if (filter.HasPool == true) query = query.Where(h => h.HasPool);
+            if (filter.BeachAccess == true) query = query.Where(h => h.BeachAccess);
+            if (filter.FamilyRooms == true) query = query.Where(h => h.FamilyRooms);
+            if (filter.PetFriendly == true) query = query.Where(h => h.PetFriendly);
 
             if (filter.CheckInDate.HasValue && filter.CheckOutDate.HasValue && filter.CheckOutDate.Value > filter.CheckInDate.Value)
             {
