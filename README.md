@@ -1,6 +1,6 @@
 # TravelAway — Full-Stack Travel Discovery & Booking Platform
 
-A full-stack, Wego-style travel discovery and booking application built with an **ASP.NET Core 8 Web API** backend (`TravelAway.API`) and an **Angular 22** frontend (`TravelAwayFrontend`), engineered with production-grade security, server-side pricing integrity, clean repository/service layering, automated xUnit + Vitest test suites, Docker containerization, and GitHub Actions CI.
+A full-stack travel discovery and booking application built with an **ASP.NET Core 8 Web API** backend (`TravelAway.API`) and an **Angular 22** frontend (`TravelAwayFrontend`), engineered with production-grade security, server-side pricing integrity, clean repository/service layering, automated xUnit + Vitest test suites, Docker containerization, and GitHub Actions CI.
 
 ---
 
