@@ -17,6 +17,15 @@ namespace TravelAway.API.Data
         public DbSet<Contact> Contacts => Set<Contact>();
         public DbSet<Review> Reviews => Set<Review>();
         public DbSet<WishlistItem> WishlistItems => Set<WishlistItem>();
+        public DbSet<DestinationGuide> DestinationGuides => Set<DestinationGuide>();
+        public DbSet<HubProcedure> HubProcedures => Set<HubProcedure>();
+        public DbSet<TransitLeg> TransitLegs => Set<TransitLeg>();
+        public DbSet<Restaurant> Restaurants => Set<Restaurant>();
+        public DbSet<PhotoSpot> PhotoSpots => Set<PhotoSpot>();
+        public DbSet<ScamAlert> ScamAlerts => Set<ScamAlert>();
+        public DbSet<PackingItem> PackingItems => Set<PackingItem>();
+        public DbSet<ShoppingItem> ShoppingItems => Set<ShoppingItem>();
+        public DbSet<LocalFood> LocalFoods => Set<LocalFood>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -135,6 +144,88 @@ namespace TravelAway.API.Data
                       .WithMany()
                       .HasForeignKey(w => w.CustomerId)
                       .OnDelete(DeleteBehavior.Restrict);
+            });
+
+            modelBuilder.Entity<DestinationGuide>(entity =>
+            {
+                entity.HasIndex(g => g.Slug).IsUnique();
+                entity.HasIndex(g => g.Country);
+                entity.HasIndex(g => g.DestinationName);
+            });
+
+            modelBuilder.Entity<HubProcedure>(entity =>
+            {
+                entity.HasIndex(h => new { h.DestinationGuideId, h.TransportMode, h.FlowType });
+                entity.HasOne(h => h.DestinationGuide)
+                      .WithMany(g => g.HubProcedures)
+                      .HasForeignKey(h => h.DestinationGuideId)
+                      .OnDelete(DeleteBehavior.Cascade);
+            });
+
+            modelBuilder.Entity<TransitLeg>(entity =>
+            {
+                entity.Property(t => t.EstimatedCostInr).HasPrecision(18, 2);
+                entity.HasIndex(t => new { t.DestinationGuideId, t.Mode, t.OperatorCategory });
+                entity.HasOne(t => t.DestinationGuide)
+                      .WithMany(g => g.TransitLegs)
+                      .HasForeignKey(t => t.DestinationGuideId)
+                      .OnDelete(DeleteBehavior.Cascade);
+            });
+
+            modelBuilder.Entity<Restaurant>(entity =>
+            {
+                entity.HasIndex(r => r.DestinationGuideId);
+                entity.HasOne(r => r.DestinationGuide)
+                      .WithMany(g => g.Restaurants)
+                      .HasForeignKey(r => r.DestinationGuideId)
+                      .OnDelete(DeleteBehavior.Cascade);
+            });
+
+            modelBuilder.Entity<PhotoSpot>(entity =>
+            {
+                entity.HasIndex(p => p.DestinationGuideId);
+                entity.HasOne(p => p.DestinationGuide)
+                      .WithMany(g => g.PhotoSpots)
+                      .HasForeignKey(p => p.DestinationGuideId)
+                      .OnDelete(DeleteBehavior.Cascade);
+            });
+
+            modelBuilder.Entity<ScamAlert>(entity =>
+            {
+                entity.HasIndex(s => s.DestinationGuideId);
+                entity.HasOne(s => s.DestinationGuide)
+                      .WithMany(g => g.ScamAlerts)
+                      .HasForeignKey(s => s.DestinationGuideId)
+                      .OnDelete(DeleteBehavior.Cascade);
+            });
+
+            modelBuilder.Entity<PackingItem>(entity =>
+            {
+                entity.HasIndex(p => new { p.DestinationGuideId, p.Scope });
+                entity.HasOne(p => p.DestinationGuide)
+                      .WithMany(g => g.PackingItems)
+                      .HasForeignKey(p => p.DestinationGuideId)
+                      .OnDelete(DeleteBehavior.Cascade);
+            });
+
+            modelBuilder.Entity<ShoppingItem>(entity =>
+            {
+                entity.Property(s => s.PriceBenchmarkInr).HasPrecision(18, 2);
+                entity.HasIndex(s => s.DestinationGuideId);
+                entity.HasOne(s => s.DestinationGuide)
+                      .WithMany(g => g.ShoppingItems)
+                      .HasForeignKey(s => s.DestinationGuideId)
+                      .OnDelete(DeleteBehavior.Cascade);
+            });
+
+            modelBuilder.Entity<LocalFood>(entity =>
+            {
+                entity.Property(f => f.TypicalPriceInr).HasPrecision(18, 2);
+                entity.HasIndex(f => f.DestinationGuideId);
+                entity.HasOne(f => f.DestinationGuide)
+                      .WithMany(g => g.LocalFoods)
+                      .HasForeignKey(f => f.DestinationGuideId)
+                      .OnDelete(DeleteBehavior.Cascade);
             });
         }
     }

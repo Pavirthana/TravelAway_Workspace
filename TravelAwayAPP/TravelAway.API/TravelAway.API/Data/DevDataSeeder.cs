@@ -77,6 +77,8 @@ namespace TravelAway.API.Data
                     seededPackages,
                     seededVehicles);
             }
+
+            await DestinationGuideSeeder.SeedAsync(context, logger, cancellationToken);
         }
 
         private static Hotel[] BuildSeedStays() =>
