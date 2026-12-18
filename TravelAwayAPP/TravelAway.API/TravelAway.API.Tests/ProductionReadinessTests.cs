@@ -32,7 +32,7 @@ namespace TravelAway.API.Tests
 
             await using var context = new TravelAwayDbContext(options);
 
-            // First seed populates 10 varied hotels, packages, and vehicles across multiple cities
+            // First seed populates 36+ packages across 10+ countries, 11 stay property types, and 10 transport modes
             await DevDataSeeder.SeedCatalogAsync(context, NullLogger.Instance);
 
             var hotels = await context.Hotels.ToListAsync();
@@ -40,25 +40,44 @@ namespace TravelAway.API.Tests
             var vehicles = await context.Vehicles.ToListAsync();
             var customersCount = await context.Customers.CountAsync();
 
-            Assert.True(hotels.Count >= 10, $"Expected >= 10 seeded hotels, got {hotels.Count}.");
-            Assert.True(packages.Count >= 10, $"Expected >= 10 seeded packages, got {packages.Count}.");
-            Assert.True(vehicles.Count >= 10, $"Expected >= 10 seeded vehicles, got {vehicles.Count}.");
+            Assert.True(packages.Count >= 36, $"Expected >= 36 seeded packages, got {packages.Count}.");
+            Assert.True(hotels.Count >= 14, $"Expected >= 14 seeded stays, got {hotels.Count}.");
+            Assert.True(vehicles.Count >= 14, $"Expected >= 14 seeded transport options, got {vehicles.Count}.");
             Assert.Equal(0, customersCount); // Never seeds user credentials or passwords
 
-            // Verify realistic multi-city, price-point, rating, and availability diversity
-            Assert.True(hotels.Select(h => h.City).Distinct(StringComparer.OrdinalIgnoreCase).Count() >= 6);
-            Assert.True(hotels.Select(h => h.Rating).Distinct().Count() >= 3);
-            Assert.True(hotels.Max(h => h.Price) > hotels.Min(h => h.Price) * 3m);
-            Assert.True(hotels.Select(h => h.AvailableRooms).Distinct().Count() >= 5);
+            // Verify 10+ countries & required regional/global routes
+            var countries = packages.Select(p => p.Country).Where(c => !string.IsNullOrWhiteSpace(c)).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+            Assert.True(countries.Count >= 10, $"Expected >= 10 countries, got {countries.Count}.");
+            Assert.Contains(packages, p => p.PackageName.Contains("Phu Quoc", StringComparison.OrdinalIgnoreCase));
+            Assert.Contains(packages, p => p.PackageName.Contains("Cebu", StringComparison.OrdinalIgnoreCase));
+            Assert.Contains(packages, p => p.PackageName.Contains("Bohol", StringComparison.OrdinalIgnoreCase));
+            Assert.Contains(packages, p => p.PackageName.Contains("Seoul", StringComparison.OrdinalIgnoreCase));
+            Assert.Contains(packages, p => p.PackageName.Contains("Gangwon", StringComparison.OrdinalIgnoreCase));
+            Assert.Contains(packages, p => p.PackageName.Contains("Hosur", StringComparison.OrdinalIgnoreCase));
 
-            Assert.True(packages.Select(p => p.City).Distinct(StringComparer.OrdinalIgnoreCase).Count() >= 6);
-            Assert.Contains(packages, p => p.PackageType == "Domestic");
-            Assert.Contains(packages, p => p.PackageType == "International");
-            Assert.True(packages.Select(p => p.AvailableSeats).Distinct().Count() >= 5);
+            // Verify all 11 stay property types are present
+            var expectedStayTypes = new[]
+            {
+                "Hotel", "Resort", "Homestay", "Villa", "Apartment", "Hostel",
+                "Boutique Guesthouse", "Eco-Lodge", "Glamping", "Cabin", "Capsule Hotel"
+            };
+            var actualStayTypes = hotels.Select(h => h.PropertyType).ToHashSet(StringComparer.OrdinalIgnoreCase);
+            foreach (var stayType in expectedStayTypes)
+            {
+                Assert.Contains(stayType, actualStayTypes);
+            }
 
-            Assert.True(vehicles.Select(v => v.City).Distinct(StringComparer.OrdinalIgnoreCase).Count() >= 6);
-            Assert.True(vehicles.Select(v => v.VehicleType).Distinct().Count() >= 4);
-            Assert.True(vehicles.Select(v => v.SeatingCapacity).Distinct().Count() >= 4);
+            // Verify all 10 transport vehicle types (plane to cycle) are present
+            var expectedTransportTypes = new[]
+            {
+                "Plane", "Train", "Intercity Bus", "Ferry / Boat", "Private Car / SUV",
+                "Van / Minivan", "Taxi / Airport Transfer", "Motorbike / Scooter", "E-Bike", "Bicycle / Cycle"
+            };
+            var actualTransportTypes = vehicles.Select(v => v.VehicleType).ToHashSet(StringComparer.OrdinalIgnoreCase);
+            foreach (var transportType in expectedTransportTypes)
+            {
+                Assert.Contains(transportType, actualTransportTypes);
+            }
 
             // Second seed is a no-op (idempotent)
             await DevDataSeeder.SeedCatalogAsync(context, NullLogger.Instance);

@@ -20,6 +20,17 @@ namespace TravelAway.API.DTOs
         public string? ImageUrl { get; set; }
         public int MaxGuestsPerRoom { get; set; }
         public int AvailableRooms { get; set; }
+        public string PropertyType { get; set; } = "Hotel";
+        public decimal GuestReviewScore { get; set; } = 8.5m;
+        public bool FreeCancellation { get; set; } = true;
+        public bool PayAtProperty { get; set; }
+        public bool BreakfastIncluded { get; set; }
+        public bool HasWifi { get; set; } = true;
+        public bool HasPool { get; set; }
+        public bool BeachAccess { get; set; }
+        public bool FamilyRooms { get; set; }
+        public bool PetFriendly { get; set; }
+        public string? RoomOptions { get; set; }
         public string CheckInTime { get; set; } = "14:00";
         public string CheckOutTime { get; set; } = "11:00";
         public bool IsAvailable { get; set; }
@@ -70,6 +81,24 @@ namespace TravelAway.API.DTOs
         [Range(0, 10000)]
         public int AvailableRooms { get; set; } = 10;
 
+        [MaxLength(60)]
+        public string PropertyType { get; set; } = "Hotel";
+
+        [Range(0, 10)]
+        public decimal GuestReviewScore { get; set; } = 8.5m;
+
+        public bool FreeCancellation { get; set; } = true;
+        public bool PayAtProperty { get; set; }
+        public bool BreakfastIncluded { get; set; }
+        public bool HasWifi { get; set; } = true;
+        public bool HasPool { get; set; }
+        public bool BeachAccess { get; set; }
+        public bool FamilyRooms { get; set; }
+        public bool PetFriendly { get; set; }
+
+        [MaxLength(400)]
+        public string? RoomOptions { get; set; }
+
         public bool IsAvailable { get; set; } = true;
     }
 
@@ -79,7 +108,9 @@ namespace TravelAway.API.DTOs
         public string? SearchTerm { get; set; }
         public string? City { get; set; }
         public string? Country { get; set; }
+        public string? PropertyType { get; set; }
         public int? MinRating { get; set; }
+        public decimal? MinReviewScore { get; set; }
         public decimal? MinPrice { get; set; }
         public decimal? MaxPrice { get; set; }
         public int? Guests { get; set; }
@@ -87,6 +118,14 @@ namespace TravelAway.API.DTOs
         public DateTime? CheckInDate { get; set; }
         public DateTime? CheckOutDate { get; set; }
         public string? Amenity { get; set; }
+        public bool? FreeCancellation { get; set; }
+        public bool? PayAtProperty { get; set; }
+        public bool? BreakfastIncluded { get; set; }
+        public bool? HasWifi { get; set; }
+        public bool? HasPool { get; set; }
+        public bool? BeachAccess { get; set; }
+        public bool? FamilyRooms { get; set; }
+        public bool? PetFriendly { get; set; }
         public bool? OnlyAvailable { get; set; } = true;
     }
 }

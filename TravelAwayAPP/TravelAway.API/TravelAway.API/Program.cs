@@ -160,17 +160,28 @@ builder.Services.AddRateLimiter(options =>
     };
 });
 
-// 6. CORS Configuration for Angular Dev Server
+// 6. CORS Configuration (supports AllowedOrigins CSV env var, Cors:AllowedOrigins section, and local dev defaults)
 var configuredOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>();
-var allowedOrigins = (configuredOrigins is { Length: > 0 })
-    ? configuredOrigins
-    : new[]
+var rawAllowedOrigins = builder.Configuration["AllowedOrigins"] ?? builder.Configuration["Cors:AllowedOrigins"];
+var envCsvOrigins = string.IsNullOrWhiteSpace(rawAllowedOrigins)
+    ? Array.Empty<string>()
+    : rawAllowedOrigins.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+
+var allowedOrigins = (configuredOrigins is { Length: > 0 } ? configuredOrigins : Array.Empty<string>())
+    .Concat(envCsvOrigins)
+    .Distinct(StringComparer.OrdinalIgnoreCase)
+    .ToArray();
+
+if (allowedOrigins.Length == 0)
+{
+    allowedOrigins = new[]
     {
         "http://localhost:4200",
         "https://localhost:4200",
         "http://127.0.0.1:4200",
         "https://127.0.0.1:4200"
     };
+}
 
 builder.Services.AddCors(options =>
 {
@@ -201,7 +212,7 @@ builder.Services.AddControllers()
         options.JsonSerializerOptions.DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull;
     });
 
-// 8. OpenAPI / Swagger with JWT Bearer Support
+// 8. OpenAPI / Swagger with JWT Bearer Support (Development only)
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(options =>
 {
@@ -241,7 +252,8 @@ app.UseExceptionHandler();
 app.UseStatusCodePages();
 app.UseMiddleware<RequestLoggingMiddleware>();
 
-if (app.Environment.IsDevelopment() || builder.Configuration.GetValue<bool>("Swagger:Enabled"))
+// Restrict Swagger UI strictly to Development so production end users never see Swagger
+if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI(options =>

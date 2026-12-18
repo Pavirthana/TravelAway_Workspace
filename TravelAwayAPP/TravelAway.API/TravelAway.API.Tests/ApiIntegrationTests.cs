@@ -287,23 +287,23 @@ namespace TravelAway.API.Tests
                 await DevDataSeeder.SeedCatalogAsync(db);
             }
 
-            // 1. Packages pagination (page 1 & page 2 of pageSize=6 -> 6 + 4 = 10 unique items, sorted by price_asc)
+            // 1. Packages pagination (page 1 & page 2 of pageSize=6 -> 6 + 6 = 12 unique items, sorted by price_asc)
             var pkgPage1 = await _client.GetFromJsonAsync<PagedResultDto<PackageDto>>("/api/packages?sortBy=price_asc&page=1&pageSize=6", JsonOptions);
             var pkgPage2 = await _client.GetFromJsonAsync<PagedResultDto<PackageDto>>("/api/packages?sortBy=price_asc&page=2&pageSize=6", JsonOptions);
 
             Assert.NotNull(pkgPage1);
             Assert.NotNull(pkgPage2);
-            Assert.Equal(10, pkgPage1!.TotalCount);
-            Assert.Equal(2, pkgPage1.TotalPages);
+            Assert.True(pkgPage1!.TotalCount >= 36);
+            Assert.True(pkgPage1.TotalPages >= 6);
             Assert.Equal(6, pkgPage1.Items.Count);
-            Assert.Equal(4, pkgPage2!.Items.Count);
+            Assert.Equal(6, pkgPage2!.Items.Count);
 
             var allPkgIds = pkgPage1.Items.Concat(pkgPage2.Items).Select(p => p.PackageId).ToList();
-            Assert.Equal(10, allPkgIds.Distinct().Count());
+            Assert.Equal(12, allPkgIds.Distinct().Count());
             Assert.True(pkgPage1.Items.Last().Price <= pkgPage2.Items.First().Price);
 
-            // 2. Hotels filtering (city=Goa & minRating=4) + sorting (price_desc)
-            var goaHotels = await _client.GetFromJsonAsync<PagedResultDto<HotelDto>>("/api/hotels?city=Goa&minRating=4&sortBy=price_desc&page=1&pageSize=6", JsonOptions);
+            // 2. Hotels / Stays filtering (city=Goa & minRating=4) + sorting (price_desc)
+            var goaHotels = await _client.GetFromJsonAsync<PagedResultDto<HotelDto>>("/api/stays?city=Goa&minRating=4&sortBy=price_desc&page=1&pageSize=6", JsonOptions);
             Assert.NotNull(goaHotels);
             Assert.NotEmpty(goaHotels!.Items);
             Assert.All(goaHotels.Items, h =>
@@ -312,10 +312,10 @@ namespace TravelAway.API.Tests
                 Assert.True(h.Rating >= 4);
             });
 
-            // 3. Vehicles sorting by seats_desc and pagination
-            var vehiclesPage1 = await _client.GetFromJsonAsync<PagedResultDto<VehicleDto>>("/api/vehicles?sortBy=seats_desc&page=1&pageSize=6", JsonOptions);
+            // 3. Vehicles / Transport sorting by seats_desc and pagination
+            var vehiclesPage1 = await _client.GetFromJsonAsync<PagedResultDto<VehicleDto>>("/api/transport?sortBy=seats_desc&page=1&pageSize=6", JsonOptions);
             Assert.NotNull(vehiclesPage1);
-            Assert.Equal(10, vehiclesPage1!.TotalCount);
+            Assert.True(vehiclesPage1!.TotalCount >= 14);
             Assert.Equal(6, vehiclesPage1.Items.Count);
             Assert.True(vehiclesPage1.Items.First().SeatingCapacity >= vehiclesPage1.Items.Last().SeatingCapacity);
 
@@ -333,6 +333,140 @@ namespace TravelAway.API.Tests
             var negativePrice = await _client.GetAsync("/api/hotels?minPrice=-500");
             Assert.Equal(HttpStatusCode.BadRequest, negativePrice.StatusCode);
             await AssertProblemDetailsAsync(negativePrice, HttpStatusCode.BadRequest);
+        }
+
+        [Fact]
+        public async Task UnifiedCatalogEndpoints_FilterByVerticalStayTypeTransportModePriceGuestsAndReturnFacets()
+        {
+            using (var scope = _factory.Services.CreateScope())
+            {
+                var db = scope.ServiceProvider.GetRequiredService<TravelAwayDbContext>();
+                await DevDataSeeder.SeedCatalogAsync(db);
+            }
+
+            // 1. Facets return counts across all 3 verticals, 11 property types, and 10 vehicle types
+            var facets = await _client.GetFromJsonAsync<CatalogFacetsDto>("/api/catalog/facets", JsonOptions);
+            Assert.NotNull(facets);
+            Assert.True(facets!.TotalItems >= 64);
+            Assert.Equal(3, facets.Verticals.Count);
+            Assert.True(facets.PropertyTypes.Count >= 11);
+            Assert.True(facets.VehicleTypes.Count >= 10);
+            Assert.True(facets.Countries.Count >= 10);
+            Assert.True(facets.PriceRange.Max > facets.PriceRange.Min);
+
+            // 2. Unified search across stays filtered by property type (Capsule Hotel) & price range
+            var capsuleStays = await _client.GetFromJsonAsync<PagedResultDto<UnifiedCatalogItemDto>>(
+                "/api/catalog/search?vertical=stay&type=Capsule%20Hotel&maxPrice=5000&sort=price_asc", JsonOptions);
+            Assert.NotNull(capsuleStays);
+            Assert.NotEmpty(capsuleStays!.Items);
+            Assert.All(capsuleStays.Items, i =>
+            {
+                Assert.Equal("stay", i.Vertical);
+                Assert.Contains("Capsule", i.Type, StringComparison.OrdinalIgnoreCase);
+                Assert.True(i.Price <= 5000m);
+            });
+
+            // 3. Unified search across transport filtered by vehicle type (Plane) and guests
+            var flights = await _client.GetFromJsonAsync<PagedResultDto<UnifiedCatalogItemDto>>(
+                "/api/catalog/search?vertical=transport&type=Plane&guests=2&sort=price_asc", JsonOptions);
+            Assert.NotNull(flights);
+            Assert.True(flights!.Items.Count >= 2);
+            Assert.All(flights.Items, i =>
+            {
+                Assert.Equal("transport", i.Vertical);
+                Assert.Equal("Plane", i.Type);
+                Assert.True(i.MaxCapacity >= 2);
+            });
+
+            // 4. Unified search across packages filtered by tag=honeymoon & sorting price_desc
+            var honeymoonPackages = await _client.GetFromJsonAsync<PagedResultDto<UnifiedCatalogItemDto>>(
+                "/api/catalog/search?vertical=package&tag=honeymoon&sort=price_desc&page=1&pageSize=10", JsonOptions);
+            Assert.NotNull(honeymoonPackages);
+            Assert.NotEmpty(honeymoonPackages!.Items);
+            Assert.True(honeymoonPackages.Items.First().Price >= honeymoonPackages.Items.Last().Price);
+
+            // 5. Unified detail endpoint GET /api/catalog/{vertical}/{id}
+            var firstFlight = flights.Items.First();
+            var flightDetail = await _client.GetFromJsonAsync<UnifiedCatalogItemDto>($"/api/catalog/transport/{firstFlight.Id}", JsonOptions);
+            Assert.NotNull(flightDetail);
+            Assert.Equal(firstFlight.Title, flightDetail!.Title);
+
+            // 6. Swagger is disabled outside Development (Testing environment returns 404)
+            var swaggerResp = await _client.GetAsync("/swagger/index.html");
+            Assert.Equal(HttpStatusCode.NotFound, swaggerResp.StatusCode);
+        }
+
+        [Fact]
+        public async Task CanonicalPackagesAdminCrud_CreatesUpdatesAndDeletesPackage()
+        {
+            var loginResponse = await _client.PostAsJsonAsync("/api/auth/admin/login", new LoginDto
+            {
+                Email = TravelAwayApiFactory.AdminEmail,
+                Password = TravelAwayApiFactory.AdminPassword
+            });
+            var adminAuth = await loginResponse.Content.ReadFromJsonAsync<AuthResponseDto>(JsonOptions);
+            Assert.NotNull(adminAuth);
+
+            using var createReq = new HttpRequestMessage(HttpMethod.Post, "/api/packages")
+            {
+                Content = JsonContent.Create(new CreatePackageDto
+                {
+                    PackageName = "Jeju Autumn Foliage Escape",
+                    Destination = "Jeju Island",
+                    City = "Jeju",
+                    Country = "South Korea",
+                    PackageType = "International",
+                    Tier = "Mid-Range",
+                    Tags = "photography,family,relaxation",
+                    Descriptions = "Scenic volcanic autumn foliage across Hallasan and coastal cafes.",
+                    PlacesToVisit = "Hallasan, Seongsan, Aewol",
+                    ItineraryLegs = "Day 1: Arrival | Day 2: Hallasan | Day 3: Departure",
+                    NumberOfDays = 3,
+                    NumberOfNights = 2,
+                    Price = 42000m,
+                    MinGuests = 1,
+                    MaxGuests = 6,
+                    AvailableSeats = 12
+                })
+            };
+            createReq.Headers.Authorization = new AuthenticationHeaderValue("Bearer", adminAuth!.Token);
+            var createResp = await _client.SendAsync(createReq);
+            Assert.Equal(HttpStatusCode.Created, createResp.StatusCode);
+            var created = await createResp.Content.ReadFromJsonAsync<PackageDto>(JsonOptions);
+            Assert.NotNull(created);
+            Assert.Equal("photography,family,relaxation", created!.Tags);
+
+            using var updateReq = new HttpRequestMessage(HttpMethod.Put, $"/api/packages/{created.PackageId}")
+            {
+                Content = JsonContent.Create(new CreatePackageDto
+                {
+                    PackageName = "Jeju Autumn Foliage Escape (Updated)",
+                    Destination = "Jeju Island",
+                    City = "Jeju",
+                    Country = "South Korea",
+                    PackageType = "International",
+                    Tier = "Luxury",
+                    Tags = "photography,luxury",
+                    Descriptions = "Updated volcanic autumn itinerary.",
+                    PlacesToVisit = "Hallasan, Seongsan, Udo Island",
+                    NumberOfDays = 4,
+                    NumberOfNights = 3,
+                    Price = 55000m,
+                    MinGuests = 1,
+                    MaxGuests = 6,
+                    AvailableSeats = 10
+                })
+            };
+            updateReq.Headers.Authorization = new AuthenticationHeaderValue("Bearer", adminAuth.Token);
+            var updateResp = await _client.SendAsync(updateReq);
+            Assert.Equal(HttpStatusCode.OK, updateResp.StatusCode);
+            var updated = await updateResp.Content.ReadFromJsonAsync<PackageDto>(JsonOptions);
+            Assert.Equal("Luxury", updated!.Tier);
+
+            using var deleteReq = new HttpRequestMessage(HttpMethod.Delete, $"/api/packages/{created.PackageId}");
+            deleteReq.Headers.Authorization = new AuthenticationHeaderValue("Bearer", adminAuth.Token);
+            var deleteResp = await _client.SendAsync(deleteReq);
+            Assert.Equal(HttpStatusCode.NoContent, deleteResp.StatusCode);
         }
 
         [Fact]

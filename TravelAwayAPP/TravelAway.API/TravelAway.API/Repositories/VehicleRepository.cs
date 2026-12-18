@@ -40,19 +40,48 @@ namespace TravelAway.API.Repositories
                     v.VehicleName.ToLower().Contains(term) ||
                     v.VehicleType.ToLower().Contains(term) ||
                     (v.City != null && v.City.ToLower().Contains(term)) ||
+                    (v.Origin != null && v.Origin.ToLower().Contains(term)) ||
+                    (v.Destination != null && v.Destination.ToLower().Contains(term)) ||
+                    (v.SeatClass != null && v.SeatClass.ToLower().Contains(term)) ||
                     (v.FuelType != null && v.FuelType.ToLower().Contains(term)));
             }
 
             if (!string.IsNullOrWhiteSpace(filter.VehicleType))
             {
                 var type = filter.VehicleType.Trim().ToLower();
-                query = query.Where(v => v.VehicleType.ToLower() == type);
+                query = query.Where(v => v.VehicleType.ToLower().Contains(type));
             }
 
             if (!string.IsNullOrWhiteSpace(filter.City))
             {
                 var city = filter.City.Trim().ToLower();
-                query = query.Where(v => v.City != null && v.City.ToLower().Contains(city));
+                query = query.Where(v =>
+                    (v.City != null && v.City.ToLower().Contains(city)) ||
+                    (v.Origin != null && v.Origin.ToLower().Contains(city)) ||
+                    (v.Destination != null && v.Destination.ToLower().Contains(city)));
+            }
+
+            if (!string.IsNullOrWhiteSpace(filter.Origin))
+            {
+                var origin = filter.Origin.Trim().ToLower();
+                query = query.Where(v => v.Origin != null && v.Origin.ToLower().Contains(origin));
+            }
+
+            if (!string.IsNullOrWhiteSpace(filter.Destination))
+            {
+                var dest = filter.Destination.Trim().ToLower();
+                query = query.Where(v => v.Destination != null && v.Destination.ToLower().Contains(dest));
+            }
+
+            if (!string.IsNullOrWhiteSpace(filter.PricingUnit))
+            {
+                var unit = filter.PricingUnit.Trim().ToLower();
+                query = query.Where(v => v.PricingUnit.ToLower().Contains(unit));
+            }
+
+            if (filter.MaxStops.HasValue)
+            {
+                query = query.Where(v => v.Stops <= filter.MaxStops.Value);
             }
 
             if (filter.MinSeats.HasValue)
@@ -91,6 +120,16 @@ namespace TravelAway.API.Repositories
             if (filter.DriverIncluded.HasValue)
             {
                 query = query.Where(v => v.DriverIncluded == filter.DriverIncluded.Value);
+            }
+
+            if (filter.GearIncluded.HasValue)
+            {
+                query = query.Where(v => v.GearIncluded == filter.GearIncluded.Value);
+            }
+
+            if (filter.InstantConfirmation.HasValue)
+            {
+                query = query.Where(v => v.InstantConfirmation == filter.InstantConfirmation.Value);
             }
 
             if (!string.IsNullOrWhiteSpace(filter.FuelType))

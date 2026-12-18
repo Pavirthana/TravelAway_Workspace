@@ -280,6 +280,12 @@ namespace TravelAway.API.Migrations
                     b.Property<int>("AvailableRooms")
                         .HasColumnType("int");
 
+                    b.Property<bool>("BeachAccess")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("BreakfastIncluded")
+                        .HasColumnType("bit");
+
                     b.Property<string>("CheckInTime")
                         .IsRequired()
                         .HasMaxLength(20)
@@ -314,6 +320,22 @@ namespace TravelAway.API.Migrations
                     b.Property<string>("Description")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<bool>("FamilyRooms")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("FreeCancellation")
+                        .HasColumnType("bit");
+
+                    b.Property<decimal>("GuestReviewScore")
+                        .HasPrecision(3, 1)
+                        .HasColumnType("decimal(3,1)");
+
+                    b.Property<bool>("HasPool")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("HasWifi")
+                        .HasColumnType("bit");
+
                     b.Property<string>("HotelName")
                         .IsRequired()
                         .HasMaxLength(150)
@@ -329,18 +351,37 @@ namespace TravelAway.API.Migrations
                     b.Property<int>("MaxGuestsPerRoom")
                         .HasColumnType("int");
 
+                    b.Property<bool>("PayAtProperty")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("PetFriendly")
+                        .HasColumnType("bit");
+
                     b.Property<decimal>("Price")
                         .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
+                    b.Property<string>("PropertyType")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(60)
+                        .HasColumnType("nvarchar(60)")
+                        .HasDefaultValue("Hotel");
+
                     b.Property<int>("Rating")
                         .HasColumnType("int");
+
+                    b.Property<string>("RoomOptions")
+                        .HasMaxLength(400)
+                        .HasColumnType("nvarchar(400)");
 
                     b.HasKey("HotelId");
 
                     b.HasIndex("City");
 
                     b.HasIndex("Price");
+
+                    b.HasIndex("PropertyType");
 
                     b.HasIndex("Rating");
 
@@ -410,6 +451,9 @@ namespace TravelAway.API.Migrations
                     b.Property<bool>("IsFeatured")
                         .HasColumnType("bit");
 
+                    b.Property<string>("ItineraryLegs")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<int>("MaxGuests")
                         .HasColumnType("int");
 
@@ -445,15 +489,30 @@ namespace TravelAway.API.Migrations
                         .HasPrecision(3, 2)
                         .HasColumnType("decimal(3,2)");
 
+                    b.Property<string>("Tags")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("Tier")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(40)
+                        .HasColumnType("nvarchar(40)")
+                        .HasDefaultValue("Mid-Range");
+
                     b.HasKey("PackageId");
 
                     b.HasIndex("City");
+
+                    b.HasIndex("Country");
 
                     b.HasIndex("Destination");
 
                     b.HasIndex("PackageType");
 
                     b.HasIndex("Price");
+
+                    b.HasIndex("Tier");
 
                     b.ToTable("Packages");
                 });
@@ -507,6 +566,10 @@ namespace TravelAway.API.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("VehicleId"));
 
+                    b.Property<string>("BaggageAllowance")
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
                     b.Property<string>("City")
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
@@ -519,23 +582,47 @@ namespace TravelAway.API.Migrations
                         .HasMaxLength(10)
                         .HasColumnType("nvarchar(10)");
 
+                    b.Property<string>("Destination")
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
                     b.Property<bool>("DriverIncluded")
                         .HasColumnType("bit");
+
+                    b.Property<int?>("DurationMinutes")
+                        .HasColumnType("int");
 
                     b.Property<string>("FuelType")
                         .HasMaxLength(30)
                         .HasColumnType("nvarchar(30)");
 
+                    b.Property<bool>("GearIncluded")
+                        .HasColumnType("bit");
+
                     b.Property<string>("ImageUrl")
                         .HasMaxLength(500)
                         .HasColumnType("nvarchar(500)");
 
+                    b.Property<bool>("InstantConfirmation")
+                        .HasColumnType("bit");
+
                     b.Property<bool>("IsAvailable")
                         .HasColumnType("bit");
+
+                    b.Property<string>("Origin")
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
 
                     b.Property<decimal>("PricePerDay")
                         .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("PricingUnit")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)")
+                        .HasDefaultValue("per day");
 
                     b.Property<decimal>("RatePerHour")
                         .HasPrecision(18, 2)
@@ -549,7 +636,14 @@ namespace TravelAway.API.Migrations
                         .HasPrecision(3, 2)
                         .HasColumnType("decimal(3,2)");
 
+                    b.Property<string>("SeatClass")
+                        .HasMaxLength(60)
+                        .HasColumnType("nvarchar(60)");
+
                     b.Property<int>("SeatingCapacity")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Stops")
                         .HasColumnType("int");
 
                     b.Property<string>("Transmission")
@@ -570,7 +664,11 @@ namespace TravelAway.API.Migrations
 
                     b.HasIndex("City");
 
+                    b.HasIndex("Destination");
+
                     b.HasIndex("IsAvailable");
+
+                    b.HasIndex("Origin");
 
                     b.HasIndex("VehicleType");
 

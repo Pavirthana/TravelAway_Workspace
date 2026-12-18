@@ -59,6 +59,33 @@ namespace TravelAway.API.Models
         [Range(0, 10000)]
         public int AvailableRooms { get; set; } = 10;
 
+        [Required]
+        [MaxLength(60)]
+        public string PropertyType { get; set; } = "Hotel";
+
+        [Column(TypeName = "decimal(3,1)")]
+        [Range(0, 10)]
+        public decimal GuestReviewScore { get; set; } = 8.5m;
+
+        public bool FreeCancellation { get; set; } = true;
+
+        public bool PayAtProperty { get; set; }
+
+        public bool BreakfastIncluded { get; set; }
+
+        public bool HasWifi { get; set; } = true;
+
+        public bool HasPool { get; set; }
+
+        public bool BeachAccess { get; set; }
+
+        public bool FamilyRooms { get; set; }
+
+        public bool PetFriendly { get; set; }
+
+        [MaxLength(400)]
+        public string? RoomOptions { get; set; }
+
         [MaxLength(20)]
         public string CheckInTime { get; set; } = "14:00";
 

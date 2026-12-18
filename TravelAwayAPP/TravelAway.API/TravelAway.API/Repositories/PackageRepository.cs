@@ -61,6 +61,7 @@ namespace TravelAway.API.Repositories
                     (p.City != null && p.City.ToLower().Contains(term)) ||
                     p.PlacesToVisit.ToLower().Contains(term) ||
                     p.Descriptions.ToLower().Contains(term) ||
+                    (p.Tags != null && p.Tags.ToLower().Contains(term)) ||
                     (p.Country != null && p.Country.ToLower().Contains(term)));
             }
 
@@ -78,6 +79,24 @@ namespace TravelAway.API.Repositories
                     (p.City != null && p.City.ToLower().Contains(dest)) ||
                     p.Destination.ToLower().Contains(dest) ||
                     p.PlacesToVisit.ToLower().Contains(dest));
+            }
+
+            if (!string.IsNullOrWhiteSpace(filter.Country))
+            {
+                var country = filter.Country.Trim().ToLower();
+                query = query.Where(p => p.Country != null && p.Country.ToLower().Contains(country));
+            }
+
+            if (!string.IsNullOrWhiteSpace(filter.Tag))
+            {
+                var tag = filter.Tag.Trim().ToLower();
+                query = query.Where(p => p.Tags != null && p.Tags.ToLower().Contains(tag));
+            }
+
+            if (!string.IsNullOrWhiteSpace(filter.Tier))
+            {
+                var tier = filter.Tier.Trim().ToLower();
+                query = query.Where(p => p.Tier.ToLower() == tier);
             }
 
             if (filter.CategoryId.HasValue)

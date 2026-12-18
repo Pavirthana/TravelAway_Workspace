@@ -35,16 +35,22 @@ namespace TravelAway.API.Data
             {
                 entity.Property(p => p.Price).HasPrecision(18, 2);
                 entity.Property(p => p.Rating).HasPrecision(3, 2);
+                entity.Property(p => p.Tier).HasDefaultValue("Mid-Range");
                 entity.HasIndex(p => p.PackageType);
                 entity.HasIndex(p => p.Destination);
                 entity.HasIndex(p => p.City);
+                entity.HasIndex(p => p.Country);
+                entity.HasIndex(p => p.Tier);
                 entity.HasIndex(p => p.Price);
             });
 
             modelBuilder.Entity<Hotel>(entity =>
             {
                 entity.Property(h => h.Price).HasPrecision(18, 2);
+                entity.Property(h => h.GuestReviewScore).HasPrecision(3, 1);
+                entity.Property(h => h.PropertyType).HasDefaultValue("Hotel");
                 entity.HasIndex(h => h.City);
+                entity.HasIndex(h => h.PropertyType);
                 entity.HasIndex(h => h.Rating);
                 entity.HasIndex(h => h.Price);
             });
@@ -55,8 +61,11 @@ namespace TravelAway.API.Data
                 entity.Property(v => v.RatePerKm).HasPrecision(18, 2);
                 entity.Property(v => v.PricePerDay).HasPrecision(18, 2);
                 entity.Property(v => v.Rating).HasPrecision(3, 2);
+                entity.Property(v => v.PricingUnit).HasDefaultValue("per day");
                 entity.HasIndex(v => v.VehicleType);
                 entity.HasIndex(v => v.City);
+                entity.HasIndex(v => v.Origin);
+                entity.HasIndex(v => v.Destination);
                 entity.HasIndex(v => v.IsAvailable);
             });
 

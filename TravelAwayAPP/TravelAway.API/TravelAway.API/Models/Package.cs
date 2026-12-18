@@ -88,6 +88,14 @@ namespace TravelAway.API.Models
         [Range(0, 5)]
         public decimal Rating { get; set; } = 4.5m;
 
+        [MaxLength(500)]
+        public string? Tags { get; set; }
+
+        [MaxLength(40)]
+        public string Tier { get; set; } = "Mid-Range";
+
+        public string? ItineraryLegs { get; set; }
+
         public bool IsFeatured { get; set; }
 
         public bool IsAvailable { get; set; } = true;

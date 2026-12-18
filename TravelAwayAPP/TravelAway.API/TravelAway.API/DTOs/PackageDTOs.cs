@@ -28,6 +28,9 @@ namespace TravelAway.API.DTOs
         public int MaxGuests { get; set; }
         public int AvailableSeats { get; set; }
         public decimal Rating { get; set; }
+        public string? Tags { get; set; }
+        public string Tier { get; set; } = "Mid-Range";
+        public string? ItineraryLegs { get; set; }
         public bool IsFeatured { get; set; }
         public bool IsAvailable { get; set; }
         public bool IsActive { get; set; }
@@ -100,6 +103,14 @@ namespace TravelAway.API.DTOs
         [Range(0, 5)]
         public decimal Rating { get; set; } = 4.5m;
 
+        [MaxLength(500)]
+        public string? Tags { get; set; }
+
+        [MaxLength(40)]
+        public string Tier { get; set; } = "Mid-Range";
+
+        public string? ItineraryLegs { get; set; }
+
         public bool IsFeatured { get; set; }
 
         public bool IsAvailable { get; set; } = true;
@@ -111,7 +122,10 @@ namespace TravelAway.API.DTOs
         public string? SearchTerm { get; set; }
         public string? PackageType { get; set; }
         public string? City { get; set; }
+        public string? Country { get; set; }
         public string? Destination { get; set; }
+        public string? Tag { get; set; }
+        public string? Tier { get; set; }
         public int? CategoryId { get; set; }
         public decimal? MinPrice { get; set; }
         public decimal? MaxPrice { get; set; }

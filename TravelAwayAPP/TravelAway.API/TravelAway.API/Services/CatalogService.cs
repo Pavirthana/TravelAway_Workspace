@@ -304,5 +304,305 @@ namespace TravelAway.API.Services
 
             return ServiceResult<VehicleDto>.Ok(DtoMapper.ToDto(vehicle));
         }
+
+        public async Task<ServiceResult<PagedResultDto<UnifiedCatalogItemDto>>> SearchUnifiedCatalogAsync(
+            UnifiedCatalogSearchFilterDto filter,
+            CancellationToken cancellationToken = default)
+        {
+            if (filter.MinPrice < 0 || filter.MaxPrice < 0)
+            {
+                return ServiceResult<PagedResultDto<UnifiedCatalogItemDto>>.BadRequest("Price filters cannot be negative.");
+            }
+
+            if (filter.MinPrice.HasValue && filter.MaxPrice.HasValue && filter.MinPrice > filter.MaxPrice)
+            {
+                return ServiceResult<PagedResultDto<UnifiedCatalogItemDto>>.BadRequest("MinPrice cannot be greater than MaxPrice.");
+            }
+
+            if (filter.Guests <= 0 || filter.Rooms <= 0)
+            {
+                return ServiceResult<PagedResultDto<UnifiedCatalogItemDto>>.BadRequest("Guests and Rooms filters must be at least 1.");
+            }
+
+            if (filter.MinRating < 0 || filter.MinRating > 5)
+            {
+                return ServiceResult<PagedResultDto<UnifiedCatalogItemDto>>.BadRequest("MinRating must be between 0 and 5.");
+            }
+
+            if (filter.StartDate.HasValue && filter.EndDate.HasValue && filter.EndDate <= filter.StartDate)
+            {
+                return ServiceResult<PagedResultDto<UnifiedCatalogItemDto>>.BadRequest("EndDate must be after StartDate.");
+            }
+
+            var vertical = NormalizeVertical(filter.Vertical);
+            if (vertical == null)
+            {
+                return ServiceResult<PagedResultDto<UnifiedCatalogItemDto>>.BadRequest(
+                    "Vertical must be one of: all, package, stay, transport.");
+            }
+
+            var searchQuery = !string.IsNullOrWhiteSpace(filter.Q) ? filter.Q : filter.Search;
+            var effectiveSort = !string.IsNullOrWhiteSpace(filter.Sort) ? filter.Sort : filter.SortBy;
+            var combined = new List<UnifiedCatalogItemDto>();
+
+            if (vertical is "all" or "package")
+            {
+                var pkgResult = await _packageRepository.SearchAsync(new PackageFilterDto
+                {
+                    Search = searchQuery,
+                    City = filter.City,
+                    Country = filter.Country,
+                    PackageType = vertical == "package" ? filter.Type : null,
+                    Tag = filter.Tag,
+                    Tier = filter.Tier,
+                    MinPrice = filter.MinPrice,
+                    MaxPrice = filter.MaxPrice,
+                    Guests = filter.Guests,
+                    MinRating = filter.MinRating,
+                    TravelStartDate = filter.StartDate,
+                    TravelEndDate = filter.EndDate,
+                    ActiveOnly = true,
+                    Page = 1,
+                    PageSize = 100
+                }, cancellationToken);
+
+                var pkgItems = pkgResult.Items.Select(DtoMapper.ToUnifiedDto);
+                if (vertical == "all" && !string.IsNullOrWhiteSpace(filter.Type))
+                {
+                    var t = filter.Type.Trim();
+                    pkgItems = pkgItems.Where(i => i.Type.Contains(t, StringComparison.OrdinalIgnoreCase));
+                }
+                combined.AddRange(pkgItems);
+            }
+
+            if (vertical is "all" or "stay")
+            {
+                var stayResult = await _hotelRepository.SearchAsync(new HotelFilterDto
+                {
+                    Search = searchQuery,
+                    City = filter.City,
+                    Country = filter.Country,
+                    PropertyType = filter.Type,
+                    MinPrice = filter.MinPrice,
+                    MaxPrice = filter.MaxPrice,
+                    Guests = filter.Guests,
+                    Rooms = filter.Rooms,
+                    MinRating = filter.MinRating.HasValue ? (int)Math.Floor(filter.MinRating.Value) : null,
+                    CheckInDate = filter.StartDate,
+                    CheckOutDate = filter.EndDate,
+                    FreeCancellation = filter.FreeCancellation,
+                    PayAtProperty = filter.PayAtProperty,
+                    BreakfastIncluded = filter.BreakfastIncluded,
+                    HasWifi = filter.HasWifi,
+                    HasPool = filter.HasPool,
+                    BeachAccess = filter.BeachAccess,
+                    FamilyRooms = filter.FamilyRooms,
+                    PetFriendly = filter.PetFriendly,
+                    OnlyAvailable = true,
+                    Page = 1,
+                    PageSize = 100
+                }, cancellationToken);
+
+                combined.AddRange(stayResult.Items.Select(DtoMapper.ToUnifiedDto));
+            }
+
+            if (vertical is "all" or "transport")
+            {
+                var vehicleResult = await _vehicleRepository.SearchAsync(new VehicleFilterDto
+                {
+                    Search = searchQuery,
+                    City = filter.City,
+                    VehicleType = filter.Type,
+                    Origin = filter.Origin,
+                    Destination = filter.Destination,
+                    MaxStops = filter.MaxStops,
+                    MinPrice = filter.MinPrice,
+                    MaxPrice = filter.MaxPrice,
+                    MinSeats = filter.Guests,
+                    MinRating = filter.MinRating,
+                    GearIncluded = filter.GearIncluded,
+                    InstantConfirmation = filter.InstantConfirmation,
+                    PickupDate = filter.StartDate,
+                    ReturnDate = filter.EndDate,
+                    OnlyAvailable = true,
+                    Page = 1,
+                    PageSize = 100
+                }, cancellationToken);
+
+                combined.AddRange(vehicleResult.Items.Select(DtoMapper.ToUnifiedDto));
+            }
+
+            IEnumerable<UnifiedCatalogItemDto> ordered = (effectiveSort?.Trim().ToLowerInvariant()) switch
+            {
+                "price_asc" => combined.OrderBy(i => i.Price).ThenBy(i => i.Vertical).ThenBy(i => i.Id),
+                "price_desc" => combined.OrderByDescending(i => i.Price).ThenBy(i => i.Vertical).ThenBy(i => i.Id),
+                "price" => (filter.SortDescending ? combined.OrderByDescending(i => i.Price) : combined.OrderBy(i => i.Price)).ThenBy(i => i.Id),
+                "rating_desc" or "rating" => combined.OrderByDescending(i => i.ReviewScore ?? i.Rating * 2m).ThenBy(i => i.Price).ThenBy(i => i.Id),
+                "rating_asc" => combined.OrderBy(i => i.ReviewScore ?? i.Rating * 2m).ThenBy(i => i.Id),
+                "name" => combined.OrderBy(i => i.Title, StringComparer.OrdinalIgnoreCase).ThenBy(i => i.Id),
+                _ => combined.OrderByDescending(i => i.IsFeatured).ThenByDescending(i => i.ReviewScore ?? i.Rating * 2m).ThenBy(i => i.Price).ThenBy(i => i.Id)
+            };
+
+            var totalCount = combined.Count;
+            var page = Math.Max(1, filter.Page);
+            var pageSize = Math.Clamp(filter.PageSize, 1, 100);
+            var pagedItems = ordered
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .ToList();
+
+            return ServiceResult<PagedResultDto<UnifiedCatalogItemDto>>.Ok(new PagedResultDto<UnifiedCatalogItemDto>
+            {
+                Items = pagedItems,
+                TotalCount = totalCount,
+                Page = page,
+                PageSize = pageSize
+            });
+        }
+
+        public async Task<ServiceResult<UnifiedCatalogItemDto>> GetUnifiedItemByIdAsync(
+            string vertical,
+            int id,
+            CancellationToken cancellationToken = default)
+        {
+            if (id <= 0)
+            {
+                return ServiceResult<UnifiedCatalogItemDto>.BadRequest("Item ID must be a positive integer.");
+            }
+
+            var normalized = NormalizeVertical(vertical);
+            switch (normalized)
+            {
+                case "package":
+                    var pkg = await _packageRepository.GetByIdAsync(id, cancellationToken);
+                    return pkg == null
+                        ? ServiceResult<UnifiedCatalogItemDto>.NotFound($"Package with ID {id} was not found.")
+                        : ServiceResult<UnifiedCatalogItemDto>.Ok(DtoMapper.ToUnifiedDto(pkg));
+
+                case "stay":
+                    var hotel = await _hotelRepository.GetByIdAsync(id, cancellationToken);
+                    return hotel == null
+                        ? ServiceResult<UnifiedCatalogItemDto>.NotFound($"Stay with ID {id} was not found.")
+                        : ServiceResult<UnifiedCatalogItemDto>.Ok(DtoMapper.ToUnifiedDto(hotel));
+
+                case "transport":
+                    var vehicle = await _vehicleRepository.GetByIdAsync(id, cancellationToken);
+                    return vehicle == null
+                        ? ServiceResult<UnifiedCatalogItemDto>.NotFound($"Transport option with ID {id} was not found.")
+                        : ServiceResult<UnifiedCatalogItemDto>.Ok(DtoMapper.ToUnifiedDto(vehicle));
+
+                default:
+                    return ServiceResult<UnifiedCatalogItemDto>.BadRequest("Vertical must be one of: package, stay, transport.");
+            }
+        }
+
+        public async Task<CatalogFacetsDto> GetCatalogFacetsAsync(
+            CancellationToken cancellationToken = default)
+        {
+            var packages = (await _packageRepository.GetAllAsync(cancellationToken))
+                .Where(p => p.IsActive && p.IsAvailable)
+                .ToList();
+            var stays = (await _hotelRepository.GetAllAsync(cancellationToken))
+                .Where(h => h.IsAvailable)
+                .ToList();
+            var vehicles = (await _vehicleRepository.GetAllAsync(cancellationToken))
+                .Where(v => v.IsAvailable)
+                .ToList();
+
+            var allCities = packages.Select(p => p.City ?? p.Destination)
+                .Concat(stays.Select(h => h.City))
+                .Concat(vehicles.Select(v => v.City ?? v.Origin ?? string.Empty))
+                .Where(c => !string.IsNullOrWhiteSpace(c))
+                .GroupBy(c => c.Trim(), StringComparer.OrdinalIgnoreCase)
+                .Select(g => new FacetCountDto { Value = g.First().Trim(), Count = g.Count() })
+                .OrderByDescending(f => f.Count)
+                .ThenBy(f => f.Value)
+                .ToList();
+
+            var allCountries = packages.Select(p => p.Country)
+                .Concat(stays.Select(h => h.Country))
+                .Where(c => !string.IsNullOrWhiteSpace(c))
+                .GroupBy(c => c!.Trim(), StringComparer.OrdinalIgnoreCase)
+                .Select(g => new FacetCountDto { Value = g.First()!.Trim(), Count = g.Count() })
+                .OrderByDescending(f => f.Count)
+                .ThenBy(f => f.Value)
+                .ToList();
+
+            var propertyTypes = stays
+                .Where(h => !string.IsNullOrWhiteSpace(h.PropertyType))
+                .GroupBy(h => h.PropertyType.Trim(), StringComparer.OrdinalIgnoreCase)
+                .Select(g => new FacetCountDto { Value = g.First().PropertyType.Trim(), Count = g.Count() })
+                .OrderByDescending(f => f.Count)
+                .ThenBy(f => f.Value)
+                .ToList();
+
+            var vehicleTypes = vehicles
+                .Where(v => !string.IsNullOrWhiteSpace(v.VehicleType))
+                .GroupBy(v => v.VehicleType.Trim(), StringComparer.OrdinalIgnoreCase)
+                .Select(g => new FacetCountDto { Value = g.First().VehicleType.Trim(), Count = g.Count() })
+                .OrderByDescending(f => f.Count)
+                .ThenBy(f => f.Value)
+                .ToList();
+
+            var packageTags = packages
+                .Where(p => !string.IsNullOrWhiteSpace(p.Tags))
+                .SelectMany(p => p.Tags!.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+                .GroupBy(t => t, StringComparer.OrdinalIgnoreCase)
+                .Select(g => new FacetCountDto { Value = g.Key.ToLowerInvariant(), Count = g.Count() })
+                .OrderByDescending(f => f.Count)
+                .ThenBy(f => f.Value)
+                .ToList();
+
+            var packageTiers = packages
+                .Where(p => !string.IsNullOrWhiteSpace(p.Tier))
+                .GroupBy(p => p.Tier.Trim(), StringComparer.OrdinalIgnoreCase)
+                .Select(g => new FacetCountDto { Value = g.First().Tier.Trim(), Count = g.Count() })
+                .OrderByDescending(f => f.Count)
+                .ToList();
+
+            var allPrices = packages.Select(p => p.Price)
+                .Concat(stays.Select(h => h.Price))
+                .Concat(vehicles.Select(v => v.PricePerDay > 0 ? v.PricePerDay : v.RatePerHour * 8m))
+                .ToList();
+
+            return new CatalogFacetsDto
+            {
+                TotalItems = packages.Count + stays.Count + vehicles.Count,
+                Verticals = new[]
+                {
+                    new FacetCountDto { Value = "package", Count = packages.Count },
+                    new FacetCountDto { Value = "stay", Count = stays.Count },
+                    new FacetCountDto { Value = "transport", Count = vehicles.Count }
+                },
+                Cities = allCities,
+                Countries = allCountries,
+                PropertyTypes = propertyTypes,
+                VehicleTypes = vehicleTypes,
+                PackageTags = packageTags,
+                PackageTiers = packageTiers,
+                PriceRange = new PriceRangeDto
+                {
+                    Min = allPrices.Count > 0 ? allPrices.Min() : 0m,
+                    Max = allPrices.Count > 0 ? allPrices.Max() : 0m
+                }
+            };
+        }
+
+        private static string? NormalizeVertical(string? raw)
+        {
+            if (string.IsNullOrWhiteSpace(raw))
+            {
+                return "all";
+            }
+
+            return raw.Trim().ToLowerInvariant() switch
+            {
+                "all" => "all",
+                "package" or "packages" => "package",
+                "stay" or "stays" or "hotel" or "hotels" => "stay",
+                "transport" or "vehicle" or "vehicles" => "transport",
+                _ => null
+            };
+        }
     }
 }
