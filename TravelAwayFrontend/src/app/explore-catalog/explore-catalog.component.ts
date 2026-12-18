@@ -6,6 +6,7 @@ import { CustomerService } from '../travelaway-services/customer-service/custome
 import { PwaService } from '../travelaway-services/pwa-service/pwa.service';
 import { ToastService } from '../travelaway-services/toast-service/toast.service';
 import { TripCartService } from '../travelaway-services/trip-cart-service/trip-cart.service';
+import { GuideService } from '../travelaway-services/guide-service/guide.service';
 import {
   CatalogVertical,
   ICatalogFacets,
@@ -187,6 +188,9 @@ import {
                   <small class="text-muted">{{ item.pricingUnit }}</small>
                 </div>
                 <div style="display:flex; gap:6px;">
+                  <a class="btn btn-info btn-sm" [routerLink]="['/guides', resolveGuideSlug(item)]" title="Door-to-Door Survival Guide">
+                    <i class="fa fa-map-signs"></i> Guide
+                  </a>
                   <button type="button" class="btn btn-default btn-sm" (click)="openItem(item)">
                     Details
                   </button>
@@ -274,10 +278,15 @@ export class ExploreCatalogComponent implements OnInit, OnDestroy {
     private customerService: CustomerService,
     private pwaService: PwaService,
     private tripCartService: TripCartService,
+    private guideService: GuideService,
     private toastService: ToastService,
     private route: ActivatedRoute,
     private router: Router
   ) { }
+
+  resolveGuideSlug(item: IUnifiedCatalogItem): string {
+    return this.guideService.resolveSlugForDestination(`${item.city || ''} ${item.country || ''} ${item.title || ''}`);
+  }
 
   ngOnInit(): void {
     this.sub.add(

@@ -21,6 +21,7 @@ import { ExploreCatalogComponent } from './explore-catalog/explore-catalog.compo
 import { TripCartComponent } from './trip-cart/trip-cart.component';
 import { OfflineItinerariesComponent } from './offline-itineraries/offline-itineraries.component';
 import { ManagePackagesComponent } from './manage-packages/manage-packages.component';
+import { TripCompanionComponent } from './trip-companion/trip-companion.component';
 import { authGuard } from './core/guards/auth.guard';
 import { adminGuard } from './core/guards/admin.guard';
 
@@ -28,6 +29,8 @@ const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
   { path: 'home', component: HomeComponent },
   { path: 'explore', component: ExploreCatalogComponent },
+  { path: 'guides', component: TripCompanionComponent },
+  { path: 'guides/:slug', component: TripCompanionComponent },
   { path: 'packages', component: PackagesComponent },
   { path: 'stays', component: ViewHotelComponent },
   { path: 'hotel', component: ViewHotelComponent },
@@ -82,4 +85,5 @@ export const allRoute = [
   TripCartComponent,
   OfflineItinerariesComponent,
   ManagePackagesComponent,
+  TripCompanionComponent,
 ];

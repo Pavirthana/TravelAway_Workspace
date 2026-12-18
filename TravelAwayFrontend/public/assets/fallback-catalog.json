@@ -1,19 +1,19 @@
 {
-  "version": "2.0.0",
+  "version": "2.1.0",
   "generatedFor": "Offline / Cold-Start Fallback Preview Catalog",
   "packages": [
     {
       "packageId": 1001,
-      "packageName": "Phu Quoc Sunset Town & Hon Thom Cable Car Escape",
+      "packageName": "Phu Quoc Sunset Town \u0026 Hon Thom Cable Car Escape",
       "destination": "Phu Quoc",
       "city": "Phu Quoc",
       "country": "Vietnam",
       "packageType": "International",
       "tier": "Mid-Range",
       "tags": "honeymoon,photography,relaxation",
-      "descriptions": "Ride the world's longest over-sea cable car to Hon Thom, watch Mediterranean sunsets at Kiss Bridge, and snorkel turquoise southern islets.",
+      "descriptions": "Ride the world\u0027s longest over-sea cable car to Hon Thom, watch Mediterranean sunsets at Kiss Bridge, and snorkel turquoise southern islets.",
       "placesToVisit": "Sunset Town, Kiss Bridge, Hon Thom Cable Car, Sao Beach, Grand World",
-      "itineraryLegs": "Day 1: Arrive PQC & Sunset Town promenade | Day 2: Hon Thom Cable Car & Aquatopia | Day 3: 4-Island speedboat snorkeling | Day 4: Sao Beach & night market | Day 5: Departure",
+      "itineraryLegs": "Day 1: Arrive PQC \u0026 Sunset Town promenade | Day 2: Hon Thom Cable Car \u0026 Aquatopia | Day 3: 4-Island speedboat snorkeling | Day 4: Sao Beach \u0026 night market | Day 5: Departure",
       "numberOfDays": 5,
       "numberOfNights": 4,
       "price": 38500,
@@ -29,16 +29,16 @@
     },
     {
       "packageId": 1002,
-      "packageName": "Phu Quoc Vinpearl & VinWonders Family Adventure",
+      "packageName": "Phu Quoc Vinpearl \u0026 VinWonders Family Adventure",
       "destination": "Phu Quoc",
       "city": "Phu Quoc",
       "country": "Vietnam",
       "packageType": "International",
       "tier": "Luxury",
       "tags": "family,relaxation,luxury",
-      "descriptions": "All-in-one North Phu Quoc family resort getaway with skip-the-line VinWonders & Vinpearl Safari passes and private transfers.",
+      "descriptions": "All-in-one North Phu Quoc family resort getaway with skip-the-line VinWonders \u0026 Vinpearl Safari passes and private transfers.",
       "placesToVisit": "VinWonders Theme Park, Vinpearl Safari, Grand World Venice Canals, Starfish Beach",
-      "itineraryLegs": "Day 1: Resort check-in & Grand World Venice show | Day 2: Full-day VinWonders theme park | Day 3: Vinpearl Safari & beach club | Day 4: Starfish Beach | Day 5: Departure",
+      "itineraryLegs": "Day 1: Resort check-in \u0026 Grand World Venice show | Day 2: Full-day VinWonders theme park | Day 3: Vinpearl Safari \u0026 beach club | Day 4: Starfish Beach | Day 5: Departure",
       "numberOfDays": 5,
       "numberOfNights": 4,
       "price": 52000,
@@ -54,8 +54,8 @@
     },
     {
       "packageId": 1003,
-      "packageName": "Cebu, Moalboal Sardine Run & Kawasan Canyoneering",
-      "destination": "Cebu & Moalboal",
+      "packageName": "Cebu, Moalboal Sardine Run \u0026 Kawasan Canyoneering",
+      "destination": "Cebu \u0026 Moalboal",
       "city": "Cebu",
       "country": "Philippines",
       "packageType": "International",
@@ -63,7 +63,7 @@
       "tags": "adventure,friends,photography",
       "descriptions": "Swim amid millions of shimmering sardines in Moalboal, leap into turquoise Kawasan canyons, and savor Cebu lechon.",
       "placesToVisit": "Moalboal Sardine Run, Pescador Island, Kawasan Falls Canyoneering, Cebu Heritage",
-      "itineraryLegs": "Day 1: Cebu arrival & transfer to Moalboal | Day 2: Sardine run & sea turtle snorkel | Day 3: Kawasan Falls canyoneering | Day 4: Cebu city heritage | Day 5: Departure",
+      "itineraryLegs": "Day 1: Cebu arrival \u0026 transfer to Moalboal | Day 2: Sardine run \u0026 sea turtle snorkel | Day 3: Kawasan Falls canyoneering | Day 4: Cebu city heritage | Day 5: Departure",
       "numberOfDays": 5,
       "numberOfNights": 4,
       "price": 34500,
@@ -79,8 +79,8 @@
     },
     {
       "packageId": 1004,
-      "packageName": "Bohol Chocolate Hills & Balicasag Island Hopping",
-      "destination": "Bohol & Panglao",
+      "packageName": "Bohol Chocolate Hills \u0026 Balicasag Island Hopping",
+      "destination": "Bohol \u0026 Panglao",
       "city": "Bohol",
       "country": "Philippines",
       "packageType": "International",
@@ -88,7 +88,7 @@
       "tags": "family,honeymoon,photography,relaxation",
       "descriptions": "Ferry into Bohol for Chocolate Hills, Tarsier Sanctuary, Loboc River floating lunch, and Balicasag reef snorkeling.",
       "placesToVisit": "Chocolate Hills, Tarsier Sanctuary, Loboc River Cruise, Balicasag Reef, Alona Beach",
-      "itineraryLegs": "Day 1: Fast ferry to Tagbilaran & Panglao | Day 2: Balicasag reef & Virgin Island | Day 3: Chocolate Hills & Loboc cruise | Day 4: Departure",
+      "itineraryLegs": "Day 1: Fast ferry to Tagbilaran \u0026 Panglao | Day 2: Balicasag reef \u0026 Virgin Island | Day 3: Chocolate Hills \u0026 Loboc cruise | Day 4: Departure",
       "numberOfDays": 4,
       "numberOfNights": 3,
       "price": 31500,
@@ -104,7 +104,7 @@
     },
     {
       "packageId": 1005,
-      "packageName": "Seoul Royal Palaces, Bukchon & Street Food Discovery",
+      "packageName": "Seoul Royal Palaces, Bukchon \u0026 Street Food Discovery",
       "destination": "Seoul",
       "city": "Seoul",
       "country": "South Korea",
@@ -113,7 +113,7 @@
       "tags": "photography,friends,solo,family",
       "descriptions": "Experience centuries-old palaces, hanbok photo walks in Bukchon, Gwangjang night markets, and Seongsu cafe hopping.",
       "placesToVisit": "Gyeongbokgung Palace, Bukchon Hanok Village, Myeongdong, N Seoul Tower, Hongdae",
-      "itineraryLegs": "Day 1: Arrive ICN via AREX & Myeongdong | Day 2: Gyeongbokgung, Bukchon & Insadong | Day 3: Nami Island day trip | Day 4: Seongsu & Han River cruise | Day 5: Departure",
+      "itineraryLegs": "Day 1: Arrive ICN via AREX \u0026 Myeongdong | Day 2: Gyeongbokgung, Bukchon \u0026 Insadong | Day 3: Nami Island day trip | Day 4: Seongsu \u0026 Han River cruise | Day 5: Departure",
       "numberOfDays": 5,
       "numberOfNights": 4,
       "price": 56000,
@@ -129,21 +129,21 @@
     },
     {
       "packageId": 1006,
-      "packageName": "Gangwon Alpine Peaks, Nami Island & East Sea Escape",
+      "packageName": "Gangwon Alpine Peaks, Nami Island \u0026 East Sea Escape",
       "destination": "Gangwon",
       "city": "Gangwon",
       "country": "South Korea",
       "packageType": "International",
       "tier": "Mid-Range",
       "tags": "family,relaxation,photography,adventure",
-      "descriptions": "High-speed KTX escape into Gangwon's emerald mountain ridges, Seoraksan cable car, and Gangneung seaside coffee street.",
+      "descriptions": "High-speed KTX escape into Gangwon\u0027s emerald mountain ridges, Seoraksan cable car, and Gangneung seaside coffee street.",
       "placesToVisit": "Seoraksan National Park, Nami Island, Gangneung Coffee Street, Sokcho Beach",
-      "itineraryLegs": "Day 1: KTX to Gangneung & Anmok Coffee Street | Day 2: Seoraksan cable car | Day 3: Nami Island & Petite France | Day 4: Return to Seoul",
+      "itineraryLegs": "Day 1: KTX to Gangneung \u0026 Anmok Coffee Street | Day 2: Seoraksan cable car | Day 3: Nami Island \u0026 Petite France | Day 4: Return to Seoul",
       "numberOfDays": 4,
       "numberOfNights": 3,
       "price": 45500,
       "currency": "INR",
-      "accommodation": "Gangwon Mountain Resort & Glamping",
+      "accommodation": "Gangwon Mountain Resort \u0026 Glamping",
       "minGuests": 1,
       "maxGuests": 8,
       "availableSeats": 18,
@@ -154,8 +154,8 @@
     },
     {
       "packageId": 1007,
-      "packageName": "Hosur Coffee Hills & Denkanikottai Nature Weekend",
-      "destination": "Hosur & Krishnagiri",
+      "packageName": "Hosur Coffee Hills \u0026 Denkanikottai Nature Weekend",
+      "destination": "Hosur \u0026 Krishnagiri",
       "city": "Hosur",
       "country": "India",
       "packageType": "Domestic",
@@ -163,7 +163,7 @@
       "tags": "family,friends,budget,relaxation",
       "descriptions": "Breezy hill-border weekend from Hosur featuring sunrise temple panoramas, reservoir cycling, and Hogenakkal Falls.",
       "placesToVisit": "Chandira Choodeswarar Temple, Kelavarapalli Dam, Denkanikottai Forest, Hogenakkal Falls",
-      "itineraryLegs": "Day 1: Hosur sunset temple & local cuisine | Day 2: Kelavarapalli Dam & Hogenakkal coracle ride | Day 3: Rose gardens & departure",
+      "itineraryLegs": "Day 1: Hosur sunset temple \u0026 local cuisine | Day 2: Kelavarapalli Dam \u0026 Hogenakkal coracle ride | Day 3: Rose gardens \u0026 departure",
       "numberOfDays": 3,
       "numberOfNights": 2,
       "price": 8500,
@@ -188,7 +188,7 @@
       "tags": "friends,relaxation,budget",
       "descriptions": "Four days of golden beaches, Portuguese heritage walks, spice plantations, and Mandovi sunset cruises.",
       "placesToVisit": "Baga Beach, Old Goa Churches, Dudhsagar Falls, Chapora Fort",
-      "itineraryLegs": "Day 1: North Goa beaches | Day 2: Old Goa heritage & spice plantation | Day 3: Dudhsagar Falls | Day 4: Departure",
+      "itineraryLegs": "Day 1: North Goa beaches | Day 2: Old Goa heritage \u0026 spice plantation | Day 3: Dudhsagar Falls | Day 4: Departure",
       "numberOfDays": 4,
       "numberOfNights": 3,
       "price": 14500,
@@ -204,8 +204,8 @@
     },
     {
       "packageId": 1009,
-      "packageName": "Tokyo & Kyoto Heritage Shinkansen Express",
-      "destination": "Tokyo & Kyoto",
+      "packageName": "Tokyo \u0026 Kyoto Heritage Shinkansen Express",
+      "destination": "Tokyo \u0026 Kyoto",
       "city": "Tokyo",
       "country": "Japan",
       "packageType": "International",
@@ -213,12 +213,12 @@
       "tags": "photography,honeymoon,luxury,family",
       "descriptions": "Shinkansen bullet train journey blending neon Tokyo districts with serene Kyoto temples and ryokan onsen.",
       "placesToVisit": "Shibuya, Senso-ji, Mount Fuji, Fushimi Inari, Arashiyama Bamboo Grove",
-      "itineraryLegs": "Day 1-3: Tokyo & Mt. Fuji | Day 4: Shinkansen to Kyoto | Day 5-7: Fushimi Inari, Gion & Nara | Day 8: Departure",
+      "itineraryLegs": "Day 1-3: Tokyo \u0026 Mt. Fuji | Day 4: Shinkansen to Kyoto | Day 5-7: Fushimi Inari, Gion \u0026 Nara | Day 8: Departure",
       "numberOfDays": 8,
       "numberOfNights": 7,
       "price": 112000,
       "currency": "INR",
-      "accommodation": "City Hotel + Traditional Ryokan",
+      "accommodation": "City Hotel \u002B Traditional Ryokan",
       "minGuests": 1,
       "maxGuests": 6,
       "availableSeats": 14,
@@ -238,12 +238,12 @@
       "tags": "honeymoon,photography,luxury,family",
       "descriptions": "Scenic panoramic Swiss Travel Pass across Zurich, Lucerne, Interlaken, and the Top of Europe at Jungfraujoch.",
       "placesToVisit": "Zurich Old Town, Mount Pilatus, Interlaken, Jungfraujoch, Lucerne",
-      "itineraryLegs": "Day 1: Zurich lakeside | Day 2: Lucerne & Mt. Pilatus | Day 3-5: Interlaken & Jungfraujoch | Day 6: GoldenPass express | Day 7: Departure",
+      "itineraryLegs": "Day 1: Zurich lakeside | Day 2: Lucerne \u0026 Mt. Pilatus | Day 3-5: Interlaken \u0026 Jungfraujoch | Day 6: GoldenPass express | Day 7: Departure",
       "numberOfDays": 7,
       "numberOfNights": 6,
       "price": 92000,
       "currency": "INR",
-      "accommodation": "4-Star City & Alpine Hotels",
+      "accommodation": "4-Star City \u0026 Alpine Hotels",
       "minGuests": 1,
       "maxGuests": 8,
       "availableSeats": 14,
@@ -263,7 +263,7 @@
       "tags": "honeymoon,photography,relaxation",
       "descriptions": "Ubud rice terraces, Uluwatu cliff temples, snorkeling in Nusa Penida, and beachfront leisure.",
       "placesToVisit": "Ubud, Tegallalang Rice Terraces, Uluwatu Temple, Nusa Penida",
-      "itineraryLegs": "Day 1: Seminyak check-in | Day 2: Uluwatu sunset | Day 3: Nusa Penida | Day 4-5: Ubud waterfalls & spa | Day 6: Departure",
+      "itineraryLegs": "Day 1: Seminyak check-in | Day 2: Uluwatu sunset | Day 3: Nusa Penida | Day 4-5: Ubud waterfalls \u0026 spa | Day 6: Departure",
       "numberOfDays": 6,
       "numberOfNights": 5,
       "price": 54000,
@@ -279,7 +279,7 @@
     },
     {
       "packageId": 1012,
-      "packageName": "Singapore Gardens, Sentosa & Marina Bay Family Pass",
+      "packageName": "Singapore Gardens, Sentosa \u0026 Marina Bay Family Pass",
       "destination": "Singapore",
       "city": "Singapore",
       "country": "Singapore",
@@ -288,7 +288,7 @@
       "tags": "family,photography,relaxation",
       "descriptions": "Stress-free city-state family getaway with MRT passes, Gardens by the Bay domes, and Sentosa island fun.",
       "placesToVisit": "Gardens by the Bay, Universal Studios Sentosa, Night Safari, Jewel Changi",
-      "itineraryLegs": "Day 1: Jewel Changi & Marina Bay | Day 2: Universal Studios Sentosa | Day 3: Gardens by the Bay & Night Safari | Day 4: Departure",
+      "itineraryLegs": "Day 1: Jewel Changi \u0026 Marina Bay | Day 2: Universal Studios Sentosa | Day 3: Gardens by the Bay \u0026 Night Safari | Day 4: Departure",
       "numberOfDays": 4,
       "numberOfNights": 3,
       "price": 49000,
@@ -605,14 +605,14 @@
   "transport": [
     {
       "vehicleId": 3001,
-      "vehicleName": "Korean Air / VietJet Direct Flight (ICN → PQC)",
+      "vehicleName": "Korean Air / VietJet Direct Flight (ICN \u2192 PQC)",
       "vehicleType": "Plane",
       "origin": "Seoul Incheon (ICN)",
       "destination": "Phu Quoc (PQC)",
       "city": "Seoul",
       "durationMinutes": 345,
       "stops": 0,
-      "baggageAllowance": "23kg checked + 7kg cabin",
+      "baggageAllowance": "23kg checked \u002B 7kg cabin",
       "seatClass": "Economy Flex",
       "pricingUnit": "per trip",
       "pricePerDay": 21500,
@@ -630,14 +630,14 @@
     },
     {
       "vehicleId": 3002,
-      "vehicleName": "Korail KTX-Eum High-Speed Train (Seoul → Gangneung)",
+      "vehicleName": "Korail KTX-Eum High-Speed Train (Seoul \u2192 Gangneung)",
       "vehicleType": "Train",
       "origin": "Seoul Station",
       "destination": "Gangneung Station",
       "city": "Seoul",
       "durationMinutes": 115,
       "stops": 2,
-      "baggageAllowance": "2 large suitcases + carry-on",
+      "baggageAllowance": "2 large suitcases \u002B carry-on",
       "seatClass": "First Class",
       "pricingUnit": "per trip",
       "pricePerDay": 2400,
@@ -655,7 +655,7 @@
     },
     {
       "vehicleId": 3003,
-      "vehicleName": "Ceres & V-Hire AC Intercity Coach (Cebu → Moalboal)",
+      "vehicleName": "Ceres \u0026 V-Hire AC Intercity Coach (Cebu \u2192 Moalboal)",
       "vehicleType": "Intercity Bus",
       "origin": "Cebu South Bus Terminal",
       "destination": "Moalboal Town Center",
@@ -680,14 +680,14 @@
     },
     {
       "vehicleId": 3004,
-      "vehicleName": "OceanJet Fast Ferry (Cebu Pier 1 → Bohol Tagbilaran)",
+      "vehicleName": "OceanJet Fast Ferry (Cebu Pier 1 \u2192 Bohol Tagbilaran)",
       "vehicleType": "Ferry / Boat",
       "origin": "Cebu Pier 1",
       "destination": "Bohol Tagbilaran Port",
       "city": "Bohol",
       "durationMinutes": 120,
       "stops": 0,
-      "baggageAllowance": "15kg check-in + 1 hand carry",
+      "baggageAllowance": "15kg check-in \u002B 1 hand carry",
       "seatClass": "Tourist AC / Open Air",
       "pricingUnit": "per trip",
       "pricePerDay": 1500,
@@ -712,7 +712,7 @@
       "city": "Goa",
       "durationMinutes": 480,
       "stops": 0,
-      "baggageAllowance": "4 large suitcases + daypacks",
+      "baggageAllowance": "4 large suitcases \u002B daypacks",
       "seatClass": "Private Chauffeur",
       "pricingUnit": "per day",
       "pricePerDay": 3400,
@@ -730,7 +730,7 @@
     },
     {
       "vehicleId": 3006,
-      "vehicleName": "Force Traveller Group Minivan (Hosur ↔ Bengaluru)",
+      "vehicleName": "Force Traveller Group Minivan (Hosur \u2194 Bengaluru)",
       "vehicleType": "Van / Minivan",
       "origin": "Hosur Bus Hub",
       "destination": "Bengaluru KIA / Hogenakkal",
@@ -762,8 +762,8 @@
       "city": "Phu Quoc",
       "durationMinutes": 35,
       "stops": 0,
-      "baggageAllowance": "3 suitcases + 3 cabin bags",
-      "seatClass": "Private Meet & Greet",
+      "baggageAllowance": "3 suitcases \u002B 3 cabin bags",
+      "seatClass": "Private Meet \u0026 Greet",
       "pricingUnit": "per trip",
       "pricePerDay": 1100,
       "ratePerHour": 550,
@@ -787,7 +787,7 @@
       "city": "Phu Quoc",
       "durationMinutes": 1440,
       "stops": 0,
-      "baggageAllowance": "Under-seat storage + phone mount",
+      "baggageAllowance": "Under-seat storage \u002B phone mount",
       "seatClass": "Self-Drive",
       "pricingUnit": "per day",
       "pricePerDay": 650,
@@ -805,14 +805,14 @@
     },
     {
       "vehicleId": 3009,
-      "vehicleName": "Jeju & Gangneung Coastal E-Bike Cruiser",
+      "vehicleName": "Jeju \u0026 Gangneung Coastal E-Bike Cruiser",
       "vehicleType": "E-Bike",
       "origin": "Gangneung / Jeju Pier Bike Hub",
       "destination": "Coastal Bike Path Loop",
       "city": "Gangwon",
       "durationMinutes": 240,
       "stops": 0,
-      "baggageAllowance": "Front basket + lock + charger",
+      "baggageAllowance": "Front basket \u002B lock \u002B charger",
       "seatClass": "Pedal-Assist 70km Range",
       "pricingUnit": "per hour",
       "pricePerDay": 900,
@@ -830,14 +830,14 @@
     },
     {
       "vehicleId": 3010,
-      "vehicleName": "Intramuros Bamboo & City Heritage Bicycle",
+      "vehicleName": "Intramuros Bamboo \u0026 City Heritage Bicycle",
       "vehicleType": "Bicycle / Cycle",
       "origin": "Manila Intramuros / Hoi An Hub",
       "destination": "Old Town Guided or Self-Ride",
       "city": "Manila",
       "durationMinutes": 180,
       "stops": 0,
-      "baggageAllowance": "Rattan basket + water bottle holder",
+      "baggageAllowance": "Rattan basket \u002B water bottle holder",
       "seatClass": "Eco City Cycle",
       "pricingUnit": "per hour",
       "pricePerDay": 420,
@@ -852,6 +852,3079 @@
       "gearIncluded": true,
       "instantConfirmation": true,
       "isAvailable": true
+    }
+  ],
+  "guides": [
+    {
+      "id": 5,
+      "slug": "bali",
+      "destinationName": "Bali Island",
+      "country": "Indonesia",
+      "region": "Southeast Asia",
+      "heroSubtitle": "Ngurah Rai Airport (DPS), Ubud rice terraces, Uluwatu clifftop temples, Canggu \u0026 Nusa Penida.",
+      "passportValidityRule": "Passport strictly valid for 6\u002B months beyond arrival with zero water damage or torn pages (Indonesia enforces undamaged passport rules strictly).",
+      "visaSummary": "India, South Korea, USA, EU, and UK qualify for the 30-day Indonesia e-VOA (IDR 500,000, apply online at evisa.imigrasi.go.id to use fast Autogates!). Singapore \u0026 Philippines enter 30-day Visa-Free.",
+      "visaByNationality": [
+        {
+          "nationality": "India / South Korea / USA / EU / UK",
+          "visaType": "Indonesia e-VOA (IDR 500,000 / ~\u20B92,700)",
+          "maxStay": "30 days (extendable \u002B30)",
+          "notes": "Apply online before flying so you can breeze through DPS Automated E-Gates in 60 seconds!",
+          "officialPortalUrl": "https://evisa.imigrasi.go.id"
+        },
+        {
+          "nationality": "Singapore / Philippines",
+          "visaType": "30-Day ASEAN Visa-Free",
+          "maxStay": "30 days",
+          "notes": "Still complete Customs QR (ecd.beacukai.go.id) and Bali Tourist Levy (IDR 150,000).",
+          "officialPortalUrl": "https://lovebali.baliprov.go.id"
+        }
+      ],
+      "arrivalCardNotes": "Complete 2 free/official digital steps before landing: (1) Electronic Customs Declaration (ecd.beacukai.go.id) within 3 days, and (2) Love Bali Tourist Levy (IDR 150,000 at lovebali.baliprov.go.id).",
+      "customsRules": "Duty-free: 1L alcohol, 200 cigarettes. Declare \u003E IDR 100 million cash. Strict zero-tolerance narcotics law; carry doctor prescriptions for controlled medications.",
+      "bestSeasons": "April \u2013 October (Dry season \u2014 sunny beaches, calm Nusa Penida crossings \u0026 clear Mount Batur sunrises).",
+      "weatherProfile": "26\u00B0C\u201332\u00B0C coastal; Ubud hills are slightly cooler \u0026 breezier (22\u00B0C\u201328\u00B0C).",
+      "dressCode": "Modest shoulders \u0026 sarong covering knees inside temples; smart beachwear in Seminyak/Canggu.",
+      "localCurrency": "IDR (Indonesian Rupiah)",
+      "emergencyNumbers": {
+        "police": "110",
+        "ambulance": "118 / 119",
+        "touristPolice": "\u002B62 361 224 111 (Bali Tourist Police)",
+        "embassyNotes": "Consulates (India, Australia, Japan, US Consular Agency) operate in Denpasar/Sanur."
+      },
+      "officialPortals": [
+        {
+          "name": "Indonesia Official e-VOA Portal",
+          "category": "Government / Visa",
+          "url": "https://evisa.imigrasi.go.id",
+          "description": "Official immigration portal unlocking DPS Autogates.",
+          "isOfficialGovernment": true
+        },
+        {
+          "name": "Love Bali Official Tourist Levy",
+          "category": "Government Levy",
+          "url": "https://lovebali.baliprov.go.id",
+          "description": "Official IDR 150,000 Bali tourism conservation levy.",
+          "isOfficialGovernment": true
+        },
+        {
+          "name": "Klook Bali \u0026 Nusa Penida",
+          "category": "Trusted Booking",
+          "url": "https://www.klook.com/city/8-bali-things-to-do/",
+          "description": "Fast boats to Nusa Penida, Uluwatu Kecak Dance \u0026 private full-day drivers.",
+          "isOfficialGovernment": false
+        }
+      ],
+      "hotelCheckInGuide": {
+        "standardCheckIn": "14:00 \u2013 15:00",
+        "standardCheckOut": "12:00",
+        "earlyDropAndLuggageRules": "Villas \u0026 resorts happily store luggage and offer welcome drinks if you arrive early.",
+        "depositExpectation": "IDR 500,000\u20131,000,000 card hold at 4/5-star resorts.",
+        "idPassportPolicy": "Passport copied on arrival and returned immediately.",
+        "wifiAndPowerNotes": "Type C/F European round-pin sockets (230V, 50Hz). Always drink sealed bottled/filtered water (never tap water).",
+        "localTaxesAndFees": "10% government tax \u002B 11% service charge (21% \u0027\u002B\u002B\u0027 on restaurant menus) is standard."
+      },
+      "attractions": [
+        {
+          "name": "Uluwatu Clifftop Temple \u0026 Sunset Kecak Fire Dance",
+          "area": "Uluwatu (South Bali)",
+          "category": "Culture \u0026 Sunset",
+          "summary": "Dramatic 70m sea-cliff temple hosting rhythmic sunset Kecak fire dance overlooking crashing Indian Ocean waves.",
+          "bookingPlatform": "Klook",
+          "bookingUrl": "https://www.klook.com/city/8-bali-things-to-do/",
+          "estimatedTicketInr": 950,
+          "advanceBookingAlert": "Book the 18:00 Kecak slot 2\u20133 days ahead \u2014 sells out daily!",
+          "timeSlots": "Temple: 07:00\u201319:00 | Show: 18:00 \u0026 19:00",
+          "cancellationPolicy": "Free cancellation up to 24 hrs prior",
+          "isNearbyFreeTimeSpot": false
+        },
+        {
+          "name": "Tegallalang Rice Terraces \u0026 Campuhan Ridge Walk",
+          "area": "Ubud",
+          "category": "Nature \u0026 Free-Time",
+          "summary": "Emerald UNESCO-inspired Subak rice terraces and a free panoramic hilltop morning walk right in central Ubud.",
+          "bookingPlatform": "Gate / Free",
+          "bookingUrl": "https://www.klook.com",
+          "estimatedTicketInr": 250,
+          "advanceBookingAlert": "Walk Campuhan Ridge at 06:30\u201308:00 for cool mist and zero crowds.",
+          "timeSlots": "Open sunrise to sunset",
+          "cancellationPolicy": "Pay at gate",
+          "isNearbyFreeTimeSpot": true
+        }
+      ],
+      "budgetTemplate": {
+        "defaultDays": 6,
+        "flightsOrIntercityInr": 27000,
+        "stayPerNightInr": 4800,
+        "localTransitPerDayInr": 850,
+        "foodPerDayInr": 1250,
+        "attractionTicketsInr": 5500,
+        "simOrEsimInr": 750,
+        "shoppingInr": 3500,
+        "contingencyPercent": 10
+      },
+      "matchKeywords": [
+        "bali",
+        "ubud",
+        "seminyak",
+        "canggu",
+        "uluwatu",
+        "nusa penida",
+        "kuta",
+        "indonesia"
+      ],
+      "updatedAt": "2026-12-18T09:00:51.6087326Z",
+      "hubProcedures": [
+        {
+          "id": 13,
+          "hubName": "I Gusti Ngurah Rai International Airport",
+          "hubCode": "DPS",
+          "hubType": "Airport",
+          "transportMode": "Flight",
+          "flowType": "ArrivalInternational",
+          "title": "Bali (DPS) Autogate Arrival, Customs QR \u0026 Grab Lounge",
+          "checkInWindow": "25\u201345 mins with e-VOA Autogates (60\u201390 mins if buying VOA on arrival)",
+          "steps": [
+            "With pre-paid e-VOA (and biometric e-passport), walk straight to the Automated Immigration E-Gates (scan passport \u002B face).",
+            "Collect baggage and scan your Electronic Customs Declaration (ECD) QR code before exiting.",
+            "Walk outside through the duty-free corridor to the official air-conditioned Grab Lounge or pre-booked hotel driver signboards."
+          ],
+          "baggageNotes": "Avoid airport \u0027helpers\u0027 wearing unofficial vests offering to carry trolleys unless agreed.",
+          "immigrationCustomsNotes": "Have your e-VOA PDF, ECD QR, and Love Bali Levy QR saved offline as screenshots.",
+          "exitAndSimNotes": "Telkomsel offers the strongest coverage across Ubud, Uluwatu, and Nusa Penida.",
+          "minimumConnectionMinutes": null
+        }
+      ],
+      "transitLegs": [
+        {
+          "id": 19,
+          "routeName": "DPS Airport \u2192 Kuta / Ubud / Sanur",
+          "fromHub": "DPS Airport",
+          "toArea": "Central \u0026 South Bali",
+          "mode": "Public Bus",
+          "operatorCategory": "Government / Public",
+          "providerName": "Trans Metro Dewata Bus",
+          "estimatedCostInr": 30,
+          "durationMinutes": 65,
+          "luggageFriendliness": "Moderate (1 suitcase)",
+          "boardingOrRentalPoint": "Domestic Terminal Bus Stop (cashless e-money/QRIS)",
+          "bookingUrl": null,
+          "notes": "Budget-friendly IDR 4,400 government AC bus network."
+        },
+        {
+          "id": 20,
+          "routeName": "DPS Airport \u2192 Seminyak / Ubud / Canggu",
+          "fromHub": "DPS Official Grab Lounge",
+          "toArea": "Hotel Lobby",
+          "mode": "Ride-Hailing",
+          "operatorCategory": "Private / Rental",
+          "providerName": "Grab / Gojek / Bluebird Taxi",
+          "estimatedCostInr": 950,
+          "durationMinutes": 50,
+          "luggageFriendliness": "Excellent (3 suitcases)",
+          "boardingOrRentalPoint": "Official Grab Lounge outside International Arrivals",
+          "bookingUrl": "https://www.grab.com",
+          "notes": "Fixed upfront fare; Bluebird official taxis are also strictly metered."
+        },
+        {
+          "id": 21,
+          "routeName": "Full-Day Private Sightseeing (Ubud / Uluwatu)",
+          "fromHub": "Hotel Lobby",
+          "toArea": "Temples, Waterfalls \u0026 Cafes",
+          "mode": "Private Car/Taxi",
+          "operatorCategory": "Private / Rental",
+          "providerName": "Private AC Car \u002B English-Speaking Driver (10 hrs)",
+          "estimatedCostInr": 3200,
+          "durationMinutes": 600,
+          "luggageFriendliness": "Excellent (up to 4 guests \u002B bags)",
+          "boardingOrRentalPoint": "Direct hotel lobby pickup",
+          "bookingUrl": null,
+          "notes": "IDR 600,000\u2013700,000/day total per car (fuel included) \u2014 best value for 2\u20134 travelers."
+        }
+      ],
+      "restaurants": [
+        {
+          "id": 18,
+          "name": "Queen\u0027s of India \u0026 Atithi Pure Veg",
+          "area": "Seminyak, Kuta \u0026 Ubud",
+          "dietaryTags": [
+            "pure_veg",
+            "jain",
+            "vegan",
+            "halal",
+            "non_veg",
+            "asian",
+            "allergy_friendly"
+          ],
+          "mustTryDishes": "Jain Paneer Lababdar, Dal Tadka, Veg Biryani, Tandoori Roti",
+          "priceRangeInr": "\u20B9500 \u2013 \u20B9950 / person",
+          "safeEatingTip": "Dedicated Jain \u0026 Pure Veg menus widely trusted by Indian travelers in Bali.",
+          "mapLink": null
+        },
+        {
+          "id": 19,
+          "name": "Sayuri Healing Food \u0026 Clear Cafe",
+          "area": "Ubud",
+          "dietaryTags": [
+            "pure_veg",
+            "vegan",
+            "allergy_friendly"
+          ],
+          "mustTryDishes": "Raw Pad Thai, Jackfruit Rendang, Matcha Coconut Bowl",
+          "priceRangeInr": "\u20B9450 \u2013 \u20B9850 / person",
+          "safeEatingTip": "Ubud is Asia\u0027s vegan capital \u2014 purified water \u0026 organic produce.",
+          "mapLink": null
+        },
+        {
+          "id": 20,
+          "name": "Warung Mak Beng \u0026 Bale Udang (Halal-Friendly)",
+          "area": "Sanur \u0026 Ubud",
+          "dietaryTags": [
+            "halal",
+            "seafood",
+            "non_veg",
+            "asian"
+          ],
+          "mustTryDishes": "Crispy Honey Prawns, Balinese Fish Soup, Nasi Goreng",
+          "priceRangeInr": "\u20B9450 \u2013 \u20B9900 / person",
+          "safeEatingTip": "Look for \u0027No Pork, No Lard\u0027 / MUI Halal signage across Bali.",
+          "mapLink": null
+        }
+      ],
+      "photoSpots": [
+        {
+          "id": 14,
+          "name": "Kelingking Beach T-Rex Cliff",
+          "area": "Nusa Penida",
+          "coordinates": "-8.7510, 115.4733",
+          "bestTimeOfDay": "Morning (08:30 \u2013 10:00)",
+          "lightingNote": "Morning sunlight illuminates the turquoise cove below the iconic dinosaur-shaped headland.",
+          "angleTip": "Walk 30m right along the ridge trail for a cleaner angle without railing crowds.",
+          "crowdAvoidanceWindow": "Take the 07:00 Sanur fast boat to beat 10:30 day-trip crowds.",
+          "tags": [
+            "cliff",
+            "ocean",
+            "iconic",
+            "adventure"
+          ],
+          "isInstagramWorthy": true
+        },
+        {
+          "id": 15,
+          "name": "Tegallalang Rice Terrace Morning Rays",
+          "area": "Ubud",
+          "coordinates": "-8.4312, 115.2793",
+          "bestTimeOfDay": "Sunrise (07:00 \u2013 08:30)",
+          "lightingNote": "Golden morning shafts filter through palm trees over misty emerald rice steps.",
+          "angleTip": "Frame tiered curving paddies vertically from the mid-level trail.",
+          "crowdAvoidanceWindow": "07:00\u201308:30 before midday heat.",
+          "tags": [
+            "nature",
+            "sunrise",
+            "unesco"
+          ],
+          "isInstagramWorthy": true
+        }
+      ],
+      "scamAlerts": [
+        {
+          "id": 10,
+          "title": "Street Money Changer Sleight-of-Hand",
+          "riskArea": "Kuta, Legian \u0026 Seminyak Alleys",
+          "severity": "High",
+          "howItWorks": "Unlicensed tiny booths advertise unrealistically high exchange rates, then subtly drop bills behind the counter while counting small IDR 50,000 notes.",
+          "howToAvoid": "Exchange ONLY at authorized bank-grade changers (BMC / Central Kuta) or withdraw directly from BCA/Mandiri ATMs.",
+          "whatToSay": "\u0027No thank you, I only use BMC / bank ATMs.\u0027"
+        },
+        {
+          "id": 11,
+          "title": "Uluwatu Temple Monkey Snatching Glasses/Phones",
+          "riskArea": "Uluwatu Cliff Path",
+          "severity": "Medium",
+          "howItWorks": "Clever macaques grab loose sunglasses, hats, and phones, trading them back only when handlers offer fruit (for a tip).",
+          "howToAvoid": "Stow sunglasses, earrings, and loose water bottles inside a zipped backpack before entering Uluwatu.",
+          "whatToSay": "Keep calm, hold phone with two hands, and never carry exposed snacks."
+        }
+      ],
+      "packingItems": [
+        {
+          "id": 37,
+          "scope": "Universal",
+          "category": "Documents",
+          "itemName": "Passport (6\u002B months validity) \u002B 2 printed copies \u0026 digital PDFs",
+          "weatherCondition": "All Conditions",
+          "reason": "Required for airline check-in, immigration, hotel registration, and SIM KYC.",
+          "isEssential": true
+        },
+        {
+          "id": 38,
+          "scope": "Universal",
+          "category": "Documents",
+          "itemName": "Flight e-tickets, hotel vouchers, travel insurance \u0026 e-Visa / ETA printouts",
+          "weatherCondition": "All Conditions",
+          "reason": "Immigration officers frequently ask for return ticket and stay confirmation offline.",
+          "isEssential": true
+        },
+        {
+          "id": 39,
+          "scope": "Universal",
+          "category": "Electronics",
+          "itemName": "Universal travel adapter (Type A/C/G) \u002B 10,000\u201320,000 mAh power bank (carry-on only)",
+          "weatherCondition": "All Conditions",
+          "reason": "Power banks MUST be carried in cabin baggage (\u003C100Wh); never pack in checked bags.",
+          "isEssential": true
+        },
+        {
+          "id": 40,
+          "scope": "Universal",
+          "category": "Navigation \u0026 Money",
+          "itemName": "Offline Google Maps downloaded \u002B backup debit/credit card \u002B small local cash",
+          "weatherCondition": "All Conditions",
+          "reason": "Essential for islands, rural highways, ferries, and cash-only street stalls.",
+          "isEssential": true
+        },
+        {
+          "id": 41,
+          "scope": "Universal",
+          "category": "Health",
+          "itemName": "Basic med kit (ORS electrolytes, motion-sickness tabs, painkiller, band-aids, hand sanitizer)",
+          "weatherCondition": "All Conditions",
+          "reason": "Crucial for boat/ferry crossings, spicy street food, and long transit days.",
+          "isEssential": true
+        },
+        {
+          "id": 42,
+          "scope": "Universal",
+          "category": "Hydration",
+          "itemName": "Collapsible reusable water bottle (empty before airport security)",
+          "weatherCondition": "All Conditions",
+          "reason": "Refill after airport security and save plastic across day tours.",
+          "isEssential": false
+        },
+        {
+          "id": 43,
+          "scope": "WeatherSpecific",
+          "category": "Wardrobe",
+          "itemName": "Lightweight linen/cotton outfits \u002B sarong/scarf for temple visits",
+          "weatherCondition": "26\u201332\u00B0C Tropical Island",
+          "reason": "Sarongs are required at all Balinese Hindu temples (Uluwatu, Tirta Empul, Besakih).",
+          "isEssential": true
+        },
+        {
+          "id": 44,
+          "scope": "DestinationSpecific",
+          "category": "Health",
+          "itemName": "Probiotics \u002B hand sanitizer \u002B mosquito spray",
+          "weatherCondition": "Tropical / Rice Terraces",
+          "reason": "Helps prevent \u0027Bali Belly\u0027 and protects during Ubud evening walks.",
+          "isEssential": true
+        }
+      ],
+      "shoppingItems": [
+        {
+          "id": 10,
+          "itemName": "Handwoven Rattan Bags, Silver Jewelry \u0026 Balinese Coffee",
+          "category": "Crafts \u0026 Coffee",
+          "whereToBuy": "Ubud Art Market, Celuk Silver Village \u0026 Krisna Oleh-Oleh (fixed price)",
+          "priceBenchmarkInr": 900,
+          "bargainingTip": "At Ubud Market start at 40\u201350% of opening quote with a smile; for zero haggling visit Krisna Oleh-Oleh.",
+          "taxRefundNote": "VAT refund available at DPS Airport for participating stores on receipts \u2265 IDR 500,000."
+        }
+      ],
+      "localFoods": [
+        {
+          "id": 10,
+          "dishName": "Gado-Gado \u0026 Nasi Goreng Sayur",
+          "description": "Steamed vegetables, tofu, and tempeh drizzled with warm roasted peanut sauce alongside smoky Indonesian fried rice.",
+          "dietaryTags": [
+            "pure_veg",
+            "vegan",
+            "halal",
+            "asian"
+          ],
+          "typicalPriceInr": 250,
+          "whereToTry": "Ubud Warungs \u0026 Seminyak cafes",
+          "safeEatingTip": "Specify \u0027Tanpa terasi\u0027 (no shrimp paste) for strict vegetarian/vegan."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "slug": "cebu-bohol",
+      "destinationName": "Cebu \u0026 Bohol Islands",
+      "country": "Philippines",
+      "region": "Southeast Asia",
+      "heroSubtitle": "Mactan-Cebu hub, Moalboal Sardine Run, Kawasan Canyoneering, Bohol Chocolate Hills \u0026 Balicasag Island.",
+      "passportValidityRule": "Passport valid for 6\u002B months beyond planned stay with confirmed onward/return ticket.",
+      "visaSummary": "Many nationalities (South Korea, Singapore, USA, EU, UK) enjoy 30-day Visa-Free entry. Indian citizens with a valid AJACSSUK visa (US/Japan/Australia/Canada/Schengen/Singapore/UK) get 14-day visa-free entry; otherwise apply for a Philippine e-Visa or embassy visa.",
+      "visaByNationality": [
+        {
+          "nationality": "India",
+          "visaType": "14-Day Visa-Free (with valid US/Schengen/UK/JP/AU/CA/SG visa) OR Philippine e-Visa",
+          "maxStay": "14\u201330 days",
+          "notes": "Print your AJACSSUK visa \u002B onward flight ticket \u002B eTravel QR before boarding.",
+          "officialPortalUrl": "https://etravel.gov.ph"
+        },
+        {
+          "nationality": "South Korea",
+          "visaType": "30-Day Visa-Free",
+          "maxStay": "30 days",
+          "notes": "Direct flights from ICN/PUS into CEB; complete eTravel QR within 72 hrs of arrival.",
+          "officialPortalUrl": "https://etravel.gov.ph"
+        },
+        {
+          "nationality": "Philippines",
+          "visaType": "Domestic Travel",
+          "maxStay": "Unlimited",
+          "notes": "Valid government ID required for flights and OceanJet ferries.",
+          "officialPortalUrl": "https://etravel.gov.ph"
+        },
+        {
+          "nationality": "USA / EU / UK / Singapore",
+          "visaType": "30-Day Visa-Free",
+          "maxStay": "30 days",
+          "notes": "Complete mandatory free eTravel QR code before boarding.",
+          "officialPortalUrl": "https://etravel.gov.ph"
+        }
+      ],
+      "arrivalCardNotes": "MANDATORY: Register on the official FREE Philippines eTravel portal (etravel.gov.ph) within 72 hours before arrival AND before international departure to generate your green QR code.",
+      "customsRules": "Duty-free: 400 cigarettes, 2 bottles alcohol (\u22641L each). Declare PHP \u003E 50,000 or foreign currency \u003E USD 10,000. Strictly prohibited: coral, seashells, and pork products from restricted zones.",
+      "bestSeasons": "December \u2013 May (Dry season \u2014 calm seas for Balicasag \u0026 clear blue Kawasan waterfalls).",
+      "weatherProfile": "27\u00B0C\u201333\u00B0C tropical maritime; sunny mornings with occasional brief tropical rain showers Jun\u2013Nov.",
+      "dressCode": "Casual island wear; cover shoulders \u0026 knees at Basilica del Santo Nino and Magellan\u0027s Cross in Cebu City.",
+      "localCurrency": "PHP (Philippine Peso)",
+      "emergencyNumbers": {
+        "police": "911",
+        "ambulance": "911",
+        "touristPolice": "\u002B63 32 254 2811 (DOT Central Visayas)",
+        "embassyNotes": "Major embassies are in Manila (1 hr 20 min flight); Honorary Consulates operate in Cebu City."
+      },
+      "officialPortals": [
+        {
+          "name": "Official Philippines eTravel Portal",
+          "category": "Government / Arrival Card",
+          "url": "https://etravel.gov.ph",
+          "description": "100% FREE mandatory immigration \u0026 customs QR portal (beware paid copycat sites).",
+          "isOfficialGovernment": true
+        },
+        {
+          "name": "OceanJet Fast Ferry",
+          "category": "Ferry Booking",
+          "url": "https://www.oceanjet.net",
+          "description": "2-hour fast ferry connecting Cebu Pier 1 \u2194 Tagbilaran (Bohol).",
+          "isOfficialGovernment": false
+        },
+        {
+          "name": "Klook Cebu \u0026 Bohol Activities",
+          "category": "Trusted Booking",
+          "url": "https://www.klook.com/city/40-cebu-things-to-do/",
+          "description": "Verified Kawasan Canyoneering, Bohol Countryside \u0026 Balicasag island hopping.",
+          "isOfficialGovernment": false
+        },
+        {
+          "name": "Grab Philippines",
+          "category": "Local Transit App",
+          "url": "https://www.grab.com",
+          "description": "Safe metered/fixed cars across Cebu City and Mactan airport.",
+          "isOfficialGovernment": false
+        }
+      ],
+      "hotelCheckInGuide": {
+        "standardCheckIn": "14:00 \u2013 15:00",
+        "standardCheckOut": "12:00",
+        "earlyDropAndLuggageRules": "Cebu City hotels and Panglao/Moalboal resorts freely store bags during early ferry arrivals or morning canyoneering tours.",
+        "depositExpectation": "PHP 1,000\u20132,000 cash or card incidental hold at Mactan \u0026 Panglao resorts.",
+        "idPassportPolicy": "Passport or valid photo ID is photocopied at check-in; original is returned immediately.",
+        "wifiAndPowerNotes": "Power sockets are Type A/B (220V, 60Hz). Carry a Globe/Smart local SIM for reliable signal in Moalboal \u0026 Bohol.",
+        "localTaxesAndFees": "12% VAT included on major platforms; Bohol ecological/environmental fees (PHP 100\u2013300) are collected in cash at ports/beaches."
+      },
+      "attractions": [
+        {
+          "name": "Kawasan Falls Canyoneering \u0026 Moalboal Sardine Run",
+          "area": "Badian \u0026 Moalboal (South Cebu)",
+          "category": "Adventure",
+          "summary": "Jump and swim down electric-blue jungle canyons, then snorkel directly off Panagsama Beach with millions of sardines.",
+          "bookingPlatform": "Klook / Local Accredited Guides",
+          "bookingUrl": "https://www.klook.com/city/40-cebu-things-to-do/",
+          "estimatedTicketInr": 3200,
+          "advanceBookingAlert": "Book accredited Badian guides 24 hrs early; start by 07:00 to avoid midday queues.",
+          "timeSlots": "06:30\u201314:00 (Closed Wednesdays periodically for river cleanup \u2014 check schedule)",
+          "cancellationPolicy": "Free cancellation up to 24 hrs prior",
+          "isNearbyFreeTimeSpot": false
+        },
+        {
+          "name": "Bohol Chocolate Hills, Tarsier Sanctuary \u0026 Loboc River",
+          "area": "Bohol Countryside",
+          "category": "Nature \u0026 Culture",
+          "summary": "Over 1,200 symmetrical limestone hills, world\u0027s smallest primates at Corella Sanctuary, and scenic river cruise.",
+          "bookingPlatform": "Klook",
+          "bookingUrl": "https://www.klook.com/city/41-bohol-things-to-do/",
+          "estimatedTicketInr": 2600,
+          "advanceBookingAlert": "Book Cebu Pier 1 \u2194 Tagbilaran OceanJet ferry at least 2 days ahead during weekends.",
+          "timeSlots": "08:00\u201317:00",
+          "cancellationPolicy": "Free cancellation up to 24 hrs prior",
+          "isNearbyFreeTimeSpot": false
+        },
+        {
+          "name": "Alona Beach Sunset Walk \u0026 Panagsama Boardwalk",
+          "area": "Panglao (Bohol) / Moalboal",
+          "category": "Free-Time Walk",
+          "summary": "Lively white-sand beachfront promenade packed with acoustic live music, cafes, and dive shops steps from hotels.",
+          "bookingPlatform": "Free Entry",
+          "bookingUrl": "https://www.klook.com",
+          "estimatedTicketInr": 0,
+          "advanceBookingAlert": "Walk the quiet east end of Alona Beach at sunrise for serene photos.",
+          "timeSlots": "Open 24 hrs",
+          "cancellationPolicy": "Free entry",
+          "isNearbyFreeTimeSpot": true
+        }
+      ],
+      "budgetTemplate": {
+        "defaultDays": 6,
+        "flightsOrIntercityInr": 26000,
+        "stayPerNightInr": 4200,
+        "localTransitPerDayInr": 900,
+        "foodPerDayInr": 1100,
+        "attractionTicketsInr": 6800,
+        "simOrEsimInr": 650,
+        "shoppingInr": 3000,
+        "contingencyPercent": 10
+      },
+      "matchKeywords": [
+        "cebu",
+        "bohol",
+        "moalboal",
+        "kawasan",
+        "balicasag",
+        "panglao",
+        "manila",
+        "philippines"
+      ],
+      "updatedAt": "2026-12-18T09:00:51.5986419Z",
+      "hubProcedures": [
+        {
+          "id": 5,
+          "hubName": "Mactan-Cebu International Airport (Terminal 2)",
+          "hubCode": "CEB",
+          "hubType": "Airport",
+          "transportMode": "Flight",
+          "flowType": "ArrivalInternational",
+          "title": "CEB Terminal 2 International Arrival \u0026 eTravel QR",
+          "checkInWindow": "30\u201345 mins from touchdown to arrivals plaza",
+          "steps": [
+            "Have your green eTravel QR code open on your phone (offline screenshot works) before entering Immigration.",
+            "Clear Immigration (present passport, onward flight ticket, and hotel booking).",
+            "Collect bags from the timber-arched baggage hall and pass the eTravel Customs QR scan.",
+            "Pick up a Smart or Globe 5G SIM/eSIM at the Arrivals Plaza kiosks and use BDO/BPI ATMs.",
+            "Walk straight outside to the MyBus Airport Shuttle bay (Government/Public) or the official Grab Pickup Lounge."
+          ],
+          "baggageNotes": "CEB Terminal 2 is award-winning, bright, and easy to navigate; free trolleys are available.",
+          "immigrationCustomsNotes": "eTravel QR combines both arrival card and customs declaration.",
+          "exitAndSimNotes": "Avoid \u0027Yellow Airport Taxis\u0027 if they refuse the meter \u2014 use Grab or the MyBus PHP 50 shuttle into Cebu City.",
+          "minimumConnectionMinutes": null
+        },
+        {
+          "id": 6,
+          "hubName": "Manila Ninoy Aquino International Airport (NAIA T1\u2013T4)",
+          "hubCode": "MNL",
+          "hubType": "Airport",
+          "transportMode": "Flight",
+          "flowType": "TransitSelfTransfer",
+          "title": "Manila (MNL) Self-Transfer Between Terminals (T1/T2/T3/T4)",
+          "checkInWindow": "Minimum 4 hours required between international arrival and domestic Cebu flight",
+          "steps": [
+            "CRITICAL: NAIA Terminals 1, 2, 3, and 4 are NOT connected airside \u2014 traffic between terminals can take 45\u201390 minutes.",
+            "Clear Immigration and Customs at your arrival terminal, collect checked luggage, and exit to the official Grab booth or Airport Loop Shuttle.",
+            "Confirm your domestic airline terminal (Cebu Pacific = T3/T4, Philippine Airlines = T2, AirAsia = T2).",
+            "Re-check luggage at least 60 minutes before domestic departure."
+          ],
+          "baggageNotes": "Domestic airlines strictly weigh carry-on bags (7 kg limit). Buy prepaid checked baggage online before arriving.",
+          "immigrationCustomsNotes": "International-to-domestic transfers ALWAYS clear immigration at your first Philippine port of entry (Manila).",
+          "exitAndSimNotes": "If flying direct into Cebu (CEB) via Seoul/Singapore/Hong Kong, you completely bypass Manila terminal transfers!",
+          "minimumConnectionMinutes": 240
+        },
+        {
+          "id": 7,
+          "hubName": "Cebu Pier 1 Ferry Terminal",
+          "hubCode": "PIER1",
+          "hubType": "Ferry Port",
+          "transportMode": "Ferry",
+          "flowType": "DepartureDomestic",
+          "title": "Cebu Pier 1 \u2192 Bohol (Tagbilaran) Fast Ferry Procedure",
+          "checkInWindow": "Arrive 60 mins prior; check-in closes 20 mins before sailing",
+          "steps": [
+            "Pay the PHP 25 Terminal Fee at the Pier 1 Port Authority window (cash only) after showing your OceanJet ticket.",
+            "Check in large trolley bags at the baggage counter (PHP 100/bag) \u2014 only small backpacks fit in cabin seats.",
+            "Pass port X-ray security, enter the AC waiting lounge, and board when your vessel gate is announced (2-hour crossing)."
+          ],
+          "baggageNotes": "Pack a light jacket \u2014 OceanJet Tourist Class AC is famously cold!",
+          "immigrationCustomsNotes": "Valid passport or ID is checked against passenger manifest.",
+          "exitAndSimNotes": "At Tagbilaran Port (Bohol), step past the first row of shouting van touts to hire fixed-rate hotel transfers or verified Grab/tricycles.",
+          "minimumConnectionMinutes": null
+        }
+      ],
+      "transitLegs": [
+        {
+          "id": 6,
+          "routeName": "CEB Airport \u2192 SM City Cebu / Pier 1 Area",
+          "fromHub": "Mactan-Cebu Airport",
+          "toArea": "Cebu City Center",
+          "mode": "Public Bus",
+          "operatorCategory": "Government / Public",
+          "providerName": "MyBus Official Airport Shuttle",
+          "estimatedCostInr": 75,
+          "durationMinutes": 40,
+          "luggageFriendliness": "Good (underfloor \u0026 aisle racks)",
+          "boardingOrRentalPoint": "MyBus bay outside CEB Terminal 1 \u0026 2 Arrivals",
+          "bookingUrl": null,
+          "notes": "PHP 50 flat fare, air-conditioned, departs every 20\u201330 minutes."
+        },
+        {
+          "id": 7,
+          "routeName": "Cebu South Bus Terminal \u2192 Moalboal",
+          "fromHub": "Cebu South Bus Terminal",
+          "toArea": "Moalboal Town",
+          "mode": "Public Bus",
+          "operatorCategory": "Government / Public",
+          "providerName": "Ceres Liner Yellow AC Bus (via Barili)",
+          "estimatedCostInr": 320,
+          "durationMinutes": 195,
+          "luggageFriendliness": "Good (under-bus belly storage)",
+          "boardingOrRentalPoint": "Cebu South Bus Terminal Bay 8\u201312 (buy ticket onboard in cash)",
+          "bookingUrl": null,
+          "notes": "Departs every 30 mins 24/7 (PHP 210); ask conductor to drop you at Moalboal Jollibee."
+        },
+        {
+          "id": 8,
+          "routeName": "Cebu Pier 1 \u2192 Bohol (Tagbilaran)",
+          "fromHub": "Cebu Pier 1",
+          "toArea": "Tagbilaran Port (Bohol)",
+          "mode": "Ferry",
+          "operatorCategory": "Private / Rental",
+          "providerName": "OceanJet Fast Ferry",
+          "estimatedCostInr": 1250,
+          "durationMinutes": 120,
+          "luggageFriendliness": "Good (baggage check-in PHP 100)",
+          "boardingOrRentalPoint": "Cebu Pier 1 Passenger Terminal",
+          "bookingUrl": "https://www.oceanjet.net",
+          "notes": "Multiple daily sailings from 06:00 to 18:40."
+        },
+        {
+          "id": 9,
+          "routeName": "CEB Airport \u2192 Mactan / Cebu Hotel",
+          "fromHub": "CEB Airport",
+          "toArea": "Mactan Resorts / Cebu IT Park",
+          "mode": "Ride-Hailing",
+          "operatorCategory": "Private / Rental",
+          "providerName": "Grab Car",
+          "estimatedCostInr": 650,
+          "durationMinutes": 30,
+          "luggageFriendliness": "Excellent (3 suitcases)",
+          "boardingOrRentalPoint": "Marked Grab Booth outside Terminal 2",
+          "bookingUrl": "https://www.grab.com",
+          "notes": "No haggling; cash or card accepted."
+        },
+        {
+          "id": 10,
+          "routeName": "Panglao / Moalboal Beach \u0026 Waterfall Loop",
+          "fromHub": "Alona Beach / Panagsama",
+          "toArea": "Beaches, Caves \u0026 Cafes",
+          "mode": "Motorbike/Scooter",
+          "operatorCategory": "Private / Rental",
+          "providerName": "Verified Resort Scooter / E-Bike Rental",
+          "estimatedCostInr": 680,
+          "durationMinutes": 25,
+          "luggageFriendliness": "Daypack only",
+          "boardingOrRentalPoint": "Panagsama main strip or Alona Beach accredited shops",
+          "bookingUrl": null,
+          "notes": "PHP 450\u2013500/day; helmets are mandatory across Cebu \u0026 Bohol."
+        }
+      ],
+      "restaurants": [
+        {
+          "id": 6,
+          "name": "Bharat Spice \u0026 Indian Curry House",
+          "area": "Cebu City (Banilad) / Alona Beach (Panglao)",
+          "dietaryTags": [
+            "pure_veg",
+            "jain",
+            "vegan",
+            "halal",
+            "non_veg",
+            "asian",
+            "allergy_friendly"
+          ],
+          "mustTryDishes": "Jain Yellow Dal, Aloo Jeera, Paneer Tikka, Butter Naan",
+          "priceRangeInr": "\u20B9450 \u2013 \u20B9850 / person",
+          "safeEatingTip": "Request \u0027strictly no onion/garlic, pure veg utensils\u0027 \u2014 popular with Indian families.",
+          "mapLink": null
+        },
+        {
+          "id": 7,
+          "name": "Shaka Bohol \u0026 Moalboal Smoothie Bowls",
+          "area": "Alona Beach (Bohol) \u0026 Panagsama (Moalboal)",
+          "dietaryTags": [
+            "pure_veg",
+            "vegan",
+            "allergy_friendly"
+          ],
+          "mustTryDishes": "Tropical Mango Acai Bowl, Vegan Power Wrap, Cold Brew",
+          "priceRangeInr": "\u20B9350 \u2013 \u20B9600 / person",
+          "safeEatingTip": "100% plant-based menu with purified ice and fresh island fruit.",
+          "mapLink": null
+        },
+        {
+          "id": 8,
+          "name": "Shawarma Gourmet \u0026 Halal Grill Cebu",
+          "area": "Cebu IT Park / Colon",
+          "dietaryTags": [
+            "halal",
+            "non_veg",
+            "asian"
+          ],
+          "mustTryDishes": "Halal Chicken Biryani, Beef Shawarma, Grilled Kebabs",
+          "priceRangeInr": "\u20B9300 \u2013 \u20B9600 / person",
+          "safeEatingTip": "Certified Halal meat sourcing in central Cebu.",
+          "mapLink": null
+        },
+        {
+          "id": 9,
+          "name": "Bohol Bee Farm \u0026 Buzz Cafe",
+          "area": "Panglao (Bohol)",
+          "dietaryTags": [
+            "pure_veg",
+            "seafood",
+            "non_veg",
+            "asian",
+            "allergy_friendly"
+          ],
+          "mustTryDishes": "Organic Garden Salad, Malunggay Ice Cream, Grilled Catch of the Day",
+          "priceRangeInr": "\u20B9500 \u2013 \u20B9950 / person",
+          "safeEatingTip": "Farm-to-table organic kitchen overlooking the sea; great vegetarian \u0026 seafood choices.",
+          "mapLink": null
+        }
+      ],
+      "photoSpots": [
+        {
+          "id": 6,
+          "name": "Kawasan Falls Main Turquoise Lagoon",
+          "area": "Badian, South Cebu",
+          "coordinates": "9.8025, 123.3742",
+          "bestTimeOfDay": "Morning (08:30 \u2013 10:30)",
+          "lightingNote": "Morning shafts hit the milky-turquoise waterfall before midday glare washes out color.",
+          "angleTip": "Frame the bamboo edge on the left foreground with 0.5x wide angle to capture the full jungle canopy.",
+          "crowdAvoidanceWindow": "Arrive before 09:00 ahead of Cebu City day-trip vans.",
+          "tags": [
+            "waterfall",
+            "jungle",
+            "adventure",
+            "nature"
+          ],
+          "isInstagramWorthy": true
+        },
+        {
+          "id": 7,
+          "name": "Chocolate Hills Complex Viewing Deck",
+          "area": "Carmen, Bohol",
+          "coordinates": "9.8297, 124.1397",
+          "bestTimeOfDay": "Sunrise (06:00) or Late Afternoon (16:00 \u2013 17:30)",
+          "lightingNote": "Low angled sunlight casts dramatic shadows across the 1,268 symmetrical cones (chocolate-brown in Feb\u2013May dry season).",
+          "angleTip": "Use 2x zoom from the upper stone parapet to compress dozens of rolling mounds into one shot.",
+          "crowdAvoidanceWindow": "Before 08:30 or after 16:00.",
+          "tags": [
+            "landscape",
+            "unesco",
+            "sunset"
+          ],
+          "isInstagramWorthy": true
+        },
+        {
+          "id": 8,
+          "name": "Moalboal Sardine Run Reef Drop-Off",
+          "area": "Panagsama Beach, Moalboal",
+          "coordinates": "9.9482, 123.3676",
+          "bestTimeOfDay": "Late Morning (09:30 \u2013 11:30)",
+          "lightingNote": "Overhead sun illuminates silver swirling walls of millions of sardines just 15m from shore.",
+          "angleTip": "Shoot slightly upward with an underwater wide-angle camera so sunbeams pierce the sardine tornado.",
+          "crowdAvoidanceWindow": "07:30\u201309:00 before dive boats anchor.",
+          "tags": [
+            "underwater",
+            "wildlife",
+            "snorkeling"
+          ],
+          "isInstagramWorthy": true
+        }
+      ],
+      "scamAlerts": [
+        {
+          "id": 4,
+          "title": "Harbor \u0027Official\u0027 Porter \u0026 Van Overcharging",
+          "riskArea": "Tagbilaran Port (Bohol) \u0026 Cebu Pier 1",
+          "severity": "High",
+          "howItWorks": "Men grab suitcases without asking and demand PHP 500\u002B, or quote triple rates for Panglao van transfers.",
+          "howToAvoid": "Keep hands on your bags until you agree on a price; walk past the port gate to compare rates or pre-book via Klook/hotel.",
+          "whatToSay": "\u0027No thank you, I will carry my own bag \u2014 my driver is waiting outside the gate.\u0027"
+        },
+        {
+          "id": 5,
+          "title": "Inflated Tricycle \u0026 Private Tour Quotes",
+          "riskArea": "Moalboal \u0026 Alona Beach",
+          "severity": "Medium",
+          "howItWorks": "Unmetered tricycles quote PHP 400\u2013600 for a 5-minute ride that costs PHP 100\u2013150 locally.",
+          "howToAvoid": "Ask your hotel reception for the standard local tricycle fare before stepping out and agree on total price (for the whole vehicle, not per person) upfront.",
+          "whatToSay": "\u0027PHP 150 total for both of us to Panagsama? Confirm before we go.\u0027"
+        }
+      ],
+      "packingItems": [
+        {
+          "id": 11,
+          "scope": "Universal",
+          "category": "Documents",
+          "itemName": "Passport (6\u002B months validity) \u002B 2 printed copies \u0026 digital PDFs",
+          "weatherCondition": "All Conditions",
+          "reason": "Required for airline check-in, immigration, hotel registration, and SIM KYC.",
+          "isEssential": true
+        },
+        {
+          "id": 12,
+          "scope": "Universal",
+          "category": "Documents",
+          "itemName": "Flight e-tickets, hotel vouchers, travel insurance \u0026 e-Visa / ETA printouts",
+          "weatherCondition": "All Conditions",
+          "reason": "Immigration officers frequently ask for return ticket and stay confirmation offline.",
+          "isEssential": true
+        },
+        {
+          "id": 13,
+          "scope": "Universal",
+          "category": "Electronics",
+          "itemName": "Universal travel adapter (Type A/C/G) \u002B 10,000\u201320,000 mAh power bank (carry-on only)",
+          "weatherCondition": "All Conditions",
+          "reason": "Power banks MUST be carried in cabin baggage (\u003C100Wh); never pack in checked bags.",
+          "isEssential": true
+        },
+        {
+          "id": 14,
+          "scope": "Universal",
+          "category": "Navigation \u0026 Money",
+          "itemName": "Offline Google Maps downloaded \u002B backup debit/credit card \u002B small local cash",
+          "weatherCondition": "All Conditions",
+          "reason": "Essential for islands, rural highways, ferries, and cash-only street stalls.",
+          "isEssential": true
+        },
+        {
+          "id": 15,
+          "scope": "Universal",
+          "category": "Health",
+          "itemName": "Basic med kit (ORS electrolytes, motion-sickness tabs, painkiller, band-aids, hand sanitizer)",
+          "weatherCondition": "All Conditions",
+          "reason": "Crucial for boat/ferry crossings, spicy street food, and long transit days.",
+          "isEssential": true
+        },
+        {
+          "id": 16,
+          "scope": "Universal",
+          "category": "Hydration",
+          "itemName": "Collapsible reusable water bottle (empty before airport security)",
+          "weatherCondition": "All Conditions",
+          "reason": "Refill after airport security and save plastic across day tours.",
+          "isEssential": false
+        },
+        {
+          "id": 17,
+          "scope": "WeatherSpecific",
+          "category": "Adventure \u0026 Water",
+          "itemName": "Quick-dry rash guard, water shoes (closed-toe grip) \u0026 10L dry bag",
+          "weatherCondition": "27\u201332\u00B0C Tropical Island",
+          "reason": "Mandatory grip for Kawasan Falls canyoneering slippery limestone and Balicasag reef snorkeling.",
+          "isEssential": true
+        },
+        {
+          "id": 18,
+          "scope": "WeatherSpecific",
+          "category": "Sun \u0026 Rain",
+          "itemName": "Reef-safe sunscreen, lightweight rain poncho \u0026 microfiber towel",
+          "weatherCondition": "Humid Coastal / Sudden Showers",
+          "reason": "Boat crossings between Cebu, Bohol, and Balicasag spray seawater and sun exposure is intense.",
+          "isEssential": true
+        },
+        {
+          "id": 19,
+          "scope": "DestinationSpecific",
+          "category": "Electronics",
+          "itemName": "Action camera (GoPro/Insta360) with floating grip \u002B waterproof phone case",
+          "weatherCondition": "Underwater Snorkeling",
+          "reason": "Captures Moalboal\u0027s million-sardine baitball and Balicasag sea turtles effortlessly.",
+          "isEssential": false
+        }
+      ],
+      "shoppingItems": [
+        {
+          "id": 4,
+          "itemName": "Cebu Dried Mangoes (7D / Profood) \u0026 Otap Pastries",
+          "category": "Snacks \u0026 Food",
+          "whereToBuy": "SM Supermarket or Ayala Center Cebu (best prices)",
+          "priceBenchmarkInr": 320,
+          "bargainingTip": "Supermarket prices are 30\u201340% cheaper than airport souvenir stalls.",
+          "taxRefundNote": "Keep receipts for VAT refund schemes on major mall purchases."
+        },
+        {
+          "id": 5,
+          "itemName": "Bohol Peanut Kisses \u0026 Tablea Cacao",
+          "category": "Local Treats",
+          "whereToBuy": "Island City Mall (Tagbilaran) or Bohol Bee Farm",
+          "priceBenchmarkInr": 280,
+          "bargainingTip": "Fixed retail prices; check expiry dates on artisanal cacao.",
+          "taxRefundNote": "Pack neatly in carry-on to prevent crushing."
+        }
+      ],
+      "localFoods": [
+        {
+          "id": 4,
+          "dishName": "Halo-Halo (Filipino Shaved Ice Dessert)",
+          "description": "Refreshing layered dessert of shaved ice, sweet purple yam (ube), coconut, jackfruit, sweet beans, and evaporated milk.",
+          "dietaryTags": [
+            "pure_veg",
+            "street_food",
+            "asian"
+          ],
+          "typicalPriceInr": 190,
+          "whereToTry": "Chowking, Ayala Food Hall, or local Bohol cafes",
+          "safeEatingTip": "Choose clean sit-down cafes that use purified commercial ice."
+        },
+        {
+          "id": 5,
+          "dishName": "Cebu Grilled Seafood Platter \u0026 Kinilaw (Ceviche)",
+          "description": "Freshly caught reef fish cured in calamansi lime, ginger, and coconut milk alongside char-grilled squid.",
+          "dietaryTags": [
+            "seafood",
+            "non_veg",
+            "asian"
+          ],
+          "typicalPriceInr": 550,
+          "whereToTry": "Larsian BBQ / STK ta Bay (Cebu) / Alona beachfront",
+          "safeEatingTip": "Order kinilaw at busy established restaurants for maximum freshness."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "slug": "goa-hosur",
+      "destinationName": "Goa \u0026 South India Hub (Hosur / Bengaluru)",
+      "country": "India",
+      "region": "South Asia",
+      "heroSubtitle": "GOX Mopa \u0026 GOI Dabolim airports, Hosur/Bengaluru sleeper bus corridor, North \u0026 South Goa beaches, Fontainhas \u0026 Konkani food.",
+      "passportValidityRule": "Domestic Indian travelers: valid Aadhaar, Passport, Voter ID, or Driving License. International travelers: Passport with 6\u002B months validity \u002B 2 blank pages.",
+      "visaSummary": "Indian nationals travel visa-free domestically. International visitors from 165\u002B countries (South Korea, Philippines, USA, EU, UK, Singapore) can obtain an India e-Tourist Visa online in 72 hours.",
+      "visaByNationality": [
+        {
+          "nationality": "India",
+          "visaType": "Domestic Travel (Govt Photo ID)",
+          "maxStay": "Unlimited",
+          "notes": "DigiYatra app enables paperless facial-recognition fast boarding at BLR \u0026 GOX Mopa airports.",
+          "officialPortalUrl": "https://digiyatra.com"
+        },
+        {
+          "nationality": "South Korea / USA / EU / UK / Singapore",
+          "visaType": "India e-Tourist Visa (30-Day / 1-Year)",
+          "maxStay": "30\u201390 days per visit",
+          "notes": "Apply at least 4 days prior on indianvisaonline.gov.in and print ETA approval.",
+          "officialPortalUrl": "https://indianvisaonline.gov.in"
+        },
+        {
+          "nationality": "Philippines",
+          "visaType": "India e-Tourist Visa",
+          "maxStay": "30 days",
+          "notes": "Valid for entry via Goa (GOI/GOX), Bengaluru (BLR), and Mumbai (BOM).",
+          "officialPortalUrl": "https://indianvisaonline.gov.in"
+        }
+      ],
+      "arrivalCardNotes": "Domestic flights \u0026 buses require no arrival card. Foreign nationals arriving internationally complete a brief Disembarkation Card on arrival.",
+      "customsRules": "Domestic travelers: standard airline liquid/power-bank rules (power banks strictly in cabin). Note Goa interstate liquor excise limit when carrying bottles out of Goa.",
+      "bestSeasons": "November \u2013 February (Cool breezy beach season \u0026 festivals). June \u2013 September for emerald monsoon waterfalls (Dudhsagar).",
+      "weatherProfile": "22\u00B0C\u201333\u00B0C coastal tropical; dry \u0026 sunny Nov\u2013Feb, hot Mar\u2013May, dramatic monsoon rains Jun\u2013Sep.",
+      "dressCode": "Relaxed resort wear at beaches; cover shoulders \u0026 knees at Basilica of Bom Jesus (Old Goa) and Shanta Durga Temple.",
+      "localCurrency": "INR (Indian Rupee)",
+      "emergencyNumbers": {
+        "police": "112",
+        "ambulance": "108",
+        "touristPolice": "1363 (Incredible India 24/7 Multilingual Tourist Helpline)",
+        "embassyNotes": "Foreign embassies operate in New Delhi with consulates in Mumbai \u0026 Bengaluru."
+      },
+      "officialPortals": [
+        {
+          "name": "GoaMiles Official Government Taxi App",
+          "category": "Government Transit",
+          "url": "https://www.goamiles.com",
+          "description": "Goa Tourism\u0027s official metered/fixed-rate taxi app (best way to avoid taxi cartel rates).",
+          "isOfficialGovernment": true
+        },
+        {
+          "name": "KSRTC / Kadamba Transport Corporation",
+          "category": "Government Bus",
+          "url": "https://ksrtc.in",
+          "description": "Official AC Volvo sleeper buses from Hosur/Bengaluru to Panaji/Madgaon \u0026 KTCL airport shuttles.",
+          "isOfficialGovernment": true
+        },
+        {
+          "name": "Official India e-Visa Portal",
+          "category": "Government / Visa",
+          "url": "https://indianvisaonline.gov.in",
+          "description": "Only official portal for India e-Tourist visas.",
+          "isOfficialGovernment": true
+        },
+        {
+          "name": "IRCTC Indian Railways",
+          "category": "Government Rail",
+          "url": "https://www.irctc.co.in",
+          "description": "Official train booking to Madgaon (MAO) \u0026 Thivim (THVM) stations.",
+          "isOfficialGovernment": true
+        }
+      ],
+      "hotelCheckInGuide": {
+        "standardCheckIn": "14:00 (Resorts: 15:00)",
+        "standardCheckOut": "11:00",
+        "earlyDropAndLuggageRules": "Hotels hold luggage free for early morning sleeper bus arrivals (06:00\u201308:00); ask ahead for half-day freshen-up rooms.",
+        "depositExpectation": "Usually \u20B91,000\u2013\u20B92,000 refundable key/minibar deposit at beach resorts.",
+        "idPassportPolicy": "Every adult guest must show original Govt ID (Aadhaar/DL/Passport); foreign guests fill Form C via hotel reception.",
+        "wifiAndPowerNotes": "Type D/M/C sockets (230V, 50Hz). UPI QR payments work at 99% of shacks, scooters, and caf\u00E9s; carry some cash for rural ferries.",
+        "localTaxesAndFees": "12% GST on rooms up to \u20B97,500/night, 18% GST above \u20B97,500/night."
+      },
+      "attractions": [
+        {
+          "name": "Old Goa Churches (UNESCO) \u0026 Fontainhas Latin Quarter",
+          "area": "Panaji \u0026 Old Goa",
+          "category": "Heritage \u0026 Culture",
+          "summary": "16th-century Basilica of Bom Jesus followed by pastel ochre Portuguese villas and bakeries in Fontainhas.",
+          "bookingPlatform": "Free / Guided Heritage Walk",
+          "bookingUrl": "https://www.klook.com",
+          "estimatedTicketInr": 0,
+          "advanceBookingAlert": "Visit Fontainhas before 09:30 for peaceful streets; respect \u0027No Photography\u0027 signs on private porches.",
+          "timeSlots": "09:00\u201318:00",
+          "cancellationPolicy": "Free entry",
+          "isNearbyFreeTimeSpot": true
+        },
+        {
+          "name": "Palolem Sunset Kayak \u0026 Butterfly Beach Boat",
+          "area": "South Goa",
+          "category": "Nature \u0026 Beach",
+          "summary": "Calm crescent bay ideal for beginner sea kayaking and morning dolphin-spotting trips.",
+          "bookingPlatform": "Local Accredited Boat Union",
+          "bookingUrl": "https://www.klook.com",
+          "estimatedTicketInr": 1200,
+          "advanceBookingAlert": "Go at 07:30\u201309:00 for glassy water and active dolphins.",
+          "timeSlots": "07:00\u201317:30",
+          "cancellationPolicy": "Weather-dependent free reschedule",
+          "isNearbyFreeTimeSpot": false
+        }
+      ],
+      "budgetTemplate": {
+        "defaultDays": 4,
+        "flightsOrIntercityInr": 6500,
+        "stayPerNightInr": 3800,
+        "localTransitPerDayInr": 550,
+        "foodPerDayInr": 950,
+        "attractionTicketsInr": 1500,
+        "simOrEsimInr": 400,
+        "shoppingInr": 2200,
+        "contingencyPercent": 10
+      },
+      "matchKeywords": [
+        "goa",
+        "panaji",
+        "calangute",
+        "palolem",
+        "hosur",
+        "bengaluru",
+        "bangalore",
+        "india",
+        "south india"
+      ],
+      "updatedAt": "2026-12-18T09:00:51.6059872Z",
+      "hubProcedures": [
+        {
+          "id": 11,
+          "hubName": "Manohar International Airport (GOX Mopa) \u0026 Dabolim (GOI)",
+          "hubCode": "GOX/GOI",
+          "hubType": "Airport",
+          "transportMode": "Flight",
+          "flowType": "ArrivalDomestic",
+          "title": "Goa Domestic Airport Arrival (Mopa GOX vs Dabolim GOI)",
+          "checkInWindow": "20\u201330 mins from landing to KTCL bus / GoaMiles counter",
+          "steps": [
+            "Confirm which Goa airport you land at: GOX (Mopa) is closest to North Goa (40 mins to Anjuna/Calangute); GOI (Dabolim) is closest to Panaji \u0026 South Goa (35\u201355 mins).",
+            "Collect checked baggage and ignore unofficial taxi touts inside arrivals.",
+            "Book a metered ride at the official GoaMiles app kiosk OR board the air-conditioned Kadamba (KTCL) EV Airport Shuttle Bus directly outside Arrivals (\u20B9150\u2013\u20B9250 to Panaji/Calangute/Margao)."
+          ],
+          "baggageNotes": "Domestic allowance is typically 15 kg checked \u002B 7 kg cabin; power banks strictly in cabin.",
+          "immigrationCustomsNotes": "Domestic flights skip immigration; keep boarding pass until terminal exit.",
+          "exitAndSimNotes": "Uber/Ola do NOT operate in Goa \u2014 download GoaMiles before landing!",
+          "minimumConnectionMinutes": null
+        },
+        {
+          "id": 12,
+          "hubName": "Hosur / Bengaluru Majestic \u0026 Madgaon Intercity Bus Corridor",
+          "hubCode": "HSR-BUS",
+          "hubType": "Bus Terminal",
+          "transportMode": "Bus",
+          "flowType": "DepartureDomestic",
+          "title": "Overnight AC Sleeper Bus (Hosur / Bengaluru \u2192 Goa)",
+          "checkInWindow": "Arrive at boarding bay 25 mins prior; bus departs sharp on schedule",
+          "steps": [
+            "Verify your exact boarding point (Hosur Bus Stand / Electronic City / Majestic KSRTC Terminal) and SMS bus registration plate.",
+            "Show mobile ticket \u002B photo ID to conductor and load large suitcases into the locked under-bus luggage bay.",
+            "Keep valuables, light shawl, and water bottle inside your sleeper berth (AC runs cold overnight; 10\u201312 hr journey)."
+          ],
+          "baggageNotes": "Never place laptops or passports in the under-bus compartment; keep them inside your berth.",
+          "immigrationCustomsNotes": "State border checkpoints are quick and routine; carry photo ID.",
+          "exitAndSimNotes": "Most buses stop at Mapusa (for North Goa), Panaji Kadamba Stand (central), and Madgaon (South Goa).",
+          "minimumConnectionMinutes": null
+        }
+      ],
+      "transitLegs": [
+        {
+          "id": 15,
+          "routeName": "GOX Mopa / GOI Airport \u2192 Panaji, Calangute \u0026 Margao",
+          "fromHub": "GOX / GOI Airport",
+          "toArea": "North \u0026 South Goa Hubs",
+          "mode": "Public Bus",
+          "operatorCategory": "Government / Public",
+          "providerName": "KTCL Kadamba Electric AC Shuttle",
+          "estimatedCostInr": 200,
+          "durationMinutes": 55,
+          "luggageFriendliness": "Good (designated luggage rack)",
+          "boardingOrRentalPoint": "Blue KTCL EV Bus Bay outside Arrivals",
+          "bookingUrl": null,
+          "notes": "Clean, reliable government electric buses running every 30\u201360 mins."
+        },
+        {
+          "id": 16,
+          "routeName": "Airport / Station \u2192 Any Beach Hotel",
+          "fromHub": "GOX / GOI / Madgaon",
+          "toArea": "Hotels \u0026 Resorts",
+          "mode": "Ride-Hailing",
+          "operatorCategory": "Government / Public",
+          "providerName": "GoaMiles (Govt-Backed App)",
+          "estimatedCostInr": 1100,
+          "durationMinutes": 45,
+          "luggageFriendliness": "Excellent (3 suitcases)",
+          "boardingOrRentalPoint": "Official GoaMiles pickup counter outside terminal",
+          "bookingUrl": "https://www.goamiles.com",
+          "notes": "Transparent upfront pricing; 30\u201340% cheaper than unmetered local taxi stands."
+        },
+        {
+          "id": 17,
+          "routeName": "North / South Goa Beach \u0026 Village Hopping",
+          "fromHub": "Hotel / Calangute / Palolem",
+          "toArea": "Beaches, Forts \u0026 Cafes",
+          "mode": "Motorbike/Scooter",
+          "operatorCategory": "Private / Rental",
+          "providerName": "Yellow-on-Black Commercial Plate Scooter Rental",
+          "estimatedCostInr": 450,
+          "durationMinutes": 25,
+          "luggageFriendliness": "Under-seat daypack",
+          "boardingOrRentalPoint": "Licensed hotel partner or main beach road shops",
+          "bookingUrl": null,
+          "notes": "ONLY rent yellow-lettering-on-black commercial plates; helmet \u0026 valid driving license are mandatory."
+        },
+        {
+          "id": 18,
+          "routeName": "Panaji \u2194 Betim / Divar Island River Crossing",
+          "fromHub": "Panaji Jetty",
+          "toArea": "Divar Island / Chorao",
+          "mode": "Ferry",
+          "operatorCategory": "Government / Public",
+          "providerName": "Goa River Navigation Dept Ferry",
+          "estimatedCostInr": 20,
+          "durationMinutes": 10,
+          "luggageFriendliness": "Takes pedestrians, cycles \u0026 scooters",
+          "boardingOrRentalPoint": "Old Goa \u0026 Panaji Ferry Wharves",
+          "bookingUrl": null,
+          "notes": "Free for pedestrians and bicycles, \u20B910\u2013\u20B920 for scooters \u2014 super scenic local experience!"
+        }
+      ],
+      "restaurants": [
+        {
+          "id": 14,
+          "name": "Navtara Veg Restaurant \u0026 Kamat",
+          "area": "Panaji, Calangute, Mapusa \u0026 Margao",
+          "dietaryTags": [
+            "pure_veg",
+            "jain",
+            "vegan",
+            "asian",
+            "allergy_friendly"
+          ],
+          "mustTryDishes": "Jain Paneer Tikka Masala, South Indian Ghee Roast Dosa, Goan Veg Thali",
+          "priceRangeInr": "\u20B9250 \u2013 \u20B9500 / person",
+          "safeEatingTip": "100% Pure Veg chain across Goa with dedicated Jain (no onion/garlic) options.",
+          "mapLink": null
+        },
+        {
+          "id": 15,
+          "name": "Bean Me Up \u0026 Artjuna Garden Cafe",
+          "area": "Vagator \u0026 Anjuna (North Goa)",
+          "dietaryTags": [
+            "pure_veg",
+            "vegan",
+            "allergy_friendly"
+          ],
+          "mustTryDishes": "Tofu Benedict, Vegan Falafel Platter, Smoothie Bowls",
+          "priceRangeInr": "\u20B9450 \u2013 \u20B9800 / person",
+          "safeEatingTip": "Dedicated plant-based/vegetarian garden kitchens with filtered water.",
+          "mapLink": null
+        },
+        {
+          "id": 16,
+          "name": "Ritz Classic \u0026 Fishermen\u0027s Wharf",
+          "area": "Panaji \u0026 Cavelossim (South Goa)",
+          "dietaryTags": [
+            "seafood",
+            "non_veg",
+            "asian"
+          ],
+          "mustTryDishes": "Goan Fish Curry Rice Thali, Rava Fried Kingfish, Prawn Balchao",
+          "priceRangeInr": "\u20B9450 \u2013 \u20B91,100 / person",
+          "safeEatingTip": "High turnover ensures ultra-fresh daily catch.",
+          "mapLink": null
+        },
+        {
+          "id": 17,
+          "name": "Biryani Palace \u0026 Halal Mughlai Kitchen",
+          "area": "Panaji \u0026 Margao",
+          "dietaryTags": [
+            "halal",
+            "non_veg",
+            "asian"
+          ],
+          "mustTryDishes": "Hyderabadi Chicken Dum Biryani, Mutton Seekh Kebab",
+          "priceRangeInr": "\u20B9350 \u2013 \u20B9700 / person",
+          "safeEatingTip": "Halal-certified kitchens popular with families.",
+          "mapLink": null
+        }
+      ],
+      "photoSpots": [
+        {
+          "id": 12,
+          "name": "Fontainhas Pastel Lanes \u0026 St. Sebastian Chapel",
+          "area": "Panaji",
+          "coordinates": "15.4959, 73.8308",
+          "bestTimeOfDay": "Early Morning (07:30 \u2013 09:30)",
+          "lightingNote": "Soft sunlight brings out mustard-yellow, indigo, and terracotta Portuguese facades.",
+          "angleTip": "Shoot along Rua 31 de Janeiro with leading colonial balconies.",
+          "crowdAvoidanceWindow": "Before 09:30 ahead of walking tour groups.",
+          "tags": [
+            "heritage",
+            "colorful",
+            "architecture"
+          ],
+          "isInstagramWorthy": true
+        },
+        {
+          "id": 13,
+          "name": "Chapora Fort Cliff Overlooking Vagator",
+          "area": "North Goa",
+          "coordinates": "15.6064, 73.7367",
+          "bestTimeOfDay": "Sunset (17:30 \u2013 18:20)",
+          "lightingNote": "Warm amber sunset dips straight into the Arabian Sea beyond palm-fringed Vagator bay.",
+          "angleTip": "Walk to the north-west rampart edge for uncluttered cliff \u002B sea curve framing.",
+          "crowdAvoidanceWindow": "Arrive 45 mins before sunset or at 07:30 sunrise.",
+          "tags": [
+            "sunset",
+            "fort",
+            "coastal"
+          ],
+          "isInstagramWorthy": true
+        }
+      ],
+      "scamAlerts": [
+        {
+          "id": 8,
+          "title": "Unmetered Airport \u0026 Beach Taxi Cartel Quotes",
+          "riskArea": "GOI/GOX Airports \u0026 Calangute",
+          "severity": "High",
+          "howItWorks": "Unmetered stands quote \u20B92,500\u2013\u20B93,500 for rides that cost \u20B9900\u2013\u20B91,200 on GoaMiles.",
+          "howToAvoid": "Book via GoaMiles app or ride the official \u20B9200 Kadamba EV Airport Shuttle.",
+          "whatToSay": "\u0027Thank you, I have booked GoaMiles / KTCL shuttle.\u0027"
+        },
+        {
+          "id": 9,
+          "title": "White-Plate Illegal Scooter Rentals \u0026 Scratch Claims",
+          "riskArea": "Roadside Beach Stalls",
+          "severity": "Medium",
+          "howItWorks": "Renting private white-plate scooters attracts heavy traffic police fines, and some shops inflate minor scratch fees.",
+          "howToAvoid": "Rent ONLY yellow-on-black commercial plates, film a walkaround video, and never hand over your original passport.",
+          "whatToSay": "\u0027I need a commercial yellow-on-black plate scooter and a written rental receipt.\u0027"
+        }
+      ],
+      "packingItems": [
+        {
+          "id": 29,
+          "scope": "Universal",
+          "category": "Documents",
+          "itemName": "Passport (6\u002B months validity) \u002B 2 printed copies \u0026 digital PDFs",
+          "weatherCondition": "All Conditions",
+          "reason": "Required for airline check-in, immigration, hotel registration, and SIM KYC.",
+          "isEssential": true
+        },
+        {
+          "id": 30,
+          "scope": "Universal",
+          "category": "Documents",
+          "itemName": "Flight e-tickets, hotel vouchers, travel insurance \u0026 e-Visa / ETA printouts",
+          "weatherCondition": "All Conditions",
+          "reason": "Immigration officers frequently ask for return ticket and stay confirmation offline.",
+          "isEssential": true
+        },
+        {
+          "id": 31,
+          "scope": "Universal",
+          "category": "Electronics",
+          "itemName": "Universal travel adapter (Type A/C/G) \u002B 10,000\u201320,000 mAh power bank (carry-on only)",
+          "weatherCondition": "All Conditions",
+          "reason": "Power banks MUST be carried in cabin baggage (\u003C100Wh); never pack in checked bags.",
+          "isEssential": true
+        },
+        {
+          "id": 32,
+          "scope": "Universal",
+          "category": "Navigation \u0026 Money",
+          "itemName": "Offline Google Maps downloaded \u002B backup debit/credit card \u002B small local cash",
+          "weatherCondition": "All Conditions",
+          "reason": "Essential for islands, rural highways, ferries, and cash-only street stalls.",
+          "isEssential": true
+        },
+        {
+          "id": 33,
+          "scope": "Universal",
+          "category": "Health",
+          "itemName": "Basic med kit (ORS electrolytes, motion-sickness tabs, painkiller, band-aids, hand sanitizer)",
+          "weatherCondition": "All Conditions",
+          "reason": "Crucial for boat/ferry crossings, spicy street food, and long transit days.",
+          "isEssential": true
+        },
+        {
+          "id": 34,
+          "scope": "Universal",
+          "category": "Hydration",
+          "itemName": "Collapsible reusable water bottle (empty before airport security)",
+          "weatherCondition": "All Conditions",
+          "reason": "Refill after airport security and save plastic across day tours.",
+          "isEssential": false
+        },
+        {
+          "id": 35,
+          "scope": "WeatherSpecific",
+          "category": "Wardrobe",
+          "itemName": "Breezy cotton/linen resort wear \u002B sun hat \u002B flip-flops",
+          "weatherCondition": "24\u201333\u00B0C Warm Coastal",
+          "reason": "Humid beaches and sunny Latin Quarter walks require breathable natural fabrics.",
+          "isEssential": true
+        },
+        {
+          "id": 36,
+          "scope": "WeatherSpecific",
+          "category": "Monsoon / Evening",
+          "itemName": "Light rain jacket (Jun\u2013Sep) \u002B mosquito repellent for beach shacks",
+          "weatherCondition": "Monsoon Showers / Coastal Dusk",
+          "reason": "Lush Goa monsoon brings heavy bursts; repellent helps at sunset shacks.",
+          "isEssential": true
+        }
+      ],
+      "shoppingItems": [
+        {
+          "id": 8,
+          "itemName": "Goan Roasted Cashews \u0026 Bebinca Layered Cake",
+          "category": "Local Treats",
+          "whereToBuy": "Zantye\u0027s Cashews \u0026 Confeitaria 31 de Janeiro (Panaji)",
+          "priceBenchmarkInr": 750,
+          "bargainingTip": "Buy sealed factory tins at Zantye\u0027s for authentic weight and freshness rather than loose street packets.",
+          "taxRefundNote": "GST already included in MRP."
+        },
+        {
+          "id": 9,
+          "itemName": "Hand-Painted Azulejos Ceramic Tiles",
+          "category": "Handicrafts",
+          "whereToBuy": "Velha Goa Galeria (Fontainhas)",
+          "priceBenchmarkInr": 600,
+          "bargainingTip": "Fixed artisanal studio prices; ask for bubble-wrap packing for luggage.",
+          "taxRefundNote": "Carry fragile ceramic tiles in cabin baggage."
+        }
+      ],
+      "localFoods": [
+        {
+          "id": 8,
+          "dishName": "Goan Veg Xacuti \u0026 Poi Bread",
+          "description": "Aromatic roasted coconut, poppy-seed, and spiced curry scooped up with warm, hollow Goan whole-wheat poi bread.",
+          "dietaryTags": [
+            "pure_veg",
+            "vegan",
+            "asian"
+          ],
+          "typicalPriceInr": 260,
+          "whereToTry": "Navtara, Mum\u0027s Kitchen \u0026 local Panaji cafes",
+          "safeEatingTip": "Freshly cooked coconut-based curry; specify vegetarian/Jain at pure-veg restaurants."
+        },
+        {
+          "id": 9,
+          "dishName": "Serradura (Sawdust Pudding) \u0026 Bebinca",
+          "description": "Layered whipped cream \u0026 crushed biscuit dessert alongside Goa\u0027s iconic 7-layer coconut-jaggery cake.",
+          "dietaryTags": [
+            "pure_veg",
+            "street_food"
+          ],
+          "typicalPriceInr": 180,
+          "whereToTry": "Confeitaria 31 de Janeiro \u0026 Panaji bakeries",
+          "safeEatingTip": "Try chilled Serradura at busy Portuguese bakeries."
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "slug": "phu-quoc",
+      "destinationName": "Phu Quoc Island",
+      "country": "Vietnam",
+      "region": "Southeast Asia",
+      "heroSubtitle": "Sunset Town, Kiss Bridge, Hon Thom Cable Car, Vinpearl \u0026 VinWonders \u2014 complete door-to-door island playbook.",
+      "passportValidityRule": "Passport valid for at least 6 months from arrival date with 2\u002B blank pages.",
+      "visaSummary": "Phu Quoc offers a special 30-day Visa Exemption for ALL nationalities flying directly into Phu Quoc International Airport (PQC) or transiting airside in Hanoi/Ho Chi Minh City without entering mainland Vietnam. If you plan to visit mainland Vietnam (HCMC/Hanoi/Da Nang), obtain a Vietnam e-Visa beforehand.",
+      "visaByNationality": [
+        {
+          "nationality": "India",
+          "visaType": "30-Day Phu Quoc Visa-Free (direct/airside) OR Vietnam e-Visa ($25)",
+          "maxStay": "30 days (island) / 90 days (e-Visa)",
+          "notes": "Direct flights or same-PNR airside transit into PQC are visa-free; self-transfer via SGN/HAN requires Vietnam e-Visa.",
+          "officialPortalUrl": "https://evisa.gov.vn"
+        },
+        {
+          "nationality": "South Korea",
+          "visaType": "45-Day Visa-Free (All Vietnam)",
+          "maxStay": "45 days",
+          "notes": "Visa-exempt across Phu Quoc and mainland Vietnam with return ticket.",
+          "officialPortalUrl": "https://evisa.gov.vn"
+        },
+        {
+          "nationality": "Philippines",
+          "visaType": "21-Day Visa-Free (30 days Phu Quoc)",
+          "maxStay": "21\u201330 days",
+          "notes": "ASEAN passport holders enjoy visa-free entry.",
+          "officialPortalUrl": "https://evisa.gov.vn"
+        },
+        {
+          "nationality": "USA / EU / UK",
+          "visaType": "30-Day Phu Quoc Visa-Free (EU/UK 45-day mainland; US e-Visa for mainland)",
+          "maxStay": "30\u201345 days",
+          "notes": "Check return ticket and hotel voucher at immigration.",
+          "officialPortalUrl": "https://evisa.gov.vn"
+        },
+        {
+          "nationality": "Singapore",
+          "visaType": "30-Day Visa-Free",
+          "maxStay": "30 days",
+          "notes": "ASEAN visa-free entry across all Vietnam airports.",
+          "officialPortalUrl": "https://evisa.gov.vn"
+        }
+      ],
+      "arrivalCardNotes": "Vietnam does not require a paper arrival card for most tourists; simply present your passport, printed e-Visa (if visiting mainland), return flight ticket, and hotel booking at PQC immigration.",
+      "customsRules": "Duty-free allowance: 200 cigarettes, 1.5L spirits (\u003E20% ABV). Declare cash above USD 5,000 or VND 15,000,000. Drones require prior Ministry of Defense permit \u2014 avoid flying near airports or military zones.",
+      "bestSeasons": "November \u2013 April (Dry, calm turquoise seas \u0026 clear sunsets). May \u2013 October is lush green season with short afternoon showers.",
+      "weatherProfile": "26\u00B0C\u201333\u00B0C year-round, coastal breeze, UV index 9\u201311 midday; dry season Nov\u2013Apr has crystal skies for Kiss Bridge sunsets.",
+      "dressCode": "Smart-casual resort wear everywhere; cover shoulders and knees when visiting Ho Quoc Pagoda or Dinh Cau Shrine.",
+      "localCurrency": "VND (Vietnamese Dong)",
+      "emergencyNumbers": {
+        "police": "113",
+        "ambulance": "115",
+        "touristPolice": "\u002B84 297 384 6999 (Kien Giang Tourism Hotline)",
+        "embassyNotes": "Nearest embassies/consulates are in Ho Chi Minh City (1 hr flight). Keep digital passport scans saved offline."
+      },
+      "officialPortals": [
+        {
+          "name": "Vietnam Official Immigration e-Visa",
+          "category": "Government / Visa",
+          "url": "https://evisa.gov.vn",
+          "description": "Only official government portal for Vietnam e-Visas (avoid markup agencies).",
+          "isOfficialGovernment": true
+        },
+        {
+          "name": "Sun World Hon Thom \u0026 Kiss Bridge",
+          "category": "Official Venue",
+          "url": "https://honthom.sunworld.vn",
+          "description": "Official cable car, Aquatopia Water Park \u0026 Kiss of the Sea show tickets.",
+          "isOfficialGovernment": false
+        },
+        {
+          "name": "VinWonders \u0026 Vinpearl Safari",
+          "category": "Official Venue",
+          "url": "https://vinwonders.com",
+          "description": "Combo passes for VinWonders, Vinpearl Safari \u0026 Grand World.",
+          "isOfficialGovernment": false
+        },
+        {
+          "name": "Klook Phu Quoc Passes",
+          "category": "Trusted Booking",
+          "url": "https://www.klook.com/city/168-phu-quoc-things-to-do/",
+          "description": "Instant QR vouchers for Hon Thom Cable Car, 4-Island Boat Tours \u0026 eSIMs.",
+          "isOfficialGovernment": false
+        },
+        {
+          "name": "Grab App (Taxi \u0026 Food)",
+          "category": "Local Transit App",
+          "url": "https://www.grab.com",
+          "description": "Fixed upfront pricing for cars, motorbikes \u0026 airport transfers.",
+          "isOfficialGovernment": false
+        }
+      ],
+      "hotelCheckInGuide": {
+        "standardCheckIn": "14:00 (Resorts in North/South: 15:00)",
+        "standardCheckOut": "12:00",
+        "earlyDropAndLuggageRules": "Nearly all Sunset Town boutique stays and Vinpearl resorts store luggage free before 14:00; ask for poolside shower access if arriving on a morning flight.",
+        "depositExpectation": "Mid-range \u0026 luxury resorts hold VND 1,000,000\u20132,000,000/night (card pre-auth or cash); boutique homestays rarely require a deposit.",
+        "idPassportPolicy": "Hotels must scan your passport photo page \u002B entry stamp for Vietnam police residence registration. Never leave your original passport overnight\u2014insist they copy and return it immediately.",
+        "wifiAndPowerNotes": "Strong fiber Wi-Fi in hotels/cafes. Power sockets accept Type A, C, and F (220V, 50Hz).",
+        "localTaxesAndFees": "8%\u201310% VAT \u002B 5% service charge is usually already included in online totals; double-check if breakfast and Sunset Town cable-car perks are bundled."
+      },
+      "attractions": [
+        {
+          "name": "Hon Thom 3-Wire Sea Cable Car \u0026 Aquatopia",
+          "area": "Sunset Town / An Thoi",
+          "category": "Signature Landmark",
+          "summary": "World\u0027s longest over-sea cable car (7.9 km) soaring over turquoise fishing boats to Hon Thom island waterpark.",
+          "bookingPlatform": "Klook / Sun World",
+          "bookingUrl": "https://www.klook.com/city/168-phu-quoc-things-to-do/",
+          "estimatedTicketInr": 2250,
+          "advanceBookingAlert": "Book combo with Kiss Bridge 24 hrs early to skip ticket counter lines.",
+          "timeSlots": "09:00\u201311:30 \u0026 13:30\u201317:00 (Check midday maintenance pause 11:30\u201313:30)",
+          "cancellationPolicy": "Free cancellation up to 24 hrs before via Klook",
+          "isNearbyFreeTimeSpot": false
+        },
+        {
+          "name": "Kiss Bridge \u0026 Kiss of the Sea Multimedia Show",
+          "area": "Sunset Town",
+          "category": "Sunset \u0026 Show",
+          "summary": "Iconic twin-arch bridge meeting 30 cm apart at sunset, followed by nightly fire-water-laser show \u0026 fireworks.",
+          "bookingPlatform": "Sun World / Klook",
+          "bookingUrl": "https://honthom.sunworld.vn",
+          "estimatedTicketInr": 1750,
+          "advanceBookingAlert": "Arrive at Kiss Bridge by 17:10 for golden-hour walk; show starts 21:00 (closed Tuesdays).",
+          "timeSlots": "Bridge: 07:00\u201320:00 | Show: 21:00\u201321:35",
+          "cancellationPolicy": "Non-refundable on same-day show tickets",
+          "isNearbyFreeTimeSpot": false
+        },
+        {
+          "name": "VinWonders Theme Park \u0026 Vinpearl Safari",
+          "area": "Ganh Dau (North)",
+          "category": "Family \u0026 Theme Park",
+          "summary": "Vietnam\u0027s largest theme park, giant turtle aquarium (Sea Shell), and open-bus wildlife safari.",
+          "bookingPlatform": "VinWonders / Klook",
+          "bookingUrl": "https://vinwonders.com",
+          "estimatedTicketInr": 3400,
+          "advanceBookingAlert": "Start Safari at 09:00 when animals are active, then VinWonders afternoon through 19:00 castle show.",
+          "timeSlots": "Safari: 09:00\u201316:00 | VinWonders: 09:00\u201319:30",
+          "cancellationPolicy": "Free cancellation up to 24 hrs prior",
+          "isNearbyFreeTimeSpot": false
+        },
+        {
+          "name": "VUI-Fest Bazaar Waterfront \u0026 Grand World Venice Canal",
+          "area": "Sunset Town / North",
+          "category": "Free-Time Walk",
+          "summary": "Free evening seaside night market with acoustic street performances, lanterns, and waterfront cafes near hotels.",
+          "bookingPlatform": "Free Entry",
+          "bookingUrl": "https://honthom.sunworld.vn",
+          "estimatedTicketInr": 0,
+          "advanceBookingAlert": "Best enjoyed 18:30\u201322:00 after sunset; free electric VinBus connects North hotels.",
+          "timeSlots": "Open daily 16:00\u201323:00",
+          "cancellationPolicy": "Free entry",
+          "isNearbyFreeTimeSpot": true
+        }
+      ],
+      "budgetTemplate": {
+        "defaultDays": 5,
+        "flightsOrIntercityInr": 22000,
+        "stayPerNightInr": 4500,
+        "localTransitPerDayInr": 650,
+        "foodPerDayInr": 1200,
+        "attractionTicketsInr": 7400,
+        "simOrEsimInr": 750,
+        "shoppingInr": 3500,
+        "contingencyPercent": 10
+      },
+      "matchKeywords": [
+        "phu quoc",
+        "sunset town",
+        "hon thom",
+        "vinpearl",
+        "vinwonders",
+        "duong dong",
+        "vietnam"
+      ],
+      "updatedAt": "2026-12-18T09:00:51.4522579Z",
+      "hubProcedures": [
+        {
+          "id": 1,
+          "hubName": "Phu Quoc International Airport",
+          "hubCode": "PQC",
+          "hubType": "Airport",
+          "transportMode": "Flight",
+          "flowType": "ArrivalInternational",
+          "title": "PQC International Arrival \u0026 30-Day Visa-Free Exit",
+          "checkInWindow": "Allow 35\u201350 mins from touchdown to curb",
+          "steps": [
+            "Follow \u0027International Arrivals / Immigration\u0027 signs down to the ground-floor passport hall.",
+            "Present passport, return flight ticket, and hotel booking; tell officer \u0027Phu Quoc 30-day visa exemption\u0027 (or hand printed Vietnam e-Visa).",
+            "Proceed directly behind immigration to Baggage Carousels 1\u20133; check oversized desk on the far right for strollers/surf gear.",
+            "Walk through the Green Customs Channel (Nothing to Declare) \u2014 bags are X-rayed at the exit.",
+            "Buy a Viettel SIM/eSIM at the official Arrivals Hall kiosk, withdraw VND from Vietcombank/TPBank ATMs, and step outside to the official Grab/VinBus pickup bay."
+          ],
+          "baggageNotes": "Carousels are compact and fast (15\u201320 mins). Keep baggage claim stub ready as staff occasionally verify tags.",
+          "immigrationCustomsNotes": "All bags pass a customs X-ray scanner after baggage claim. Keep lithium power banks in carry-on.",
+          "exitAndSimNotes": "Viettel has the strongest island-wide 4G/5G coverage (even at Hon Thom \u0026 Vinpearl). Ignore unlicensed taxi touts inside the terminal; book Grab outside Gate A or board the free electric green VinBus #17/#19.",
+          "minimumConnectionMinutes": null
+        },
+        {
+          "id": 2,
+          "hubName": "Phu Quoc International Airport",
+          "hubCode": "PQC",
+          "hubType": "Airport",
+          "transportMode": "Flight",
+          "flowType": "DepartureInternational",
+          "title": "PQC International Departure Checklist",
+          "checkInWindow": "Arrive 2.5\u20133 hrs before departure; counters close 50 mins prior",
+          "steps": [
+            "Enter Level 1 Departure Hall (East Wing for International flights) and complete bag drop at airline desks.",
+            "Double-check liquids (\u2264100 ml per bottle in 1L zip bag) and keep all power banks \u0026 camera batteries in cabin bag.",
+            "Clear Exit Immigration on Level 2 (have boarding pass \u0026 passport ready; no departure card required).",
+            "Pass Security Screening (remove belts, laptops, jackets, and footwear if requested).",
+            "Board at Gates 1\u20136 (gates close 15\u201320 mins before departure; compact terminal with 5-min walk)."
+          ],
+          "baggageNotes": "Fish sauce bottles are strictly banned in cabin AND most airlines restrict them in checked luggage \u2014 use licensed courier shipping from island shops instead.",
+          "immigrationCustomsNotes": "Exit immigration queues peak between 11:00\u201314:00 and 20:00\u201322:30 for Seoul/Kuala Lumpur/Bangkok flights.",
+          "exitAndSimNotes": "Spend leftover small VND coins/notes at airside coffee \u0026 pearl souvenir shops; limited ATM access after security.",
+          "minimumConnectionMinutes": null
+        },
+        {
+          "id": 3,
+          "hubName": "HCMC (SGN) / Hanoi (HAN) \u2192 Phu Quoc (PQC)",
+          "hubCode": "SGN/HAN",
+          "hubType": "Airport",
+          "transportMode": "Flight",
+          "flowType": "TransitSelfTransfer",
+          "title": "Self-Transfer vs Same-PNR Transit via Ho Chi Minh City or Hanoi",
+          "checkInWindow": "Minimum 3.5 hrs for self-transfer (requires Vietnam e-Visa!); 2 hrs for Same-PNR",
+          "steps": [
+            "CRITICAL: If booked on separate tickets (Self-Transfer via SGN/HAN), you MUST clear mainland Vietnam Immigration \u2014 a Vietnam e-Visa is mandatory even though Phu Quoc is visa-free.",
+            "Collect checked luggage at the International Terminal, exit Customs, and walk 5\u20137 minutes outdoors to the Domestic Terminal (follow yellow \u0027Domestic Terminal\u0027 walkway signs).",
+            "Re-check bags at Domestic Departure counters (close 40 mins before domestic flight).",
+            "If booked on a single Same-PNR ticket with Vietnam Airlines/VietJet airside transfer, stay in the Transfer Desk area to remain eligible for Phu Quoc island exemption."
+          ],
+          "baggageNotes": "Self-transfer bags are NEVER checked through; allow 60\u201390 mins for SGN immigration queues during peak morning/evening waves.",
+          "immigrationCustomsNotes": "Fast-track immigration at SGN is worth booking if your self-transfer buffer is under 3 hours.",
+          "exitAndSimNotes": "Domestic terminal at SGN has Highlands Coffee, Pho stalls, and official ATMs before security.",
+          "minimumConnectionMinutes": 210
+        },
+        {
+          "id": 4,
+          "hubName": "Bai Vong Ferry Port",
+          "hubCode": "BVG",
+          "hubType": "Ferry Port",
+          "transportMode": "Ferry",
+          "flowType": "DepartureDomestic",
+          "title": "High-Speed Ferry Boarding (Rach Gia / Ha Tien \u2194 Phu Quoc)",
+          "checkInWindow": "Arrive 45 mins prior; boarding closes 15 mins before sailing",
+          "steps": [
+            "Exchange e-voucher or show QR ticket \u002B passport at Superdong or Phu Quoc Express pier kiosk.",
+            "Stow large suitcases on the rear luggage rack (tag with your seat number) and keep valuables at your seat.",
+            "Board via Pier Gate and take your assigned air-conditioned seat (seasickness tablets recommended 30 mins prior in May\u2013Oct)."
+          ],
+          "baggageNotes": "20 kg free luggage; motorbikes can be loaded onto car ferries from Ha Tien for a small surcharge.",
+          "immigrationCustomsNotes": "Domestic ferry route requires original passport or Vietnam national ID.",
+          "exitAndSimNotes": "Book Grab or pre-arranged hotel pickup at Bai Vong exit; avoid aggressive shared-van touts quoting inflated per-person rates.",
+          "minimumConnectionMinutes": null
+        }
+      ],
+      "transitLegs": [
+        {
+          "id": 1,
+          "routeName": "PQC Airport \u2192 Duong Dong / Grand World (North)",
+          "fromHub": "PQC Airport",
+          "toArea": "Duong Dong \u0026 Vinpearl North",
+          "mode": "Public Bus",
+          "operatorCategory": "Government / Public",
+          "providerName": "VinBus Electric Route 17 \u0026 19",
+          "estimatedCostInr": 0,
+          "durationMinutes": 45,
+          "luggageFriendliness": "Good (dedicated luggage rack)",
+          "boardingOrRentalPoint": "Green VinBus stop directly outside PQC Arrivals Gate A",
+          "bookingUrl": "https://maps.vinbus.vn",
+          "notes": "100% FREE electric AC bus every 15\u201320 mins; live tracking on VinBus app."
+        },
+        {
+          "id": 2,
+          "routeName": "PQC Airport \u2192 Sunset Town (South)",
+          "fromHub": "PQC Airport",
+          "toArea": "Sunset Town / An Thoi",
+          "mode": "Ride-Hailing",
+          "operatorCategory": "Private / Rental",
+          "providerName": "Grab Car / Xanh SM Electric Taxi",
+          "estimatedCostInr": 850,
+          "durationMinutes": 25,
+          "luggageFriendliness": "Excellent (3 suitcases)",
+          "boardingOrRentalPoint": "PQC Arrivals outer pickup lane (match plate number)",
+          "bookingUrl": "https://www.grab.com",
+          "notes": "Fixed upfront price (VND 240,000\u2013280,000); Xanh SM teal electric cars are spotless and metered."
+        },
+        {
+          "id": 3,
+          "routeName": "Island-Wide Coastal Exploration",
+          "fromHub": "Duong Dong / Sunset Town",
+          "toArea": "Sao Beach, Starfish Beach \u0026 Night Market",
+          "mode": "Motorbike/Scooter",
+          "operatorCategory": "Private / Rental",
+          "providerName": "Hotel / Verified Local Scooter Rental",
+          "estimatedCostInr": 480,
+          "durationMinutes": 30,
+          "luggageFriendliness": "Backpack / under-seat only",
+          "boardingOrRentalPoint": "Delivered to hotel lobby (bring International Driving Permit)",
+          "bookingUrl": null,
+          "notes": "VND 150,000/day \u002B VND 60,000 fuel. Always film a 360-degree walkaround video before riding."
+        },
+        {
+          "id": 4,
+          "routeName": "Sunset Town Waterfront \u0026 Beach Promenade",
+          "fromHub": "Sunset Town Hotels",
+          "toArea": "Kiss Bridge, Clock Tower \u0026 VUI-Fest",
+          "mode": "Bicycle/Cycle",
+          "operatorCategory": "Private / Rental",
+          "providerName": "Resort Bikes / Sunset Town Buggy \u0026 Cycle",
+          "estimatedCostInr": 180,
+          "durationMinutes": 12,
+          "luggageFriendliness": "Daypack only",
+          "boardingOrRentalPoint": "Hotel reception or Sun World promenade stands",
+          "bookingUrl": null,
+          "notes": "Flat waterfront sections are ideal for sunrise cycling; electric buggies available for steep Mediterranean alleys."
+        },
+        {
+          "id": 5,
+          "routeName": "Sunset Town Hillside Alleys \u0026 Night Market",
+          "fromHub": "Kiss Bridge",
+          "toArea": "Central Village \u0026 Venice Clock Tower",
+          "mode": "Walk",
+          "operatorCategory": "Government / Public",
+          "providerName": "Pedestrian Promenade",
+          "estimatedCostInr": 0,
+          "durationMinutes": 10,
+          "luggageFriendliness": "Light daypack",
+          "boardingOrRentalPoint": "Pedestrian-only cobblestone paths throughout Sunset Town",
+          "bookingUrl": null,
+          "notes": "Best explored on foot from 16:30 to 21:30 for golden-hour photography."
+        }
+      ],
+      "restaurants": [
+        {
+          "id": 1,
+          "name": "Ganesh Indian Restaurant Phu Quoc",
+          "area": "Duong Dong (Tran Hung Dao)",
+          "dietaryTags": [
+            "pure_veg",
+            "jain",
+            "vegan",
+            "halal",
+            "non_veg",
+            "asian",
+            "allergy_friendly"
+          ],
+          "mustTryDishes": "Jain Dal Tadka (no onion/garlic), Paneer Butter Masala, Garlic Naan, Veg Biryani",
+          "priceRangeInr": "\u20B9450 \u2013 \u20B9900 / person",
+          "safeEatingTip": "Clearly mention \u0027No onion, no garlic (Jain)\u0027 when ordering \u2014 kitchen is experienced with Indian \u0026 Jain groups.",
+          "mapLink": null
+        },
+        {
+          "id": 2,
+          "name": "Maharaja Lounge \u2014 Authentic Pure Veg \u0026 Indian",
+          "area": "Duong Dong",
+          "dietaryTags": [
+            "pure_veg",
+            "jain",
+            "vegan",
+            "asian",
+            "allergy_friendly"
+          ],
+          "mustTryDishes": "Chana Masala, Aloo Gobi, Thali platters, Mango Lassi",
+          "priceRangeInr": "\u20B9400 \u2013 \u20B9800 / person",
+          "safeEatingTip": "100% vegetarian kitchen option with freshly cooked rotis and bottled water.",
+          "mapLink": null
+        },
+        {
+          "id": 3,
+          "name": "Nha Hang Chay Minh Tam (Buddhist Vegan)",
+          "area": "Duong Dong Center",
+          "dietaryTags": [
+            "pure_veg",
+            "vegan",
+            "asian",
+            "street_food"
+          ],
+          "mustTryDishes": "Vegan Pho Chay, Lemongrass Tofu Claypot, Fresh Spring Rolls",
+          "priceRangeInr": "\u20B9180 \u2013 \u20B9350 / person",
+          "safeEatingTip": "Traditional Vietnamese Buddhist kitchen \u2014 zero fish sauce or meat stock used.",
+          "mapLink": null
+        },
+        {
+          "id": 4,
+          "name": "Halal Phu Quoc \u2014 Sri Mutiara \u0026 Nusantara",
+          "area": "Duong Dong",
+          "dietaryTags": [
+            "halal",
+            "non_veg",
+            "seafood",
+            "asian"
+          ],
+          "mustTryDishes": "Halal Beef Pho, Nasi Goreng, Grilled Red Snapper",
+          "priceRangeInr": "\u20B9350 \u2013 \u20B9700 / person",
+          "safeEatingTip": "Muslim-owned Halal kitchen with prayer space nearby.",
+          "mapLink": null
+        },
+        {
+          "id": 5,
+          "name": "Xin Chao Seafood \u0026 Sunset Town Bistro",
+          "area": "Duong Dong Waterfront / Sunset Town",
+          "dietaryTags": [
+            "seafood",
+            "non_veg",
+            "asian"
+          ],
+          "mustTryDishes": "Bun Quay (stirred squid noodles), Grilled Sea Urchin, Pepper Crab",
+          "priceRangeInr": "\u20B9650 \u2013 \u20B91,400 / person",
+          "safeEatingTip": "Confirm per-kilogram seafood price on the written menu BEFORE weighing live catch.",
+          "mapLink": null
+        }
+      ],
+      "photoSpots": [
+        {
+          "id": 1,
+          "name": "Kiss Bridge Twin-Arch Center Gap",
+          "area": "Sunset Town",
+          "coordinates": "10.0298, 104.0063",
+          "bestTimeOfDay": "Sunset (17:15 \u2013 18:10)",
+          "lightingNote": "Sun drops directly between the two bridge tips (especially Dec\u2013Jan) creating golden silhouette reflections.",
+          "angleTip": "Have a friend shoot from the opposite bridge tip with 2x\u20133x telephoto zoom for the dramatic silhouette frame.",
+          "crowdAvoidanceWindow": "Arrive by 16:45 or shoot calm pastel reflections at 07:30 sunrise.",
+          "tags": [
+            "sunset",
+            "couples",
+            "architecture",
+            "iconic"
+          ],
+          "isInstagramWorthy": true
+        },
+        {
+          "id": 2,
+          "name": "Venice Clock Tower \u0026 Mediterranean Steps",
+          "area": "Sunset Town Central Village",
+          "coordinates": "10.0315, 104.0078",
+          "bestTimeOfDay": "Golden Hour \u0026 Blue Hour (17:00 \u2013 19:00)",
+          "lightingNote": "Warm pastel facades glow orange at golden hour; lanterns \u0026 fountain illuminate at blue hour.",
+          "angleTip": "Shoot looking down the terracotta stairways toward the turquoise sea with the cable car cabins gliding overhead.",
+          "crowdAvoidanceWindow": "07:00\u201309:00 for completely empty pastel streets.",
+          "tags": [
+            "european-vibes",
+            "architecture",
+            "blue-hour"
+          ],
+          "isInstagramWorthy": true
+        },
+        {
+          "id": 3,
+          "name": "Hon Thom Cable Car Sea Crossing Cabin",
+          "area": "An Thoi Station \u2192 Hon Thom",
+          "coordinates": "10.0252, 104.0091",
+          "bestTimeOfDay": "Morning (09:00 \u2013 10:30)",
+          "lightingNote": "High clear morning sun makes the shallow coral reefs \u0026 hundreds of colorful fishing boats pop emerald green.",
+          "angleTip": "Stand at the glass rear corner facing An Thoi harbor and press lens against glass to avoid glare.",
+          "crowdAvoidanceWindow": "First cabin wave at 09:00 before tour buses arrive.",
+          "tags": [
+            "aerial",
+            "ocean",
+            "boats",
+            "adventure"
+          ],
+          "isInstagramWorthy": true
+        },
+        {
+          "id": 4,
+          "name": "Sunset Sanato Beach Sky-Walk Elephants",
+          "area": "Bai Truong (Long Beach)",
+          "coordinates": "10.1456, 103.9721",
+          "bestTimeOfDay": "Sunset (17:10 \u2013 18:00)",
+          "lightingNote": "Backlit orange sky frames the iconic tall-legged elephant art installations wading in shallow surf.",
+          "angleTip": "Crouch low near the wet sand shoreline to capture mirror reflections of the sculptures.",
+          "crowdAvoidanceWindow": "Arrive 45 mins before sunset to claim a clean foreground.",
+          "tags": [
+            "beach",
+            "sunset",
+            "instagram",
+            "silhouettes"
+          ],
+          "isInstagramWorthy": true
+        },
+        {
+          "id": 5,
+          "name": "Grand World Bamboo Legend \u0026 Venice Canal",
+          "area": "North Phu Quoc (Vinpearl)",
+          "coordinates": "10.3267, 103.8588",
+          "bestTimeOfDay": "Blue Hour (18:00 \u2013 19:30)",
+          "lightingNote": "Glowing canal boats and warm-lit 42,000-bamboo dome mirror dramatically on still water.",
+          "angleTip": "Stand on the arched Love Bridge facing the colorful canal shophouses.",
+          "crowdAvoidanceWindow": "17:30 before the 21:30 Colors of Venice show rush.",
+          "tags": [
+            "architecture",
+            "canal",
+            "night-lights"
+          ],
+          "isInstagramWorthy": true
+        }
+      ],
+      "scamAlerts": [
+        {
+          "id": 1,
+          "title": "Unmetered Airport \u0026 Night Market Taxis",
+          "riskArea": "PQC Arrivals Curb \u0026 Duong Dong Night Market",
+          "severity": "High",
+          "howItWorks": "Touts hold fake Grab badges or offer \u0027cheap fixed rides\u0027 that double on arrival with fabricated airport toll surcharges.",
+          "howToAvoid": "Book exclusively inside the Grab or Xanh SM app, or ride the free green VinBus #17/#19.",
+          "whatToSay": "\u0027No thank you, my hotel transfer / Grab is already booked.\u0027 (Keep walking to the outer curb.)"
+        },
+        {
+          "id": 2,
+          "title": "Night Market Live Seafood Weight Inflation",
+          "riskArea": "Duong Dong Night Market Stalls",
+          "severity": "High",
+          "howItWorks": "Stalls display a low price per 100g (written tiny) or quote per piece, then bill per kilogram after grilling.",
+          "howToAvoid": "Ask for the TOTAL final VND price written down on paper BEFORE the chef cooks anything.",
+          "whatToSay": "\u0027Total price for this whole dish in VND? Please write it down before cooking.\u0027"
+        },
+        {
+          "id": 3,
+          "title": "Scooter Pre-Existing Scratch Claims",
+          "riskArea": "Roadside Scooter Rentals",
+          "severity": "Medium",
+          "howItWorks": "Unverified rental shops point to pre-existing scratches on return and demand VND 1\u20133 million while holding your passport.",
+          "howToAvoid": "Never surrender your original passport (offer a copy \u002B cash deposit) and record a slow 360-degree video at pickup.",
+          "whatToSay": "\u0027Here is my passport photocopy and cash deposit; let\u0027s note existing scratches on the receipt.\u0027"
+        }
+      ],
+      "packingItems": [
+        {
+          "id": 1,
+          "scope": "Universal",
+          "category": "Documents",
+          "itemName": "Passport (6\u002B months validity) \u002B 2 printed copies \u0026 digital PDFs",
+          "weatherCondition": "All Conditions",
+          "reason": "Required for airline check-in, immigration, hotel registration, and SIM KYC.",
+          "isEssential": true
+        },
+        {
+          "id": 2,
+          "scope": "Universal",
+          "category": "Documents",
+          "itemName": "Flight e-tickets, hotel vouchers, travel insurance \u0026 e-Visa / ETA printouts",
+          "weatherCondition": "All Conditions",
+          "reason": "Immigration officers frequently ask for return ticket and stay confirmation offline.",
+          "isEssential": true
+        },
+        {
+          "id": 3,
+          "scope": "Universal",
+          "category": "Electronics",
+          "itemName": "Universal travel adapter (Type A/C/G) \u002B 10,000\u201320,000 mAh power bank (carry-on only)",
+          "weatherCondition": "All Conditions",
+          "reason": "Power banks MUST be carried in cabin baggage (\u003C100Wh); never pack in checked bags.",
+          "isEssential": true
+        },
+        {
+          "id": 4,
+          "scope": "Universal",
+          "category": "Navigation \u0026 Money",
+          "itemName": "Offline Google Maps downloaded \u002B backup debit/credit card \u002B small local cash",
+          "weatherCondition": "All Conditions",
+          "reason": "Essential for islands, rural highways, ferries, and cash-only street stalls.",
+          "isEssential": true
+        },
+        {
+          "id": 5,
+          "scope": "Universal",
+          "category": "Health",
+          "itemName": "Basic med kit (ORS electrolytes, motion-sickness tabs, painkiller, band-aids, hand sanitizer)",
+          "weatherCondition": "All Conditions",
+          "reason": "Crucial for boat/ferry crossings, spicy street food, and long transit days.",
+          "isEssential": true
+        },
+        {
+          "id": 6,
+          "scope": "Universal",
+          "category": "Hydration",
+          "itemName": "Collapsible reusable water bottle (empty before airport security)",
+          "weatherCondition": "All Conditions",
+          "reason": "Refill after airport security and save plastic across day tours.",
+          "isEssential": false
+        },
+        {
+          "id": 7,
+          "scope": "WeatherSpecific",
+          "category": "Wardrobe",
+          "itemName": "Breathable linen/cotton outfits \u002B swimwear \u002B quick-dry cover-up",
+          "weatherCondition": "26\u201333\u00B0C Tropical \u0026 Humid",
+          "reason": "Island humidity stays high year-round; quick-dry layers keep you comfortable after Hon Thom waterpark.",
+          "isEssential": true
+        },
+        {
+          "id": 8,
+          "scope": "WeatherSpecific",
+          "category": "Sun \u0026 Rain",
+          "itemName": "Reef-safe SPF 50\u002B sunscreen, polarized sunglasses \u0026 compact UV umbrella",
+          "weatherCondition": "High UV / Brief Tropical Showers",
+          "reason": "Sunset Town promenade and Kiss Bridge have minimal midday shade.",
+          "isEssential": true
+        },
+        {
+          "id": 9,
+          "scope": "DestinationSpecific",
+          "category": "Footwear",
+          "itemName": "Water shoes / strap sandals \u002B comfortable walking sneakers",
+          "weatherCondition": "Beach \u0026 Cobblestone Streets",
+          "reason": "Protects feet on Hon Thom coral beaches and Sunset Town\u0027s Mediterranean sloped steps.",
+          "isEssential": true
+        },
+        {
+          "id": 10,
+          "scope": "DestinationSpecific",
+          "category": "Gear",
+          "itemName": "Waterproof phone pouch \u002B mosquito repellent (DEET/Picaridin)",
+          "weatherCondition": "Evening Coastal Breeze",
+          "reason": "Useful for 4-island snorkeling boats and night markets.",
+          "isEssential": false
+        }
+      ],
+      "shoppingItems": [
+        {
+          "id": 1,
+          "itemName": "Phu Quoc Black \u0026 Red Peppercorns (Sim \u0026 Pepper Farms)",
+          "category": "Spices \u0026 Food",
+          "whereToBuy": "Khu Tuong Pepper Farms or King Kong Mart",
+          "priceBenchmarkInr": 450,
+          "bargainingTip": "Fixed fair prices at King Kong Mart (best one-stop supermarket); compare before buying at night markets.",
+          "taxRefundNote": "VAT refund (8.5%) available at major international departure airports (SGN/HAN) on eligible invoices \u2265 VND 2,000,000."
+        },
+        {
+          "id": 2,
+          "itemName": "Cultured Freshwater \u0026 Akoya Pearl Jewelry",
+          "category": "Jewelry",
+          "whereToBuy": "Ngoc Hien Pearl Farm (official showroom with certificates)",
+          "priceBenchmarkInr": 3500,
+          "bargainingTip": "Avoid cheap roadside \u0027real pearls\u0027 (often glass/shell beads); ask for authenticity certificate.",
+          "taxRefundNote": "Keep official red VAT invoice if departing internationally via SGN/HAN."
+        },
+        {
+          "id": 3,
+          "itemName": "Vietnamese Drip Coffee (Phin) \u0026 Roasted Arabica/Robusta",
+          "category": "Food \u0026 Coffee",
+          "whereToBuy": "King Kong Mart or Highlands Coffee",
+          "priceBenchmarkInr": 550,
+          "bargainingTip": "Fixed supermarket pricing \u2014 no haggling needed.",
+          "taxRefundNote": "Pack ground coffee in checked luggage or sealed cabin bag."
+        }
+      ],
+      "localFoods": [
+        {
+          "id": 1,
+          "dishName": "Bun Quay (Phu Quoc Stirred Seafood Noodles)",
+          "description": "Hand-pressed fresh rice noodles served with shrimp/fish paste and custom lime-chili dipping sauce you whip yourself.",
+          "dietaryTags": [
+            "seafood",
+            "non_veg",
+            "asian"
+          ],
+          "typicalPriceInr": 220,
+          "whereToTry": "Bun Quay Kien Xay (Duong Dong)",
+          "safeEatingTip": "Served piping hot directly from boiling broth \u2014 very safe and authentic."
+        },
+        {
+          "id": 2,
+          "dishName": "Banh Mi Chay (Crispy Vegetarian Baguette)",
+          "description": "Crackling French-Vietnamese baguette stuffed with lemongrass tofu, pickled daikon/carrot, cucumber, and soy glaze.",
+          "dietaryTags": [
+            "pure_veg",
+            "vegan",
+            "street_food",
+            "asian"
+          ],
+          "typicalPriceInr": 110,
+          "whereToTry": "Local vegetarian Banh Mi carts \u0026 Chay cafes",
+          "safeEatingTip": "Specify \u0027Chay \u2014 khong pate, khong nuoc mam\u0027 (vegetarian, no meat pate, no fish sauce)."
+        },
+        {
+          "id": 3,
+          "dishName": "Fresh Coconut Ice Cream \u0026 Grilled Rice Paper (Banh Trang Nuong)",
+          "description": "Creamy coconut scoop served inside a young coconut shell with toasted peanuts, paired with crispy Vietnamese street pizza.",
+          "dietaryTags": [
+            "pure_veg",
+            "street_food",
+            "asian"
+          ],
+          "typicalPriceInr": 150,
+          "whereToTry": "VUI-Fest Bazaar \u0026 Duong Dong Night Market",
+          "safeEatingTip": "Pick stalls with high customer turnover and freshly cooked hot toppings."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "slug": "seoul-gangwon",
+      "destinationName": "Seoul \u0026 Gangwon",
+      "country": "South Korea",
+      "region": "East Asia",
+      "heroSubtitle": "Incheon Airport (ICN), KTX high-speed rail, Gyeongbokgung, Bukchon Hanok, Nami Island \u0026 Gangwon coast.",
+      "passportValidityRule": "Passport valid for the duration of stay (6\u002B months strongly recommended by airlines).",
+      "visaSummary": "Visa-exempt nationalities (USA, EU, UK, Singapore, etc.) check current K-ETA exemption or apply online ($8). Indian and Philippine citizens apply for a South Korea tourist visa (C-3) via KVAC/embassy (note: Jeju Island offers 30-day visa-free entry on direct flights).",
+      "visaByNationality": [
+        {
+          "nationality": "India",
+          "visaType": "South Korea Tourist Visa (C-3-9) via VFS/Embassy",
+          "maxStay": "30\u201390 days",
+          "notes": "Apply 3\u20134 weeks ahead with itinerary, bank statements \u0026 employment proof.",
+          "officialPortalUrl": "https://www.visa.go.kr"
+        },
+        {
+          "nationality": "South Korea",
+          "visaType": "Domestic / Citizen",
+          "maxStay": "Unlimited",
+          "notes": "Use SmartPass facial recognition at ICN for rapid departure.",
+          "officialPortalUrl": "https://www.airport.kr"
+        },
+        {
+          "nationality": "Philippines",
+          "visaType": "South Korea C-3 Tourist Visa (or simplified OECD/credit-card track)",
+          "maxStay": "59 days",
+          "notes": "Apply through KVAC Manila/Cebu with confirmed flights \u0026 hotel.",
+          "officialPortalUrl": "https://www.visa.go.kr"
+        },
+        {
+          "nationality": "USA / EU / UK / Singapore",
+          "visaType": "Visa-Free (90 days; check K-ETA status)",
+          "maxStay": "90 days",
+          "notes": "Register Korea e-Arrival Card online within 3 days before arrival to skip paper forms.",
+          "officialPortalUrl": "https://www.k-eta.go.kr"
+        }
+      ],
+      "arrivalCardNotes": "Complete the Korea Electronic Arrival Card (e-arrivalcard.go.kr) within 3 days before arrival (or fill the paper card on the plane). Q-CODE health QR is only required if arriving from designated quarantine inspection areas.",
+      "customsRules": "Duty-free: USD 800 goods, 2L alcohol (\u2264USD 400), 200 cigarettes. Strictly NO fresh fruit, meat, or dairy products (heavy fines at Incheon). Use the \u0027Nothing to Declare\u0027 green lane if within limits.",
+      "bestSeasons": "April (Cherry Blossoms) \u0026 October\u2013November (Autumn Foliage in Seoraksan \u0026 Nami Island). Dec\u2013Feb for Gangwon ski resorts.",
+      "weatherProfile": "4 distinct seasons: Spring 10\u201322\u00B0C, Summer 24\u201333\u00B0C (Jul monsoon), Autumn 8\u201320\u00B0C crisp skies, Winter -10\u00B0C to 4\u00B0C.",
+      "dressCode": "Stylish casual; modest attire for Buddhist temples (Jogyesa/Bongeunsa). Renting Hanbok grants FREE entry to all 5 royal palaces!",
+      "localCurrency": "KRW (South Korean Won)",
+      "emergencyNumbers": {
+        "police": "112",
+        "ambulance": "119",
+        "touristPolice": "1330 (24/7 Korea Travel Helpline \u2014 English/Multilingual)",
+        "embassyNotes": "All major embassies are located in Jongno/Yongsan, Seoul. Call 1330 for free live translation."
+      },
+      "officialPortals": [
+        {
+          "name": "Korea Visa \u0026 K-ETA Official Portal",
+          "category": "Government / Visa",
+          "url": "https://www.k-eta.go.kr",
+          "description": "Official Ministry of Justice portal for K-ETA and entry verification.",
+          "isOfficialGovernment": true
+        },
+        {
+          "name": "Korail KTX High-Speed Rail",
+          "category": "Government Rail",
+          "url": "https://www.letskorail.com",
+          "description": "Official KTX tickets from Seoul to Gangneung, Chuncheon, and Busan.",
+          "isOfficialGovernment": true
+        },
+        {
+          "name": "AREX Airport Express Train",
+          "category": "Airport Rail",
+          "url": "https://www.arex.or.kr",
+          "description": "43-min nonstop express train from Incheon T1/T2 to Seoul Station.",
+          "isOfficialGovernment": true
+        },
+        {
+          "name": "Klook Seoul \u0026 Gangwon",
+          "category": "Trusted Booking",
+          "url": "https://www.klook.com/city/13-seoul-things-to-do/",
+          "description": "AREX QR tickets, Nami Island \u002B Alpaca World tours, eSIMs \u0026 N Seoul Tower.",
+          "isOfficialGovernment": false
+        }
+      ],
+      "hotelCheckInGuide": {
+        "standardCheckIn": "15:00",
+        "standardCheckOut": "11:00",
+        "earlyDropAndLuggageRules": "Hotels in Myeongdong/Hongdae store bags free; Seoul Station \u0026 major subway stations also have automated coin/card luggage lockers (KRW 3,000\u20136,000).",
+        "depositExpectation": "Most mid-range hotels require no deposit; 5-star properties pre-authorize KRW 100,000/night.",
+        "idPassportPolicy": "Passport is scanned at check-in and returned immediately. Under Korea\u0027s eco-law, disposable toothbrushes/razors are not provided free \u2014 bring your own or buy for KRW 1,000 at CU/GS25.",
+        "wifiAndPowerNotes": "Blazing-fast free Wi-Fi everywhere. Power sockets are Type C/F (220V, 60Hz \u2014 standard European two-round-pin).",
+        "localTaxesAndFees": "10% VAT included on bookings; eligible foreign tourists can claim hotel VAT refund at select certified hotels."
+      },
+      "attractions": [
+        {
+          "name": "Gyeongbokgung Palace \u0026 Bukchon Hanok Village",
+          "area": "Jongno, Central Seoul",
+          "category": "Heritage \u0026 Culture",
+          "summary": "Joseon Dynasty main palace with Royal Guard Changing Ceremony (10:00 \u0026 14:00) and centuries-old wooden hanok alleys.",
+          "bookingPlatform": "Official / Klook",
+          "bookingUrl": "https://www.klook.com/city/13-seoul-things-to-do/",
+          "estimatedTicketInr": 220,
+          "advanceBookingAlert": "Palace is CLOSED Tuesdays (visit Changdeokgung instead); wear rented Hanbok for free entry.",
+          "timeSlots": "09:00\u201318:00 (Closed Tuesdays)",
+          "cancellationPolicy": "Tickets sold at gate / Hanbok free cancellation 24h",
+          "isNearbyFreeTimeSpot": false
+        },
+        {
+          "name": "Nami Island, Petite France \u0026 Gangchon Rail Bike",
+          "area": "Chuncheon, Gangwon",
+          "category": "Day Trip",
+          "summary": "Tree-lined metasequoia avenues on Nami Island plus scenic riverside pedal rail-biking through Gangwon valleys.",
+          "bookingPlatform": "Klook",
+          "bookingUrl": "https://www.klook.com/city/13-seoul-things-to-do/",
+          "estimatedTicketInr": 4500,
+          "advanceBookingAlert": "Book autumn (late Oct) and cherry blossom (mid Apr) rail-bike slots 1 week ahead.",
+          "timeSlots": "08:00\u201319:00",
+          "cancellationPolicy": "Free cancellation up to 24\u201348 hrs prior",
+          "isNearbyFreeTimeSpot": false
+        },
+        {
+          "name": "Cheonggyecheon Stream \u0026 Seongsu-dong Cafe Street",
+          "area": "Central / East Seoul",
+          "category": "Free-Time Walk",
+          "summary": "Illuminated sunken urban stream walk downtown and trendy bakery/pop-up neighborhood near subway stops.",
+          "bookingPlatform": "Free Entry",
+          "bookingUrl": "https://english.visitseoul.net",
+          "estimatedTicketInr": 0,
+          "advanceBookingAlert": "Evening lantern reflections along Cheonggyecheon are stunning after 19:30.",
+          "timeSlots": "Open 24 hrs",
+          "cancellationPolicy": "Free entry",
+          "isNearbyFreeTimeSpot": true
+        }
+      ],
+      "budgetTemplate": {
+        "defaultDays": 6,
+        "flightsOrIntercityInr": 38000,
+        "stayPerNightInr": 6800,
+        "localTransitPerDayInr": 650,
+        "foodPerDayInr": 1800,
+        "attractionTicketsInr": 6200,
+        "simOrEsimInr": 1100,
+        "shoppingInr": 8500,
+        "contingencyPercent": 10
+      },
+      "matchKeywords": [
+        "seoul",
+        "gangwon",
+        "nami island",
+        "incheon",
+        "busan",
+        "jeju",
+        "korea",
+        "south korea",
+        "gangneung"
+      ],
+      "updatedAt": "2026-12-18T09:00:51.6025671Z",
+      "hubProcedures": [
+        {
+          "id": 8,
+          "hubName": "Incheon International Airport (T1 \u0026 T2)",
+          "hubCode": "ICN",
+          "hubType": "Airport",
+          "transportMode": "Flight",
+          "flowType": "ArrivalInternational",
+          "title": "Incheon (ICN) International Arrival, T-money \u0026 AREX Flow",
+          "checkInWindow": "35\u201355 mins from gate to AREX / Limousine Bus curb",
+          "steps": [
+            "If landing at Terminal 1 Concourse (Gates 101\u2013132), take the free underground Starline Shuttle Train (3 mins) to the main Immigration Hall.",
+            "Follow \u0027Foreign Passports\u0027 (fingerprints \u002B photo taken; show e-Arrival QR or paper card).",
+            "Collect luggage at Arrivals Floor 1F and exit through Customs Green Lane.",
+            "Pick up pre-booked LG U\u002B/KT/SKT eSIM or SIM at 1F Arrivals counters, buy \u0026 load a T-money / Climate Card at CU/GS25 convenience store (cash KRW needed for T-money top-up).",
+            "Descend to B1 Transportation Center for AREX Express/All-Stop Train, OR exit Floor 1F Gates 4\u201313 for Airport Limousine Buses."
+          ],
+          "baggageNotes": "ICN is one of the world\u0027s fastest airports; free luggage carts and luggage-delivery-to-hotel services (T-Luggage) operate on 1F.",
+          "immigrationCustomsNotes": "Keep your Entry Confirmation slip (small printed paper) given by the immigration officer \u2014 needed for duty-free/tax refund checks.",
+          "exitAndSimNotes": "Download ICN SmartPass before departure; ATM withdrawals work reliably at Woori/Hana Global ATMs.",
+          "minimumConnectionMinutes": null
+        },
+        {
+          "id": 9,
+          "hubName": "Incheon International Airport (T1 \u0026 T2)",
+          "hubCode": "ICN",
+          "hubType": "Airport",
+          "transportMode": "Flight",
+          "flowType": "DepartureInternational",
+          "title": "ICN Departure, Tax Refund \u0026 SmartPass Boarding",
+          "checkInWindow": "Arrive 3 hrs before flight (extra 25 mins for VAT tax refund)",
+          "steps": [
+            "BEFORE checking bags: Scan Tax-Free shopping receipts at Global Tax Free / Orange kiosks on Level 3 Departure Hall (required if tax-free items are inside checked luggage).",
+            "Check in \u0026 drop bags (or use City Airport Terminal at Seoul Station if riding AREX Express on Korean Air/Asiana/Jeju Air/T\u0027way).",
+            "Clear Security \u0026 Automated Exit Immigration (register face in ICN SmartPass app to use fast-track lane).",
+            "Collect cash/card VAT refund airside near Gate 28 (T1) or Gate 253 (T2) before boarding."
+          ],
+          "baggageNotes": "Power banks, e-cigarettes, and lithium batteries MUST be in cabin bags (clear zip pouch / terminal tape recommended by Korean carriers).",
+          "immigrationCustomsNotes": "Liquid kimchi/gochujang jars over 100 ml MUST go in checked luggage.",
+          "exitAndSimNotes": "Free cultural shows, showers, and nap zones are available airside in both T1 and T2.",
+          "minimumConnectionMinutes": null
+        },
+        {
+          "id": 10,
+          "hubName": "Seoul Station (KTX High-Speed Rail)",
+          "hubCode": "SEL-KTX",
+          "hubType": "Train Station",
+          "transportMode": "Train",
+          "flowType": "DepartureDomestic",
+          "title": "KTX High-Speed Train to Gangneung / Gangwon Coast",
+          "checkInWindow": "Arrive 20 mins before departure \u2014 NO ticket barriers!",
+          "steps": [
+            "Check the main departure board at Seoul Station Concourse for your KTX train number and Platform (announced 15 mins prior).",
+            "Walk straight onto the platform (Korea KTX has open boarding \u2014 inspectors check mobile QR tickets onboard randomly).",
+            "Store large suitcases in the luggage racks at the ends of each car and sit in your assigned car/seat (1 hr 50 min to Gangneung)."
+          ],
+          "baggageNotes": "Oversized racks fill quickly on weekends; arrive 15 mins early to place large 28-inch suitcases easily.",
+          "immigrationCustomsNotes": "No security screening or ID check required to board KTX.",
+          "exitAndSimNotes": "Grab Gimbap and coffee from the concourse before descending to the platform.",
+          "minimumConnectionMinutes": null
+        }
+      ],
+      "transitLegs": [
+        {
+          "id": 11,
+          "routeName": "Incheon Airport (ICN) \u2192 Seoul Station",
+          "fromHub": "ICN T1 / T2 (B1)",
+          "toArea": "Seoul Station (Central)",
+          "mode": "Metro/Train",
+          "operatorCategory": "Government / Public",
+          "providerName": "AREX Express \u0026 All-Stop Train",
+          "estimatedCostInr": 680,
+          "durationMinutes": 43,
+          "luggageFriendliness": "Excellent (overhead \u0026 car-end racks)",
+          "boardingOrRentalPoint": "B1 Transportation Center (Orange = Express KRW 11,000; Blue = All-Stop KRW 4,450 with T-money)",
+          "bookingUrl": "https://www.arex.or.kr",
+          "notes": "Traffic-proof, punctual to the minute; All-Stop connects directly to Hongdae \u0026 Gimpo."
+        },
+        {
+          "id": 12,
+          "routeName": "Incheon Airport \u2192 Myeongdong / Gangnam Hotels",
+          "fromHub": "ICN Arrivals 1F",
+          "toArea": "Myeongdong, Gangnam \u0026 Dongdaemun",
+          "mode": "Public Bus",
+          "operatorCategory": "Government / Public",
+          "providerName": "Airport Limousine Bus (6001 / 6015 / 6701)",
+          "estimatedCostInr": 1050,
+          "durationMinutes": 70,
+          "luggageFriendliness": "Excellent (driver loads bags into belly)",
+          "boardingOrRentalPoint": "Floor 1F Bus Ticket Booths \u0026 Curbside Gates 4\u201313",
+          "bookingUrl": null,
+          "notes": "Drops steps from major hotel lobbies \u2014 ideal if carrying heavy suitcases."
+        },
+        {
+          "id": 13,
+          "routeName": "Seoul City \u2192 Anywhere Door-to-Door",
+          "fromHub": "Hotels / Stations",
+          "toArea": "Palaces, Itaewon, Gangnam \u0026 Night Markets",
+          "mode": "Ride-Hailing",
+          "operatorCategory": "Private / Rental",
+          "providerName": "Kakao T / Uber (UT)",
+          "estimatedCostInr": 750,
+          "durationMinutes": 20,
+          "luggageFriendliness": "Good (2\u20133 suitcases)",
+          "boardingOrRentalPoint": "Street pickup via Kakao T (pay driver with card/T-money) or Uber app",
+          "bookingUrl": null,
+          "notes": "All official orange/silver/white taxis are strictly metered and safe."
+        },
+        {
+          "id": 14,
+          "routeName": "Han River Park \u0026 Seongsu Cycling",
+          "fromHub": "Yeouinaru / Ttukseom Park",
+          "toArea": "Han River Bike Paths",
+          "mode": "Bicycle/Cycle",
+          "operatorCategory": "Government / Public",
+          "providerName": "Seoul Bike (Ttareungi)",
+          "estimatedCostInr": 120,
+          "durationMinutes": 60,
+          "luggageFriendliness": "Front basket only",
+          "boardingOrRentalPoint": "3,000\u002B green docking racks across Seoul via Seoul Bike app (KRW 1,000/hr)",
+          "bookingUrl": null,
+          "notes": "Dedicated flat riverfront bike highways with sunset views."
+        }
+      ],
+      "restaurants": [
+        {
+          "id": 10,
+          "name": "Balwoo Gongyang \u0026 Sanchon (Korean Buddhist Temple Food)",
+          "area": "Insadong / Jongno",
+          "dietaryTags": [
+            "pure_veg",
+            "jain",
+            "vegan",
+            "asian",
+            "allergy_friendly"
+          ],
+          "mustTryDishes": "Seasonal Lotus Leaf Rice, Mushroom Jeongol, Fermented Doenjang Course (zero garlic/onion/meat!)",
+          "priceRangeInr": "\u20B91,200 \u2013 \u20B92,600 / person",
+          "safeEatingTip": "Korean Temple Food naturally avoids the \u0027Five Pungent Roots\u0027 (onion, garlic, scallion, chives, leek) \u2014 making it genuinely Jain-friendly!",
+          "mapLink": null
+        },
+        {
+          "id": 11,
+          "name": "Plant Cafe Seoul",
+          "area": "Itaewon \u0026 Yeonnam-dong",
+          "dietaryTags": [
+            "pure_veg",
+            "vegan",
+            "allergy_friendly"
+          ],
+          "mustTryDishes": "Vegan Chili Bowl, Lentil Veggie Burger, Peanut Butter Cake",
+          "priceRangeInr": "\u20B9850 \u2013 \u20B91,400 / person",
+          "safeEatingTip": "100% plant-based English-speaking staff; clear nut/gluten allergen labels.",
+          "mapLink": null
+        },
+        {
+          "id": 12,
+          "name": "Jyoti Indian Restaurant \u0026 Eid Halal Korean Food",
+          "area": "Sinchon / Itaewon",
+          "dietaryTags": [
+            "pure_veg",
+            "jain",
+            "halal",
+            "non_veg",
+            "asian"
+          ],
+          "mustTryDishes": "Halal Bulgogi, Halal Samgyetang (Eid) / Pure Veg \u0026 Jain Thali (Jyoti)",
+          "priceRangeInr": "\u20B9700 \u2013 \u20B91,300 / person",
+          "safeEatingTip": "Itaewon Mosque street has dozens of KMF-certified Halal Korean \u0026 Middle Eastern restaurants.",
+          "mapLink": null
+        },
+        {
+          "id": 13,
+          "name": "Gwangjang Market \u0026 Myeongdong Kyoja",
+          "area": "Jongno / Myeongdong",
+          "dietaryTags": [
+            "non_veg",
+            "seafood",
+            "asian",
+            "street_food"
+          ],
+          "mustTryDishes": "Bindaetteok (Mung Bean Pancake), Knife-Cut Kalguksu Noodles, Tteokbokki",
+          "priceRangeInr": "\u20B9400 \u2013 \u20B9800 / person",
+          "safeEatingTip": "Confirm if broth contains anchovy/beef stock if vegetarian; street stalls are strictly inspected and hygienic.",
+          "mapLink": null
+        }
+      ],
+      "photoSpots": [
+        {
+          "id": 9,
+          "name": "Bukchon Hanok Village Alley #5 (Bukchon-ro 11-gil)",
+          "area": "Jongno, Seoul",
+          "coordinates": "37.5826, 126.9830",
+          "bestTimeOfDay": "Early Morning (07:30 \u2013 09:00)",
+          "lightingNote": "Soft morning sun hits tiled Joseon roofs with N Seoul Tower rising cleanly in the background.",
+          "angleTip": "Shoot from the bottom looking uphill at 2x zoom to align traditional eaves with modern Seoul skyline.",
+          "crowdAvoidanceWindow": "Visit 07:30\u201309:00 (respect silent residential zone hours; tourist curfew 17:00\u201310:00 enforced on select alleys).",
+          "tags": [
+            "heritage",
+            "architecture",
+            "skyline"
+          ],
+          "isInstagramWorthy": true
+        },
+        {
+          "id": 10,
+          "name": "Nami Island Metasequoia Lane",
+          "area": "Chuncheon, Gangwon",
+          "coordinates": "37.7913, 127.5255",
+          "bestTimeOfDay": "First Ferry (08:30 \u2013 09:30)",
+          "lightingNote": "Tall symmetrical redwood canopy filters golden morning rays; vibrant gold/red in late Oct.",
+          "angleTip": "Center yourself down the walkway and shoot low with a 50mm/2x lens for dramatic leading lines.",
+          "crowdAvoidanceWindow": "Catch the 08:00\u201308:30 ferry before group buses arrive at 10:30.",
+          "tags": [
+            "nature",
+            "autumn",
+            "couples",
+            "iconic"
+          ],
+          "isInstagramWorthy": true
+        },
+        {
+          "id": 11,
+          "name": "N Seoul Tower \u0026 Naksan Park Fortress Wall",
+          "area": "Namsan / Hyehwa",
+          "coordinates": "37.5512, 126.9882",
+          "bestTimeOfDay": "Sunset to Blue Hour (17:30 \u2013 19:30)",
+          "lightingNote": "Glowing medieval fortress stones curve down toward twinkling Seoul skyline lights.",
+          "angleTip": "Walk down from Naksan Park toward Dongdaemun for uncrowded skyline silhouettes.",
+          "crowdAvoidanceWindow": "Weeknights at Naksan Park are far quieter than Namsan cable car queues.",
+          "tags": [
+            "night-lights",
+            "skyline",
+            "sunset"
+          ],
+          "isInstagramWorthy": true
+        }
+      ],
+      "scamAlerts": [
+        {
+          "id": 6,
+          "title": "Unlicensed \u0027Black Van\u0027 Airport Taxis",
+          "riskArea": "Incheon Airport Arrivals \u0026 Myeongdong Late Night",
+          "severity": "Medium",
+          "howItWorks": "Unlicensed drivers approach tourists inside arrivals quoting KRW 150,000\u002B (double normal taxi fare) or refuse to turn on the meter.",
+          "howToAvoid": "Use official AREX trains, Airport Limousine buses, or book inside the Kakao T / Uber app.",
+          "whatToSay": "\u0027No thank you \u2014 I am taking AREX / Kakao T.\u0027"
+        },
+        {
+          "id": 7,
+          "title": "Friendly Street \u0027Cultural Survey\u0027 Cult Recruitment",
+          "riskArea": "Hongdae, Myeongdong \u0026 Gangnam Stations",
+          "severity": "Low",
+          "howItWorks": "Polite English-speaking pairs ask if you want to attend a \u0027free traditional Korean ceremony\u0027 to solicit donations.",
+          "howToAvoid": "Politely decline invitations to follow strangers to private apartments or unmarked halls.",
+          "whatToSay": "\u0027Sorry, I\u0027m meeting friends right now, thank you!\u0027"
+        }
+      ],
+      "packingItems": [
+        {
+          "id": 20,
+          "scope": "Universal",
+          "category": "Documents",
+          "itemName": "Passport (6\u002B months validity) \u002B 2 printed copies \u0026 digital PDFs",
+          "weatherCondition": "All Conditions",
+          "reason": "Required for airline check-in, immigration, hotel registration, and SIM KYC.",
+          "isEssential": true
+        },
+        {
+          "id": 21,
+          "scope": "Universal",
+          "category": "Documents",
+          "itemName": "Flight e-tickets, hotel vouchers, travel insurance \u0026 e-Visa / ETA printouts",
+          "weatherCondition": "All Conditions",
+          "reason": "Immigration officers frequently ask for return ticket and stay confirmation offline.",
+          "isEssential": true
+        },
+        {
+          "id": 22,
+          "scope": "Universal",
+          "category": "Electronics",
+          "itemName": "Universal travel adapter (Type A/C/G) \u002B 10,000\u201320,000 mAh power bank (carry-on only)",
+          "weatherCondition": "All Conditions",
+          "reason": "Power banks MUST be carried in cabin baggage (\u003C100Wh); never pack in checked bags.",
+          "isEssential": true
+        },
+        {
+          "id": 23,
+          "scope": "Universal",
+          "category": "Navigation \u0026 Money",
+          "itemName": "Offline Google Maps downloaded \u002B backup debit/credit card \u002B small local cash",
+          "weatherCondition": "All Conditions",
+          "reason": "Essential for islands, rural highways, ferries, and cash-only street stalls.",
+          "isEssential": true
+        },
+        {
+          "id": 24,
+          "scope": "Universal",
+          "category": "Health",
+          "itemName": "Basic med kit (ORS electrolytes, motion-sickness tabs, painkiller, band-aids, hand sanitizer)",
+          "weatherCondition": "All Conditions",
+          "reason": "Crucial for boat/ferry crossings, spicy street food, and long transit days.",
+          "isEssential": true
+        },
+        {
+          "id": 25,
+          "scope": "Universal",
+          "category": "Hydration",
+          "itemName": "Collapsible reusable water bottle (empty before airport security)",
+          "weatherCondition": "All Conditions",
+          "reason": "Refill after airport security and save plastic across day tours.",
+          "isEssential": false
+        },
+        {
+          "id": 26,
+          "scope": "WeatherSpecific",
+          "category": "Wardrobe",
+          "itemName": "Breathable layers (spring/autumn) OR thermal heat-tech \u002B insulated coat (Nov\u2013Mar)",
+          "weatherCondition": "-8\u00B0C Winter to 31\u00B0C Summer",
+          "reason": "Gangwon mountain coasts (Seoraksan/Nami) run 4\u20136\u00B0C cooler than central Seoul.",
+          "isEssential": true
+        },
+        {
+          "id": 27,
+          "scope": "WeatherSpecific",
+          "category": "Footwear",
+          "itemName": "Cushioned walking sneakers (15,000\u002B steps/day)",
+          "weatherCondition": "Urban Hills \u0026 Subway Stairs",
+          "reason": "Seoul\u0027s Bukchon slopes, palaces, and subway transfers involve extensive walking and stairs.",
+          "isEssential": true
+        },
+        {
+          "id": 28,
+          "scope": "DestinationSpecific",
+          "category": "Apps \u0026 Transit",
+          "itemName": "Naver Map / KakaoMap \u002B Papago Translator \u002B Kakao T downloaded before landing",
+          "weatherCondition": "Digital Navigation",
+          "reason": "Google Maps walking/driving turn-by-turn navigation is limited in South Korea \u2014 Naver Map works flawlessly in English.",
+          "isEssential": true
+        }
+      ],
+      "shoppingItems": [
+        {
+          "id": 6,
+          "itemName": "K-Beauty Skincare (Sunscreen, Sheet Masks, Serums)",
+          "category": "Skincare",
+          "whereToBuy": "Olive Young Flagship (Myeongdong / Seongsu)",
+          "priceBenchmarkInr": 1200,
+          "bargainingTip": "Fixed prices \u2014 look for \u00271\u002B1\u0027 (Buy 1 Get 1) stickers and bring your physical passport for INSTANT tax-free deduction at checkout!",
+          "taxRefundNote": "Instant tax-free discount applies on purchases \u2265 KRW 15,000 at Olive Young \u0026 major department stores (show physical passport)."
+        },
+        {
+          "id": 7,
+          "itemName": "Honey Butter Almonds (HBAF), Roasted Seaweed \u0026 Korean Teas",
+          "category": "Snacks",
+          "whereToBuy": "Lotte Mart (Seoul Station) \u2014 better value than tourist shops",
+          "priceBenchmarkInr": 450,
+          "bargainingTip": "Lotte Mart also offers instant tax refund and free cardboard packing boxes for airport check-in.",
+          "taxRefundNote": "Single receipts \u2265 KRW 15,000 qualify for instant tax refund."
+        }
+      ],
+      "localFoods": [
+        {
+          "id": 6,
+          "dishName": "Bibimbap (Vegetable Rice Bowl)",
+          "description": "Steamed rice topped with seasoned spinach, bean sprouts, mushrooms, carrots, sesame oil, and spicy gochujang.",
+          "dietaryTags": [
+            "pure_veg",
+            "vegan",
+            "asian"
+          ],
+          "typicalPriceInr": 650,
+          "whereToTry": "Gogung (Myeongdong) or Temple Food kitchens",
+          "safeEatingTip": "Ask \u0027Gogi ppae-juseyo\u0027 (no meat) and \u0027Gyeran ppae-juseyo\u0027 (no egg) for strict vegan/veg."
+        },
+        {
+          "id": 7,
+          "dishName": "Hotteok (Sweet Cinnamon \u0026 Nut Stuffed Griddle Pancake)",
+          "description": "Crispy pan-fried dough filled with molten brown sugar, cinnamon, and crushed sunflower/pumpkin seeds.",
+          "dietaryTags": [
+            "pure_veg",
+            "street_food",
+            "asian"
+          ],
+          "typicalPriceInr": 140,
+          "whereToTry": "Namdaemun Market Gate 2 \u0026 Insadong",
+          "safeEatingTip": "Bite carefully \u2014 the molten sugar filling is scorching hot!"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "slug": "tokyo-kyoto",
+      "destinationName": "Tokyo \u0026 Kyoto",
+      "country": "Japan",
+      "region": "East Asia",
+      "heroSubtitle": "Haneda/Narita arrivals, Shinkansen bullet train, Shibuya Sky, Fushimi Inari, Arashiyama \u0026 tax-free shopping.",
+      "passportValidityRule": "Passport valid for the entire duration of stay (6\u002B months recommended).",
+      "visaSummary": "South Korea, Singapore, USA, EU, and UK enjoy 90-day Visa-Free entry. Indian and Philippine citizens apply for a Japan e-Visa / sticker tourist visa prior to departure.",
+      "visaByNationality": [
+        {
+          "nationality": "India",
+          "visaType": "Japan Tourist Visa / eVisa (via VFS)",
+          "maxStay": "15\u201330 days",
+          "notes": "Apply 2\u20133 weeks early; clear day-by-day itinerary required.",
+          "officialPortalUrl": "https://www.mofa.go.jp"
+        },
+        {
+          "nationality": "South Korea / Singapore / USA / EU / UK",
+          "visaType": "90-Day Visa-Free",
+          "maxStay": "90 days",
+          "notes": "Complete Visit Japan Web QR before landing for rapid immigration \u0026 customs.",
+          "officialPortalUrl": "https://vjw-lp.digital.go.jp"
+        },
+        {
+          "nationality": "Philippines",
+          "visaType": "Japan Tourist Visa (accredited agencies)",
+          "maxStay": "15\u201330 days",
+          "notes": "Carry printed hotel \u0026 flight itinerary.",
+          "officialPortalUrl": "https://www.mofa.go.jp"
+        }
+      ],
+      "arrivalCardNotes": "Pre-register on Visit Japan Web (vjw-lp.digital.go.jp) before boarding to generate a unified Immigration \u002B Customs QR code (skips paper forms).",
+      "customsRules": "Duty-free: 3 bottles alcohol (760 ml each), 200 cigarettes. Strictly NO meat products or fresh fruit; check restricted cold/sinus medicines (pseudoephedrine/codeine banned).",
+      "bestSeasons": "Late March \u2013 Mid April (Sakura) \u0026 November (Kyoto Autumn Crimson Maples).",
+      "weatherProfile": "Mild spring/autumn (12\u201322\u00B0C), humid summer (26\u201334\u00B0C), crisp sunny winter (2\u201311\u00B0C).",
+      "dressCode": "Neat casual; remove shoes at tatami ryokans and select temple halls (wear clean socks!).",
+      "localCurrency": "JPY (Japanese Yen)",
+      "emergencyNumbers": {
+        "police": "110",
+        "ambulance": "119",
+        "touristPolice": "050-3816-2787 (JNTO 24/7 Japan Visitor Hotline)",
+        "embassyNotes": "All embassies are in central Tokyo (Minato/Chiyoda)."
+      },
+      "officialPortals": [
+        {
+          "name": "Visit Japan Web (Official Immigration \u0026 Customs QR)",
+          "category": "Government / Arrival",
+          "url": "https://vjw-lp.digital.go.jp",
+          "description": "Official Digital Agency QR for airport immigration, customs, and tax-free shopping.",
+          "isOfficialGovernment": true
+        },
+        {
+          "name": "SmartEX Shinkansen Official Booking",
+          "category": "Government / Rail",
+          "url": "https://smart-ex.jp",
+          "description": "Direct Tokaido Shinkansen bullet train tickets (Tokyo \u2194 Kyoto) with Mt. Fuji seat selection (Seat E!).",
+          "isOfficialGovernment": true
+        },
+        {
+          "name": "Klook Japan \u0026 Shibuya Sky",
+          "category": "Trusted Booking",
+          "url": "https://www.klook.com/city/28-tokyo-things-to-do/",
+          "description": "Shibuya Sky, teamLab Planets, Suica/ICOCA \u0026 Narita Express passes.",
+          "isOfficialGovernment": false
+        }
+      ],
+      "hotelCheckInGuide": {
+        "standardCheckIn": "15:00 (strictly enforced \u2014 early check-in rarely available)",
+        "standardCheckOut": "10:00 \u2013 11:00",
+        "earlyDropAndLuggageRules": "Hotels store luggage before 15:00; use Yamato Takkyubin luggage forwarding (\u00A52,200/suitcase) to ship large bags directly from your Tokyo hotel to your Kyoto hotel overnight!",
+        "depositExpectation": "No deposit at almost all business \u0026 boutique hotels.",
+        "idPassportPolicy": "Foreign visitors must legally carry their original passport at all times (also required for 10% Tax-Free shopping).",
+        "wifiAndPowerNotes": "Type A flat-pin sockets (100V). Add Suica/PASMO directly inside Apple Wallet for instant tap-and-go rail \u0026 vending machines.",
+        "localTaxesAndFees": "Tokyo/Kyoto accommodation tax (\u00A5200\u2013\u00A5500/person/night) is sometimes collected at check-in."
+      },
+      "attractions": [
+        {
+          "name": "Shibuya Sky Rooftop Observatory \u0026 teamLab Planets",
+          "area": "Shibuya / Toyosu, Tokyo",
+          "category": "Modern Icon",
+          "summary": "360-degree open-air rooftop deck above Shibuya Crossing plus immersive barefoot digital art museum.",
+          "bookingPlatform": "Official / Klook",
+          "bookingUrl": "https://www.klook.com/city/28-tokyo-things-to-do/",
+          "estimatedTicketInr": 1650,
+          "advanceBookingAlert": "Sunset slots (16:00\u201317:30) sell out 3\u20134 WEEKS ahead the moment tickets drop!",
+          "timeSlots": "10:00\u201322:30 (strict timed entry)",
+          "cancellationPolicy": "Non-refundable timed tickets",
+          "isNearbyFreeTimeSpot": false
+        },
+        {
+          "name": "Fushimi Inari Shrine \u0026 Arashiyama Bamboo Grove",
+          "area": "Kyoto",
+          "category": "Heritage \u0026 Free-Time",
+          "summary": "Thousands of vermilion torii gates winding up Mt. Inari and towering emerald bamboo paths.",
+          "bookingPlatform": "Free Entry",
+          "bookingUrl": "https://www.japan.travel",
+          "estimatedTicketInr": 0,
+          "advanceBookingAlert": "Visit at 06:30\u201307:30 AM for magical quiet photos before tour coaches arrive.",
+          "timeSlots": "Open 24 hrs",
+          "cancellationPolicy": "Free entry",
+          "isNearbyFreeTimeSpot": true
+        }
+      ],
+      "budgetTemplate": {
+        "defaultDays": 7,
+        "flightsOrIntercityInr": 46000,
+        "stayPerNightInr": 8500,
+        "localTransitPerDayInr": 1100,
+        "foodPerDayInr": 2200,
+        "attractionTicketsInr": 7500,
+        "simOrEsimInr": 1200,
+        "shoppingInr": 10000,
+        "contingencyPercent": 10
+      },
+      "matchKeywords": [
+        "tokyo",
+        "kyoto",
+        "osaka",
+        "shibuya",
+        "shinjuku",
+        "narita",
+        "haneda",
+        "japan",
+        "fuji"
+      ],
+      "updatedAt": "2026-12-18T09:00:51.6123565Z",
+      "hubProcedures": [
+        {
+          "id": 14,
+          "hubName": "Tokyo Haneda (HND) / Narita (NRT) International",
+          "hubCode": "HND/NRT",
+          "hubType": "Airport",
+          "transportMode": "Flight",
+          "flowType": "ArrivalInternational",
+          "title": "Tokyo Airport Arrival, Visit Japan Web QR \u0026 IC Card",
+          "checkInWindow": "40\u201360 mins from gate to rail platform",
+          "steps": [
+            "Keep Visit Japan Web QR open for Immigration (biometric scan \u002B landing sticker placed in passport).",
+            "Collect bags and scan Customs QR at the electronic customs kiosks before exiting.",
+            "Pick up a Welcome Suica card at the JR East Travel Service Center (or add Suica to Apple Wallet), withdraw JPY from 7-Bank ATMs, and board Tokyo Monorail/Keikyu (HND) or Narita Express/Skyliner (NRT)."
+          ],
+          "baggageNotes": "Ship extra large suitcases directly from the Yamato Airport counter to your hotel so you ride trains hands-free.",
+          "immigrationCustomsNotes": "Keep the passport landing permission sticker intact for tax-free shopping.",
+          "exitAndSimNotes": "7-Eleven (7-Bank) ATMs accept nearly all international Visa/Mastercard debit cards with low fees.",
+          "minimumConnectionMinutes": null
+        },
+        {
+          "id": 15,
+          "hubName": "Tokyo Station \u2192 Kyoto Station (Tokaido Shinkansen)",
+          "hubCode": "TYO-SHINK",
+          "hubType": "Train Station",
+          "transportMode": "Train",
+          "flowType": "DepartureDomestic",
+          "title": "Shinkansen Bullet Train Boarding \u0026 Oversized Bag Rule",
+          "checkInWindow": "Arrive 20 mins prior; trains depart to the exact second",
+          "steps": [
+            "CRITICAL: Suitcases with combined L\u002BW\u002BH between 160\u2013250 cm REQUIRE reserving an \u0027Oversized Baggage Area\u0027 seat on SmartEX (free when booked ahead; \u00A51,000 penalty onboard).",
+            "Follow blue \u0027Shinkansen Transfer\u0027 gates, scan SmartEX QR or insert paper ticket \u002B IC card.",
+            "Reserve Seat E (right side going Tokyo \u2192 Kyoto) for stunning Mount Fuji views around 45 mins after departure!"
+          ],
+          "baggageNotes": "Standard carry-on \u0026 medium suitcases (\u003C160 cm total) fit easily on overhead racks.",
+          "immigrationCustomsNotes": "Domestic rail \u2014 no passport or security checks.",
+          "exitAndSimNotes": "Buy a delicious Ekiben bento box at Tokyo Station\u0027s Ekibenya Matsuri before boarding.",
+          "minimumConnectionMinutes": null
+        }
+      ],
+      "transitLegs": [
+        {
+          "id": 22,
+          "routeName": "Haneda Airport \u2192 Hamamatsucho / Shinjuku",
+          "fromHub": "HND Terminal 3",
+          "toArea": "Central Tokyo",
+          "mode": "Metro/Train",
+          "operatorCategory": "Government / Public",
+          "providerName": "Tokyo Monorail / Keikyu Line",
+          "estimatedCostInr": 320,
+          "durationMinutes": 25,
+          "luggageFriendliness": "Good (designated suitcase bays)",
+          "boardingOrRentalPoint": "Direct indoor access from HND T3 Arrivals",
+          "bookingUrl": null,
+          "notes": "Tap Suica/PASMO card; runs every 4\u20136 minutes."
+        },
+        {
+          "id": 23,
+          "routeName": "Narita Airport \u2192 Tokyo / Shinjuku",
+          "fromHub": "NRT T1 / T2",
+          "toArea": "Central Tokyo",
+          "mode": "Metro/Train",
+          "operatorCategory": "Government / Public",
+          "providerName": "Narita Express (N\u0027EX) / Keisei Skyliner",
+          "estimatedCostInr": 1750,
+          "durationMinutes": 53,
+          "luggageFriendliness": "Excellent (locking luggage racks)",
+          "boardingOrRentalPoint": "NRT B1 Rail Station",
+          "bookingUrl": null,
+          "notes": "Skyliner reaches Ueno in 41 minutes; N\u0027EX goes direct to Tokyo, Shibuya \u0026 Shinjuku."
+        },
+        {
+          "id": 24,
+          "routeName": "Kyoto Temple \u0026 Riverside Exploration",
+          "fromHub": "Kyoto Station / Arashiyama",
+          "toArea": "Philosopher\u0027s Path \u0026 Kamo River",
+          "mode": "E-Bike",
+          "operatorCategory": "Private / Rental",
+          "providerName": "Kyoto Cycling Tour Project (KCTP)",
+          "estimatedCostInr": 950,
+          "durationMinutes": 180,
+          "luggageFriendliness": "Front basket only",
+          "boardingOrRentalPoint": "Kyoto Station Central Exit bicycle hub",
+          "bookingUrl": null,
+          "notes": "Kyoto is flat and magical by E-Bike \u2014 avoids crowded city buses!"
+        }
+      ],
+      "restaurants": [
+        {
+          "id": 21,
+          "name": "T\u0027s Tantan (Tokyo Station) \u0026 Nataraj Pure Veg",
+          "area": "Tokyo Station / Ginza / Shibuya",
+          "dietaryTags": [
+            "pure_veg",
+            "jain",
+            "vegan",
+            "asian",
+            "allergy_friendly"
+          ],
+          "mustTryDishes": "Golden Sesame Vegan Tantanmen Ramen (T\u0027s Tantan), Jain Curry \u0026 Naan (Nataraj)",
+          "priceRangeInr": "\u20B9700 \u2013 \u20B91,300 / person",
+          "safeEatingTip": "T\u0027s Tantan is 100% plant-based (zero dashi fish stock!) right inside Tokyo Station Keiyo Street.",
+          "mapLink": null
+        },
+        {
+          "id": 22,
+          "name": "Ayam-Ya Halal Ramen \u0026 Honolu Kyoto",
+          "area": "Okachimachi (Tokyo) \u0026 Central Kyoto",
+          "dietaryTags": [
+            "halal",
+            "non_veg",
+            "asian"
+          ],
+          "mustTryDishes": "Rich Halal Chicken Paitan Ramen, Halal Gyoza, Karaage",
+          "priceRangeInr": "\u20B9750 \u2013 \u20B91,250 / person",
+          "safeEatingTip": "Certified Halal kitchens with prayer rooms on site.",
+          "mapLink": null
+        },
+        {
+          "id": 23,
+          "name": "Tsukiji Outer Market \u0026 Nishiki Market",
+          "area": "Tokyo / Kyoto",
+          "dietaryTags": [
+            "seafood",
+            "non_veg",
+            "asian",
+            "street_food"
+          ],
+          "mustTryDishes": "Tamagoyaki (sweet omelette), Fresh Sushi Bowls, Matcha Soft-Serve",
+          "priceRangeInr": "\u20B9600 \u2013 \u20B91,500 / person",
+          "safeEatingTip": "In Japan, eat street food standing beside the stall rather than walking while eating.",
+          "mapLink": null
+        }
+      ],
+      "photoSpots": [
+        {
+          "id": 16,
+          "name": "Fushimi Inari Thousand Torii Tunnel",
+          "area": "Kyoto",
+          "coordinates": "34.9671, 135.7727",
+          "bestTimeOfDay": "Dawn (06:00 \u2013 07:30)",
+          "lightingNote": "Soft early shafts glow through vermilion wooden pillars with zero people.",
+          "angleTip": "Hike 15 minutes past the first Yotsutsuji crossroads where 80% of tourists turn back.",
+          "crowdAvoidanceWindow": "Before 07:30 AM or illuminated after 20:00.",
+          "tags": [
+            "shrine",
+            "iconic",
+            "sunrise"
+          ],
+          "isInstagramWorthy": true
+        },
+        {
+          "id": 17,
+          "name": "Shibuya Sky Corner Glass Escalator \u0026 Deck",
+          "area": "Shibuya, Tokyo",
+          "coordinates": "35.6584, 139.7022",
+          "bestTimeOfDay": "Sunset / Blue Hour (16:45 \u2013 18:15)",
+          "lightingNote": "Mt. Fuji silhouette glows pink on crisp winter/autumn sunsets before Tokyo neon ignites.",
+          "angleTip": "Lock bags/hats in mandatory rooftop lockers; shoot Shibuya Scramble straight down from the north edge.",
+          "crowdAvoidanceWindow": "Book timed entry 4 weeks in advance.",
+          "tags": [
+            "skyline",
+            "sunset",
+            "modern"
+          ],
+          "isInstagramWorthy": true
+        }
+      ],
+      "scamAlerts": [
+        {
+          "id": 12,
+          "title": "Kabukicho / Roppongi Street Touts \u0026 Bar Overbilling",
+          "riskArea": "Shinjuku Kabukicho \u0026 Roppongi Nightlife",
+          "severity": "High",
+          "howItWorks": "Friendly touts invite tourists into upstairs bars promising \u0027all-you-can-drink \u00A53,000\u0027, then present inflated \u00A550,000\u002B cover/seating bills.",
+          "howToAvoid": "NEVER follow street touts in Kabukicho/Roppongi \u2014 choose well-reviewed izakayas directly from Google Maps/Tabelog.",
+          "whatToSay": "\u0027Daijoubu desu\u0027 (I\u0027m fine, thank you) and keep walking without stopping."
+        }
+      ],
+      "packingItems": [
+        {
+          "id": 45,
+          "scope": "Universal",
+          "category": "Documents",
+          "itemName": "Passport (6\u002B months validity) \u002B 2 printed copies \u0026 digital PDFs",
+          "weatherCondition": "All Conditions",
+          "reason": "Required for airline check-in, immigration, hotel registration, and SIM KYC.",
+          "isEssential": true
+        },
+        {
+          "id": 46,
+          "scope": "Universal",
+          "category": "Documents",
+          "itemName": "Flight e-tickets, hotel vouchers, travel insurance \u0026 e-Visa / ETA printouts",
+          "weatherCondition": "All Conditions",
+          "reason": "Immigration officers frequently ask for return ticket and stay confirmation offline.",
+          "isEssential": true
+        },
+        {
+          "id": 47,
+          "scope": "Universal",
+          "category": "Electronics",
+          "itemName": "Universal travel adapter (Type A/C/G) \u002B 10,000\u201320,000 mAh power bank (carry-on only)",
+          "weatherCondition": "All Conditions",
+          "reason": "Power banks MUST be carried in cabin baggage (\u003C100Wh); never pack in checked bags.",
+          "isEssential": true
+        },
+        {
+          "id": 48,
+          "scope": "Universal",
+          "category": "Navigation \u0026 Money",
+          "itemName": "Offline Google Maps downloaded \u002B backup debit/credit card \u002B small local cash",
+          "weatherCondition": "All Conditions",
+          "reason": "Essential for islands, rural highways, ferries, and cash-only street stalls.",
+          "isEssential": true
+        },
+        {
+          "id": 49,
+          "scope": "Universal",
+          "category": "Health",
+          "itemName": "Basic med kit (ORS electrolytes, motion-sickness tabs, painkiller, band-aids, hand sanitizer)",
+          "weatherCondition": "All Conditions",
+          "reason": "Crucial for boat/ferry crossings, spicy street food, and long transit days.",
+          "isEssential": true
+        },
+        {
+          "id": 50,
+          "scope": "Universal",
+          "category": "Hydration",
+          "itemName": "Collapsible reusable water bottle (empty before airport security)",
+          "weatherCondition": "All Conditions",
+          "reason": "Refill after airport security and save plastic across day tours.",
+          "isEssential": false
+        },
+        {
+          "id": 51,
+          "scope": "WeatherSpecific",
+          "category": "Footwear \u0026 Convenience",
+          "itemName": "Slip-on walking shoes \u002B small plastic pouch for personal trash \u002B coin purse",
+          "weatherCondition": "Urban Rail \u0026 Temples",
+          "reason": "Japan has very few public trash bins, many temples require removing shoes, and coin lockers/shrines use \u00A5100 coins.",
+          "isEssential": true
+        },
+        {
+          "id": 52,
+          "scope": "WeatherSpecific",
+          "category": "Wardrobe",
+          "itemName": "Compact umbrella \u002B layered jacket (cool spring/autumn evenings)",
+          "weatherCondition": "5\u00B0C Winter to 32\u00B0C Summer",
+          "reason": "Weather shifts quickly between Tokyo bay breeze and Kyoto\u0027s basin hills.",
+          "isEssential": true
+        }
+      ],
+      "shoppingItems": [
+        {
+          "id": 11,
+          "itemName": "Matcha Powder (Uji Kyoto), KitKat Flavors \u0026 Skincare",
+          "category": "Snacks \u0026 Beauty",
+          "whereToBuy": "Don Quijote, Matsumoto Kiyoshi \u0026 Uji Tea Shops",
+          "priceBenchmarkInr": 850,
+          "bargainingTip": "Fixed pricing everywhere \u2014 never haggle in Japan. Present physical passport for 10% Tax-Free checkout!",
+          "taxRefundNote": "Spend \u2265 \u00A55,000 (excl. tax) at a Tax-Free store with physical passport; sealed consumable bags must remain unopened until leaving Japan."
+        }
+      ],
+      "localFoods": [
+        {
+          "id": 11,
+          "dishName": "Uji Matcha Parfait \u0026 Vegetable Tempura Soba",
+          "description": "Stone-ground ceremonial Kyoto matcha layered with mochi and red bean, or crispy seasonal veggie tempura.",
+          "dietaryTags": [
+            "pure_veg",
+            "asian"
+          ],
+          "typicalPriceInr": 650,
+          "whereToTry": "Nakamura Tokichi (Kyoto Station) \u0026 vegan soba shops",
+          "safeEatingTip": "Standard soba/udon soup often uses bonito fish dashi \u2014 confirm \u0027katsuo-dashi nashi\u0027 (no fish broth) if strict veg."
+        }
+      ]
     }
   ]
 }

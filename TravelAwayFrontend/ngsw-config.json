@@ -39,12 +39,13 @@
         "/api/transport**",
         "/api/vehicles**",
         "/api/catalog/search**",
-        "/api/catalog/**"
+        "/api/catalog/**",
+        "/api/guides**"
       ],
       "cacheConfig": {
         "strategy": "freshness",
-        "maxSize": 120,
-        "maxAge": "1h",
+        "maxSize": 150,
+        "maxAge": "1d",
         "timeout": "5s"
       }
     },

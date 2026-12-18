@@ -1,9 +1,12 @@
 <app-header></app-header>
 
 <div class="container details-page">
-  <div class="breadcrumb-bar">
+  <div class="breadcrumb-bar" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
     <a routerLink="/packages" class="btn btn-default btn-sm">
       <i class="fa fa-arrow-left"></i> Back to All Packages
+    </a>
+    <a *ngIf="package" [routerLink]="['/guides', guideSlug]" class="btn btn-info btn-sm">
+      <i class="fa fa-map-signs"></i> Door-to-Door Survival Guide (Visas, Transit, Food &amp; Photo Spots)
     </a>
   </div>
 

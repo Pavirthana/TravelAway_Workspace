@@ -8,6 +8,7 @@ import { ItineraryPrintService } from '../travelaway-services/itinerary-print-se
 import { ToastService } from '../travelaway-services/toast-service/toast.service';
 import { TripCartService } from '../travelaway-services/trip-cart-service/trip-cart.service';
 import { WishlistService } from '../travelaway-services/wishlist-service/wishlist.service';
+import { GuideService } from '../travelaway-services/guide-service/guide.service';
 import { IPackages } from '../travelaway-interfaces/customer-interface/packages';
 import { IBooking } from '../travelaway-interfaces/customer-interface/booking';
 import {
@@ -52,6 +53,7 @@ export class PackageDetailsComponent implements OnInit {
     private toastService: ToastService,
     private tripCartService: TripCartService,
     private wishlistService: WishlistService,
+    private guideService: GuideService,
     private router: Router
   ) { }
 
@@ -94,6 +96,11 @@ export class PackageDetailsComponent implements OnInit {
 
   get minEndDate(): string {
     return getMinEndIsoDate(this.startDate);
+  }
+
+  get guideSlug(): string {
+    const target = `${this.package?.destination || ''} ${this.package?.city || ''} ${this.package?.country || ''} ${this.package?.packageName || ''}`;
+    return this.guideService.resolveSlugForDestination(target);
   }
 
   get itineraryLegs(): string[] {

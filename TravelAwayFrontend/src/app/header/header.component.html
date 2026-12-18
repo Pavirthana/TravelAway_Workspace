@@ -32,6 +32,11 @@
           <a routerLink="/transport"><i class="fa fa-plane"></i> Transport</a>
         </li>
         <li routerLinkActive="active">
+          <a routerLink="/guides" title="Door-to-Door Journey & Survival Guides">
+            <i class="fa fa-map-signs"></i> Guides
+          </a>
+        </li>
+        <li routerLinkActive="active">
           <a routerLink="/trip-cart">
             <i class="fa fa-shopping-bag"></i> Trip
             <span class="badge" *ngIf="cartCount > 0" style="background-color:#2ecc71; margin-left:3px;">{{ cartCount }}</span>
