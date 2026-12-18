@@ -98,6 +98,18 @@
       </div>
     </form>
 
+    <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top: 8px; align-items:center;">
+      <small class="text-muted" style="font-weight:600;">Style:</small>
+      <button
+        type="button"
+        class="btn btn-xs"
+        *ngFor="let tg of availableTags"
+        [ngClass]="selectedTag === tg ? 'btn-primary' : 'btn-default'"
+        (click)="selectTag(tg)">
+        #{{ tg }}
+      </button>
+    </div>
+
     <div *ngIf="validationMsg" class="alert alert-warning" style="margin-bottom: 0; margin-top: 8px;">
       <i class="fa fa-exclamation-triangle"></i> {{ validationMsg }}
     </div>
@@ -134,15 +146,20 @@
       <div class="panel panel-default pkg-card" [class.compared-card]="isCompared(pack)">
         <div class="pkg-banner">
           <div class="banner-top">
-            <span class="label" [ngClass]="pack.packageType === 'International' ? 'label-warning' : 'label-info'">
-              {{ pack.packageType }}
-            </span>
+            <div>
+              <span class="label" [ngClass]="pack.packageType === 'International' ? 'label-warning' : 'label-info'">
+                {{ pack.packageType }}
+              </span>
+              <span class="label label-default" *ngIf="pack.tier" style="margin-left:4px; background:rgba(255,255,255,0.22); color:#fff;">
+                {{ pack.tier }}
+              </span>
+            </div>
             <span class="rating-pill" *ngIf="pack.rating">
               <i class="fa fa-star"></i> {{ pack.rating }}
             </span>
           </div>
           <h4>{{ pack.packageName }}</h4>
-          <small><i class="fa fa-map-marker"></i> {{ pack.city || pack.destination || pack.placesToVisit }}</small>
+          <small><i class="fa fa-map-marker"></i> {{ pack.city || pack.destination || pack.placesToVisit }}<span *ngIf="pack.country">, {{ pack.country }}</span></small>
         </div>
 
         <div class="panel-body pkg-body">
@@ -153,6 +170,10 @@
               <span *ngIf="pack.availableSeats !== undefined" [class.text-danger]="pack.availableSeats === 0">
                 <i class="fa fa-ticket"></i> {{ pack.availableSeats > 0 ? (pack.availableSeats + ' seats left') : 'Sold Out' }}
               </span>
+            </div>
+
+            <div *ngIf="getPackageTags(pack).length > 0" style="display:flex; flex-wrap:wrap; gap:4px; margin-bottom:8px;">
+              <span class="label label-default" *ngFor="let tg of getPackageTags(pack)" style="font-size:10px; font-weight:500;">#{{ tg }}</span>
             </div>
 
             <p class="pkg-desc">{{ pack.descriptions }}</p>
@@ -180,11 +201,18 @@
               </a>
               <button
                 type="button"
+                class="btn btn-default"
+                (click)="addToTripCart(pack)"
+                title="Add to Unified Trip Cart">
+                <i class="fa fa-cart-plus"></i>
+              </button>
+              <button
+                type="button"
                 class="btn"
                 [ngClass]="isCompared(pack) ? 'btn-warning' : 'btn-default'"
                 (click)="toggleCompare(pack)"
                 title="Compare up to 3 packages">
-                <i class="fa fa-balance-scale"></i> {{ isCompared(pack) ? 'Added' : 'Compare' }}
+                <i class="fa fa-balance-scale"></i>
               </button>
               <button
                 type="button"

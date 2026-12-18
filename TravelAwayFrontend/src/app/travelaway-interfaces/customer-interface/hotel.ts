@@ -8,6 +8,7 @@ export interface IHotel {
   address?: string;
   description?: string;
   rating: number;
+  guestReviewScore?: number;
   price: number;
   pricePerNight?: number;
   currency?: string;
@@ -16,6 +17,16 @@ export interface IHotel {
   imageUrl?: string;
   maxGuestsPerRoom?: number;
   availableRooms?: number;
+  propertyType?: string;
+  freeCancellation?: boolean;
+  payAtProperty?: boolean;
+  breakfastIncluded?: boolean;
+  hasWifi?: boolean;
+  hasPool?: boolean;
+  beachAccess?: boolean;
+  familyRooms?: boolean;
+  petFriendly?: boolean;
+  roomOptions?: string;
   checkInTime?: string;
   checkOutTime?: string;
   isAvailable?: boolean;
@@ -28,6 +39,7 @@ export interface ICreateHotelRequest {
   address?: string;
   description?: string;
   rating: number;
+  guestReviewScore?: number;
   price: number;
   pricePerNight?: number;
   currency?: string;
@@ -36,6 +48,16 @@ export interface ICreateHotelRequest {
   imageUrl?: string;
   maxGuestsPerRoom?: number;
   availableRooms?: number;
+  propertyType?: string;
+  freeCancellation?: boolean;
+  payAtProperty?: boolean;
+  breakfastIncluded?: boolean;
+  hasWifi?: boolean;
+  hasPool?: boolean;
+  beachAccess?: boolean;
+  familyRooms?: boolean;
+  petFriendly?: boolean;
+  roomOptions?: string;
   isAvailable?: boolean;
 }
 
@@ -44,7 +66,9 @@ export interface IHotelFilter extends IPaginationQuery {
   searchTerm?: string;
   city?: string;
   country?: string;
+  propertyType?: string;
   minRating?: number;
+  minReviewScore?: number;
   minPrice?: number;
   maxPrice?: number;
   guests?: number;
@@ -52,5 +76,13 @@ export interface IHotelFilter extends IPaginationQuery {
   checkInDate?: string;
   checkOutDate?: string;
   amenity?: string;
+  freeCancellation?: boolean;
+  payAtProperty?: boolean;
+  breakfastIncluded?: boolean;
+  hasWifi?: boolean;
+  hasPool?: boolean;
+  beachAccess?: boolean;
+  familyRooms?: boolean;
+  petFriendly?: boolean;
   onlyAvailable?: boolean;
 }

@@ -17,12 +17,24 @@ import { MyBookingsComponent } from './my-bookings/my-bookings.component';
 import { CompareBarComponent } from './compare-bar/compare-bar.component';
 import { SavedTripsComponent } from './saved-trips/saved-trips.component';
 import { ReviewsSectionComponent } from './reviews-section/reviews-section.component';
+import { ExploreCatalogComponent } from './explore-catalog/explore-catalog.component';
+import { TripCartComponent } from './trip-cart/trip-cart.component';
+import { OfflineItinerariesComponent } from './offline-itineraries/offline-itineraries.component';
+import { ManagePackagesComponent } from './manage-packages/manage-packages.component';
 import { authGuard } from './core/guards/auth.guard';
 import { adminGuard } from './core/guards/admin.guard';
 
 const routes: Routes = [
+  { path: '', redirectTo: 'home', pathMatch: 'full' },
   { path: 'home', component: HomeComponent },
+  { path: 'explore', component: ExploreCatalogComponent },
   { path: 'packages', component: PackagesComponent },
+  { path: 'stays', component: ViewHotelComponent },
+  { path: 'hotel', component: ViewHotelComponent },
+  { path: 'transport', component: ViewVehicleComponent },
+  { path: 'vehicle', component: ViewVehicleComponent },
+  { path: 'trip-cart', component: TripCartComponent },
+  { path: 'offline-itineraries', component: OfflineItinerariesComponent },
   { path: 'editprofile', component: EditProfileComponent, canActivate: [authGuard] },
   { path: 'edit-profile', component: EditProfileComponent, canActivate: [authGuard] },
   { path: 'my-bookings', component: MyBookingsComponent, canActivate: [authGuard] },
@@ -32,12 +44,12 @@ const routes: Routes = [
   { path: 'contact', component: ContactComponent },
   { path: 'packdetails/:id', component: PackageDetailsComponent },
   { path: 'package-details/:id', component: PackageDetailsComponent },
-  { path: 'hotel', component: ViewHotelComponent },
   { path: 'addHotel', component: HotelComponent, canActivate: [adminGuard] },
-  { path: 'vehicle', component: ViewVehicleComponent },
   { path: 'addVehicle', component: VehicleComponent, canActivate: [adminGuard] },
+  { path: 'admin/packages', component: ManagePackagesComponent, canActivate: [adminGuard] },
+  { path: 'manage-packages', component: ManagePackagesComponent, canActivate: [adminGuard] },
   // Backward compatibility redirects for old URLs
-  { path: 'vechile', redirectTo: 'vehicle', pathMatch: 'full' },
+  { path: 'vechile', redirectTo: 'transport', pathMatch: 'full' },
   { path: 'addVechile', redirectTo: 'addVehicle', pathMatch: 'full' },
   { path: '**', component: HomeComponent }
 ];
@@ -66,4 +78,8 @@ export const allRoute = [
   CompareBarComponent,
   SavedTripsComponent,
   ReviewsSectionComponent,
+  ExploreCatalogComponent,
+  TripCartComponent,
+  OfflineItinerariesComponent,
+  ManagePackagesComponent,
 ];

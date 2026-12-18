@@ -1,10 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { finalize } from 'rxjs/operators';
 import { AuthService } from '../travelaway-services/auth-service/auth.service';
 import { BookingService } from '../travelaway-services/booking-service/booking.service';
 import { CustomerService } from '../travelaway-services/customer-service/customer.service';
 import { ItineraryPrintService } from '../travelaway-services/itinerary-print-service/itinerary-print.service';
 import { ToastService } from '../travelaway-services/toast-service/toast.service';
+import { TripCartService } from '../travelaway-services/trip-cart-service/trip-cart.service';
 import { WishlistService } from '../travelaway-services/wishlist-service/wishlist.service';
 import { IPackages } from '../travelaway-interfaces/customer-interface/packages';
 import { IBooking } from '../travelaway-interfaces/customer-interface/booking';
@@ -48,6 +50,7 @@ export class PackageDetailsComponent implements OnInit {
     private customerService: CustomerService,
     private itineraryPrintService: ItineraryPrintService,
     private toastService: ToastService,
+    private tripCartService: TripCartService,
     private wishlistService: WishlistService,
     private router: Router
   ) { }
@@ -93,25 +96,51 @@ export class PackageDetailsComponent implements OnInit {
     return getMinEndIsoDate(this.startDate);
   }
 
+  get itineraryLegs(): string[] {
+    return (this.package?.itineraryLegs || '').split('|').map(s => s.trim()).filter(Boolean);
+  }
+
+  get packageTags(): string[] {
+    return (this.package?.tags || '').split(',').map(s => s.trim()).filter(Boolean);
+  }
+
+  addToTripCart(): void {
+    if (!this.package) return;
+    this.tripCartService.addItem({
+      vertical: 'package',
+      itemId: this.package.packageId,
+      title: this.package.packageName,
+      city: this.package.city || this.package.destination || '',
+      country: this.package.country,
+      typeLabel: this.package.tier || this.package.packageType,
+      unitPriceInr: this.package.price,
+      pricingUnit: 'per person',
+      quantity: this.totalGuests,
+      startDate: this.startDate,
+      endDate: this.endDate
+    });
+    this.toastService.success(`Added "${this.package.packageName}" to your Trip Cart.`, 'Added to Trip');
+  }
+
   fetchPackageDetails(): void {
     this.isLoading = true;
     this.errorMsg = '';
     this.bookingError = '';
     this.confirmedBooking = null;
 
-    this.customerService.GetPackageById(this.id).subscribe({
-      next: (data) => {
-        this.package = data;
-        this.isLoading = false;
-        this.syncEndDateFromStart();
-      },
-      error: (err: Error) => {
-        this.package = null;
-        this.errorMsg = err.message || 'Unable to load package details. Please try again.';
-        this.toastService.error(this.errorMsg, 'Package Unavailable');
-        this.isLoading = false;
-      }
-    });
+    this.customerService.GetPackageById(this.id)
+      .pipe(finalize(() => (this.isLoading = false)))
+      .subscribe({
+        next: (data) => {
+          this.package = data;
+          this.syncEndDateFromStart();
+        },
+        error: (err: Error) => {
+          this.package = null;
+          this.errorMsg = err.message || 'Unable to load package details. Please try again.';
+          this.toastService.error(this.errorMsg, 'Package Unavailable');
+        }
+      });
   }
 
   onStartDateChange(): void {

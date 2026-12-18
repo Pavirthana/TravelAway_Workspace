@@ -10,6 +10,8 @@ import {
 } from '../travelaway-services/currency-service/currency.service';
 import { ToastService } from '../travelaway-services/toast-service/toast.service';
 import { WishlistService } from '../travelaway-services/wishlist-service/wishlist.service';
+import { TripCartService } from '../travelaway-services/trip-cart-service/trip-cart.service';
+import { PwaService } from '../travelaway-services/pwa-service/pwa.service';
 import { IAuthSession } from '../travelaway-interfaces/customer-interface/customer';
 
 @Component({
@@ -25,6 +27,8 @@ export class HeaderComponent implements OnInit, OnDestroy {
   userDisplayName: string = '';
   isMenuOpen: boolean = false;
   savedCount: number = 0;
+  cartCount: number = 0;
+  isOnline: boolean = true;
 
   selectedCurrency: CurrencyCode = 'INR';
   readonly currencies: readonly ICurrencyOption[];
@@ -36,6 +40,8 @@ export class HeaderComponent implements OnInit, OnDestroy {
     private currencyService: CurrencyService,
     private toastService: ToastService,
     private wishlistService: WishlistService,
+    private tripCartService: TripCartService,
+    private pwaService: PwaService,
     private router: Router
   ) {
     this.currencies = this.currencyService.currencies;
@@ -56,6 +62,18 @@ export class HeaderComponent implements OnInit, OnDestroy {
     this.subscriptions.add(
       this.wishlistService.count$.subscribe(count => {
         this.savedCount = count;
+      })
+    );
+
+    this.subscriptions.add(
+      this.tripCartService.count$.subscribe(count => {
+        this.cartCount = count;
+      })
+    );
+
+    this.subscriptions.add(
+      this.pwaService.isOnline$.subscribe(online => {
+        this.isOnline = online;
       })
     );
 

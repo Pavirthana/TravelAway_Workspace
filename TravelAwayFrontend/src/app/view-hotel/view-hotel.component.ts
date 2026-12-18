@@ -1,15 +1,20 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { Subscription } from 'rxjs';
+import { finalize } from 'rxjs/operators';
 import { AuthService } from '../travelaway-services/auth-service/auth.service';
 import { AdminServiceService } from '../travelaway-services/admin-service/admin-service.service';
 import { BookingService } from '../travelaway-services/booking-service/booking.service';
 import { CompareService, ICompareItem } from '../travelaway-services/compare-service/compare.service';
 import { CustomerService } from '../travelaway-services/customer-service/customer.service';
 import { ItineraryPrintService } from '../travelaway-services/itinerary-print-service/itinerary-print.service';
+import { PwaService } from '../travelaway-services/pwa-service/pwa.service';
 import { ToastService } from '../travelaway-services/toast-service/toast.service';
+import { TripCartService } from '../travelaway-services/trip-cart-service/trip-cart.service';
 import { WishlistService } from '../travelaway-services/wishlist-service/wishlist.service';
 import { IHotel, IHotelFilter } from '../travelaway-interfaces/customer-interface/hotel';
 import { IBooking } from '../travelaway-interfaces/customer-interface/booking';
+import { STAY_PROPERTY_TYPES } from '../travelaway-interfaces/customer-interface/catalog';
 import {
   addDaysIsoDate,
   getMinEndIsoDate,
@@ -23,14 +28,21 @@ import {
   templateUrl: './view-hotel.component.html',
   styleUrls: ['./view-hotel.component.css']
 })
-export class ViewHotelComponent implements OnInit {
-  // Multi-filter controls
+export class ViewHotelComponent implements OnInit, OnDestroy {
+  // Multi-filter controls (all 11 stay property types + Booking.com filters)
   searchTerm: string = '';
   city: string = '';
+  propertyType: string = '';
   minRating: number | null = null;
   minPrice: number | null = null;
   maxPrice: number | null = null;
   amenity: string = '';
+  freeCancellation: boolean = false;
+  payAtProperty: boolean = false;
+  breakfastIncluded: boolean = false;
+  hasPool: boolean = false;
+  beachAccess: boolean = false;
+  petFriendly: boolean = false;
   checkInDate: string = '';
   checkOutDate: string = '';
   guests: number = 2;
@@ -38,6 +50,7 @@ export class ViewHotelComponent implements OnInit {
   sortBy: string = 'price_asc';
 
   readonly minDate: string = getTodayIsoDate();
+  readonly propertyTypes = STAY_PROPERTY_TYPES;
 
   // Pagination & UI state
   page: number = 1;
@@ -59,6 +72,7 @@ export class ViewHotelComponent implements OnInit {
   deletingHotelId: number | null = null;
 
   readonly skeletonItems = [1, 2, 3, 4];
+  private readonly sub = new Subscription();
 
   constructor(
     private authService: AuthService,
@@ -67,7 +81,9 @@ export class ViewHotelComponent implements OnInit {
     private compareService: CompareService,
     private customerService: CustomerService,
     private itineraryPrintService: ItineraryPrintService,
+    private pwaService: PwaService,
     private toastService: ToastService,
+    private tripCartService: TripCartService,
     private wishlistService: WishlistService,
     private route: ActivatedRoute,
     private router: Router
@@ -77,36 +93,45 @@ export class ViewHotelComponent implements OnInit {
     const defaultIn = addDaysIsoDate(this.minDate, 3);
     const defaultOut = addDaysIsoDate(this.minDate, 6);
 
-    this.route.queryParamMap.subscribe(params => {
-      this.searchTerm = params.get('searchTerm') || params.get('search') || '';
-      this.city = params.get('city') || '';
-      const rawIn = params.get('startDate') || params.get('checkInDate') || defaultIn;
-      const rawOut = params.get('endDate') || params.get('checkOutDate') || defaultOut;
-      const normalized = normalizeCoupledDates(rawIn, rawOut, 3);
-      this.checkInDate = normalized.startDate;
-      this.checkOutDate = normalized.endDate;
+    this.sub.add(
+      this.route.queryParamMap.subscribe(params => {
+        this.searchTerm = params.get('searchTerm') || params.get('search') || '';
+        this.city = params.get('city') || '';
+        this.propertyType = params.get('propertyType') || params.get('type') || '';
+        const rawIn = params.get('startDate') || params.get('checkInDate') || defaultIn;
+        const rawOut = params.get('endDate') || params.get('checkOutDate') || defaultOut;
+        const normalized = normalizeCoupledDates(rawIn, rawOut, 3);
+        this.checkInDate = normalized.startDate;
+        this.checkOutDate = normalized.endDate;
 
-      const guestsParam = Number(params.get('guests'));
-      if (!isNaN(guestsParam) && guestsParam >= 1) {
-        this.guests = guestsParam;
-      }
+        const guestsParam = Number(params.get('guests'));
+        if (!isNaN(guestsParam) && guestsParam >= 1) {
+          this.guests = guestsParam;
+        }
 
-      const roomsParam = Number(params.get('rooms'));
-      if (!isNaN(roomsParam) && roomsParam >= 1) {
-        this.rooms = roomsParam;
-      }
+        const roomsParam = Number(params.get('rooms'));
+        if (!isNaN(roomsParam) && roomsParam >= 1) {
+          this.rooms = roomsParam;
+        }
 
-      const hotelIdParam = Number(params.get('hotelId'));
-      this.requestedHotelId = !isNaN(hotelIdParam) && hotelIdParam > 0 ? hotelIdParam : null;
+        const hotelIdParam = Number(params.get('hotelId'));
+        this.requestedHotelId = !isNaN(hotelIdParam) && hotelIdParam > 0 ? hotelIdParam : null;
 
-      const requestsParam = params.get('specialRequests');
-      if (requestsParam !== null) {
-        this.specialRequests = requestsParam;
-      }
+        const requestsParam = params.get('specialRequests');
+        if (requestsParam !== null) {
+          this.specialRequests = requestsParam;
+        }
 
-      this.page = 1;
-      this.searchHotels();
-    });
+        this.page = 1;
+        this.searchHotels();
+      })
+    );
+
+    this.sub.add(this.pwaService.retryLiveRequested$.subscribe(() => this.searchHotels()));
+  }
+
+  ngOnDestroy(): void {
+    this.sub.unsubscribe();
   }
 
   get isAdmin(): boolean {
@@ -189,10 +214,17 @@ export class ViewHotelComponent implements OnInit {
     const filter: IHotelFilter = {
       search: this.searchTerm.trim() || undefined,
       city: this.city.trim() || undefined,
+      propertyType: this.propertyType || undefined,
       minRating: this.minRating ?? undefined,
       minPrice: this.minPrice !== null && this.minPrice >= 0 ? this.minPrice : undefined,
       maxPrice: this.maxPrice !== null && this.maxPrice >= 0 ? this.maxPrice : undefined,
       amenity: this.amenity.trim() || undefined,
+      freeCancellation: this.freeCancellation || undefined,
+      payAtProperty: this.payAtProperty || undefined,
+      breakfastIncluded: this.breakfastIncluded || undefined,
+      hasPool: this.hasPool || undefined,
+      beachAccess: this.beachAccess || undefined,
+      petFriendly: this.petFriendly || undefined,
       guests: this.guests > 0 ? this.guests : undefined,
       rooms: this.rooms > 0 ? this.rooms : undefined,
       checkInDate: this.checkInDate || undefined,
@@ -208,50 +240,74 @@ export class ViewHotelComponent implements OnInit {
       ? this.adminService.searchHotels(filter)
       : this.customerService.searchHotels(filter);
 
-    request$.subscribe({
-      next: (paged) => {
-        this.hotels = paged.items || [];
-        this.totalCount = paged.totalCount ?? this.hotels.length;
-        this.totalPages = Math.max(1, paged.totalPages || 1);
+    request$
+      .pipe(finalize(() => (this.isLoading = false)))
+      .subscribe({
+        next: (paged) => {
+          this.hotels = paged.items || [];
+          this.totalCount = paged.totalCount ?? this.hotels.length;
+          this.totalPages = Math.max(1, paged.totalPages || 1);
 
-        if (this.requestedHotelId) {
-          const restored = this.hotels.find(h => h.hotelId === this.requestedHotelId);
-          if (restored) {
-            this.selectedHotel = restored;
-            this.requestedHotelId = null;
+          if (this.requestedHotelId) {
+            const restored = this.hotels.find(h => h.hotelId === this.requestedHotelId);
+            if (restored) {
+              this.selectedHotel = restored;
+              this.requestedHotelId = null;
+            }
           }
-        }
 
-        if (!this.selectedHotel || !this.hotels.some(h => h.hotelId === this.selectedHotel?.hotelId)) {
-          this.selectedHotel = this.hotels.length > 0 ? this.hotels[0] : null;
+          if (!this.selectedHotel || !this.hotels.some(h => h.hotelId === this.selectedHotel?.hotelId)) {
+            this.selectedHotel = this.hotels.length > 0 ? this.hotels[0] : null;
+          }
+        },
+        error: (err: Error) => {
+          this.hotels = [];
+          this.totalCount = 0;
+          this.totalPages = 1;
+          this.selectedHotel = null;
+          this.errorMsg = err.message || 'Unable to fetch hotel listings from the backend API.';
+          this.toastService.error(this.errorMsg, 'Stays Unavailable');
         }
-        this.isLoading = false;
-      },
-      error: (err: Error) => {
-        this.hotels = [];
-        this.totalCount = 0;
-        this.totalPages = 1;
-        this.selectedHotel = null;
-        this.errorMsg = err.message || 'Unable to fetch hotel listings from the backend API.';
-        this.toastService.error(this.errorMsg, 'Hotels Unavailable');
-        this.isLoading = false;
-      }
-    });
+      });
   }
 
   resetFilters(): void {
     this.searchTerm = '';
     this.city = '';
+    this.propertyType = '';
     this.minRating = null;
     this.minPrice = null;
     this.maxPrice = null;
     this.amenity = '';
+    this.freeCancellation = false;
+    this.payAtProperty = false;
+    this.breakfastIncluded = false;
+    this.hasPool = false;
+    this.beachAccess = false;
+    this.petFriendly = false;
     this.guests = 2;
     this.rooms = 1;
     this.sortBy = 'price_asc';
     this.page = 1;
     this.validationMsg = '';
     this.searchHotels();
+  }
+
+  addToTripCart(hotel: IHotel): void {
+    this.tripCartService.addItem({
+      vertical: 'stay',
+      itemId: hotel.hotelId,
+      title: hotel.hotelName,
+      city: hotel.city,
+      country: hotel.country,
+      typeLabel: hotel.propertyType || 'Hotel',
+      unitPriceInr: hotel.price,
+      pricingUnit: 'per night',
+      quantity: this.stayNights * Math.max(1, this.rooms || 1),
+      startDate: this.checkInDate,
+      endDate: this.checkOutDate
+    });
+    this.toastService.success(`Added "${hotel.hotelName}" to your Trip Cart.`, 'Added to Trip');
   }
 
   goToPage(nextPage: number): void {

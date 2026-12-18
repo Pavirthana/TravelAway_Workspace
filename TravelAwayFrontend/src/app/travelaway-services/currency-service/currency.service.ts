@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
 
-export type CurrencyCode = 'INR' | 'USD' | 'EUR' | 'GBP';
+export type CurrencyCode = 'INR' | 'KRW' | 'USD' | 'VND' | 'PHP' | 'EUR' | 'GBP';
 
 export interface ICurrencyOption {
   code: CurrencyCode;
@@ -10,13 +10,17 @@ export interface ICurrencyOption {
   /** Approximate display conversion rate from base INR prices. */
   rateFromInr: number;
   locale: string;
+  zeroDecimal?: boolean;
 }
 
 const CURRENCY_STORAGE_KEY = 'travelaway_preferred_currency';
 
 export const SUPPORTED_CURRENCIES: readonly ICurrencyOption[] = [
-  { code: 'INR', symbol: '₹', label: 'INR (₹)', rateFromInr: 1, locale: 'en-IN' },
+  { code: 'INR', symbol: '₹', label: 'INR (₹)', rateFromInr: 1, locale: 'en-IN', zeroDecimal: true },
+  { code: 'KRW', symbol: '₩', label: 'KRW (₩)', rateFromInr: 16.4, locale: 'ko-KR', zeroDecimal: true },
   { code: 'USD', symbol: '$', label: 'USD ($)', rateFromInr: 0.012, locale: 'en-US' },
+  { code: 'VND', symbol: '₫', label: 'VND (₫)', rateFromInr: 302, locale: 'vi-VN', zeroDecimal: true },
+  { code: 'PHP', symbol: '₱', label: 'PHP (₱)', rateFromInr: 0.69, locale: 'en-PH' },
   { code: 'EUR', symbol: '€', label: 'EUR (€)', rateFromInr: 0.011, locale: 'de-DE' },
   { code: 'GBP', symbol: '£', label: 'GBP (£)', rateFromInr: 0.0094, locale: 'en-GB' }
 ];
@@ -56,7 +60,7 @@ export class CurrencyService {
     }
 
     const converted = numeric * this.current.rateFromInr;
-    return this.current.code === 'INR'
+    return this.current.zeroDecimal
       ? Math.round(converted)
       : Math.round(converted * 100) / 100;
   }
@@ -64,11 +68,11 @@ export class CurrencyService {
   formatFromInr(amountInInr: number | null | undefined): string {
     const option = this.current;
     const converted = this.convertFromInr(amountInInr);
-    const hasDecimals = option.code !== 'INR' && converted % 1 !== 0;
+    const hasDecimals = !option.zeroDecimal && converted % 1 !== 0;
 
     const formattedNumber = new Intl.NumberFormat(option.locale, {
       minimumFractionDigits: hasDecimals ? 2 : 0,
-      maximumFractionDigits: option.code === 'INR' ? 0 : 2
+      maximumFractionDigits: option.zeroDecimal ? 0 : 2
     }).format(converted);
 
     return `${option.symbol} ${formattedNumber}`;

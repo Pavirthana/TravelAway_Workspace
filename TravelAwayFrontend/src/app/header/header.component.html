@@ -19,20 +19,28 @@
     <div class="navbar-collapse" [ngClass]="isMenuOpen ? 'in' : 'collapse'" id="navbar-collapse-main">
       <!-- Primary Travel Navigation (Accessible to All Visitors) -->
       <ul class="nav navbar-nav">
-        <li routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
-          <a routerLink="/home"><i class="fa fa-home"></i> Home</a>
+        <li routerLinkActive="active">
+          <a routerLink="/explore"><i class="fa fa-compass"></i> Explore</a>
         </li>
         <li routerLinkActive="active">
           <a routerLink="/packages"><i class="fa fa-suitcase"></i> Packages</a>
         </li>
         <li routerLinkActive="active">
-          <a routerLink="/hotel"><i class="fa fa-building"></i> Hotels</a>
+          <a routerLink="/stays"><i class="fa fa-bed"></i> Stays</a>
         </li>
         <li routerLinkActive="active">
-          <a routerLink="/vehicle"><i class="fa fa-car"></i> Vehicles</a>
+          <a routerLink="/transport"><i class="fa fa-plane"></i> Transport</a>
         </li>
         <li routerLinkActive="active">
-          <a routerLink="/contact"><i class="fa fa-envelope"></i> Contact</a>
+          <a routerLink="/trip-cart">
+            <i class="fa fa-shopping-bag"></i> Trip
+            <span class="badge" *ngIf="cartCount > 0" style="background-color:#2ecc71; margin-left:3px;">{{ cartCount }}</span>
+          </a>
+        </li>
+        <li routerLinkActive="active">
+          <a routerLink="/offline-itineraries" [title]="isOnline ? 'Offline Itinerary Vault (Online)' : 'Offline Mode Active'">
+            <i class="fa" [ngClass]="isOnline ? 'fa-cloud-download' : 'fa-wifi text-warning'"></i> Offline
+          </a>
         </li>
       </ul>
 
@@ -57,10 +65,13 @@
 
         <!-- Admin Quick Management -->
         <li *ngIf="admin" routerLinkActive="active">
-          <a routerLink="/addHotel"><i class="fa fa-plus-circle"></i> Add Hotel</a>
+          <a routerLink="/admin/packages"><i class="fa fa-cogs"></i> Manage Packages</a>
         </li>
         <li *ngIf="admin" routerLinkActive="active">
-          <a routerLink="/addVehicle"><i class="fa fa-plus-circle"></i> Add Vehicle</a>
+          <a routerLink="/addHotel"><i class="fa fa-plus-circle"></i> Add Stay</a>
+        </li>
+        <li *ngIf="admin" routerLinkActive="active">
+          <a routerLink="/addVehicle"><i class="fa fa-plus-circle"></i> Add Transport</a>
         </li>
 
         <!-- Authenticated User Badge -->

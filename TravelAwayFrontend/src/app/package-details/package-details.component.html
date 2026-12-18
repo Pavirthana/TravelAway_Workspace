@@ -102,6 +102,23 @@
               </tr>
             </tbody>
           </table>
+
+          <div *ngIf="packageTags.length > 0" style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px;">
+            <span class="label label-info" *ngFor="let tg of packageTags">#{{ tg }}</span>
+          </div>
+
+          <div *ngIf="itineraryLegs.length > 0" style="margin-bottom: 12px;">
+            <h3>Day-by-Day Itinerary</h3>
+            <ul class="list-group">
+              <li class="list-group-item" *ngFor="let leg of itineraryLegs">
+                <i class="fa fa-map-o text-primary"></i> {{ leg }}
+              </li>
+            </ul>
+          </div>
+
+          <button type="button" class="btn btn-default btn-sm" (click)="addToTripCart()">
+            <i class="fa fa-cart-plus"></i> Add Package to Unified Trip Cart
+          </button>
         </div>
       </div>
 
